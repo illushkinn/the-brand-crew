@@ -531,9 +531,6 @@
      (content 32.6px + restored sibling margin; must equal the target
      gap because adjacent sibling margins collapse → max(), not sum) */
   margin-top: 64.6px;
-  /* Aire CTA → microcopy de riesgo: 24px. El gap lo aporta este margen
-     (colapsa con el margin-top:0 de .hero-risk), no la microcopy. */
-  margin-bottom: 1.5rem;
 }
 .hero-actions .btn-premium {
   padding: 0.9rem 1.25rem;
@@ -604,18 +601,6 @@
   color: var(--charcoal);
   background: transparent;  /* deja ver el grid del hero */
 }
-.hero-risk {
-  /* Microcopy del CTA: sin margen propio — el la une .hero-actions mb */
-  margin-top: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--body-dim);
-  /* Sin max-width fijo: usa el ancho de la columna y se parte en dos
-     líneas parejas. text-wrap balance evita la viuda de 3 palabras. */
-  max-width: none;
-  text-wrap: balance;
-}
-
 /* ========================================
    HERO — Ring + Isotype (global, not scoped)
    ======================================== */

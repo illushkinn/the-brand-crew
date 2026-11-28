@@ -660,3 +660,17 @@
 :root[data-theme="dark"] .founder-skills li {
   border-color: oklch(0.64 0.17 20 / 0.5);
 }
+
+/* Hero — pantallas grandes (viewport ancho; no se pueden apuntar pulgadas
+   físicas, se traduce a CSS px; p. ej. Pavilion 15" 1920×1080).
+   La imagen del sello ya está centrada en su mitad derecha (`.hero-logo`
+   justify-content + `.hero-logo-ring` min(100%,330px)). Acá sólo se la
+   empuja LIGERAMENTE hacia el borde derecho, sin reordenar la grilla.
+   `translate`, no `transform`: `.hero-anim-logo` anima transform con
+   fill forwards (hero-logo-in → translateY(0) scale(1)). */
+@media (min-width: 1440px) {
+  .hero-split .hero-logo {
+    justify-self: center;
+    translate: clamp(0px, 1vw, 1.25rem) 0;
+  }
+}
