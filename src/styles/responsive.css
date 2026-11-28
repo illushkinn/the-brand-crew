@@ -661,6 +661,20 @@
   border-color: oklch(0.64 0.17 20 / 0.5);
 }
 
+/* Hero — mobile: el contenido NO se centra. Sin `.hero-risk` (slogan) la
+   caja `.hero-content` pasa a shrink-to-fit y la grilla con justify-self
+   auto la centra en su pista. Anclar a la izquierda + llenar el track. */
+@media (max-width: 767.98px) {
+  .hero-split > .hero-content {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    text-align: left;
+    translate: none;
+  }
+}
+
 /* Hero — pantallas grandes (viewport ancho; no se pueden apuntar pulgadas
    físicas, se traduce a CSS px; p. ej. Pavilion 15" 1920×1080).
    La imagen del sello ya está centrada en su mitad derecha (`.hero-logo`
