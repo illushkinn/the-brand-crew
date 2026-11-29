@@ -30,7 +30,7 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
   if (fab && footer) {
     const observer = new IntersectionObserver(
       ([entry]) => fab.classList.toggle('is-hidden', entry.isIntersecting),
-      { threshold: 0.2 }
+      { threshold: 0.5 } // linger: recién se oculta con el footer medio entrado
     );
     observer.observe(footer);
   }
@@ -95,7 +95,7 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
     opacity: 0 !important;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
   }
 
   .whatsapp-floating svg {
