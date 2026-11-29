@@ -1009,10 +1009,23 @@
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  /* 4px por lado + punto de 4px = 12px entre textos (antes 20px) */
-  gap: 0.25rem;
+  /* El punto viaja DENTRO del link (::before), así no queda huérfano al
+     final de una línea cuando la fila se parte. */
+  column-gap: 0;
+  row-gap: 0.25rem;
   margin-top: 0.5rem;
   font-size: 0.75rem;
+}
+.footer .footer-link + .footer-link::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-inline: 0.25rem;
+  border-radius: 50%;
+  background: var(--body-dim);
+  opacity: 0.5;
+  vertical-align: middle;
 }
 .footer .footer-link {
   color: var(--body-dim);
@@ -1022,12 +1035,6 @@
 .footer .footer-link:hover {
   color: var(--crimson);
   text-decoration: underline;
-}
-.footer .footer-separator {
-  display: inline-flex;
-  align-items: center;
-  color: var(--body-dim);
-  opacity: 0.5;
 }
 .footer-social {
   display: flex;
