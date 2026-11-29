@@ -517,6 +517,14 @@
   }
 }
 
+/* 320px: con 1.5rem de padding lateral la fila legal queda 2px corta
+   (274px de contenido en 272px útiles) y se parte. Con 1rem entra. */
+@media (max-width: 340px) {
+  .footer-card {
+    padding-inline: 1rem;
+  }
+}
+
 /* ========================================
    LIGHT THEME STYLES (default)
    Last layer on purpose: must win the cascade
