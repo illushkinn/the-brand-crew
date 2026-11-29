@@ -1023,7 +1023,8 @@
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  /* 4px por lado + punto de 4px = 12px entre textos (antes 20px) */
+  gap: 0.25rem;
   margin-top: 0.5rem;
   font-size: 0.75rem;
 }
