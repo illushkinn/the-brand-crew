@@ -122,8 +122,15 @@
 
 @media (max-width: 767.98px) {
   .cta-dale {
-    font-size: 3.2rem;
+    /* "The Brand Crew." tiene que entrar en una línea: ~7.75x el font-size.
+       A 320px el ancho útil es 272px, así que el tope real es ~35px. */
+    font-size: clamp(2rem, 10.8vw, 3.2rem);
     font-weight: 700;
+  }
+  .cta-final h2 {
+    /* El punto final es un nodo de texto fuera del span: sin esto puede
+       caer solo a la línea de abajo. */
+    white-space: nowrap;
   }
   .cta-empecemos {
     font-size: 3.2rem;

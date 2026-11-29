@@ -181,7 +181,7 @@ export const dictionaries = {
       carlosSkills: ['Diseño gráfico', 'Identidad', 'Contenido'],
     },
     cta: {
-      title1: 'Arranquemos',
+      title1: 'The Brand Crew',
       title2: '',
       schedule: 'Agendar una llamada',
     },
@@ -471,7 +471,7 @@ export const dictionaries = {
       carlosSkills: ['Graphic Design', 'Identity', 'Content'],
     },
     cta: {
-      title1: "Let's get started",
+      title1: 'The Brand Crew',
       title2: '',
       schedule: 'Schedule a call',
     },
