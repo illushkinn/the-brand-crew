@@ -112,4 +112,41 @@ test.describe('Scroll to Top', () => {
     expect(label).toBeTruthy();
     expect(label).toContain('arriba');
   });
+
+  test.describe('mobile touch', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+    test('after tapping, the button does not stay visible from sticky :hover', async ({ page }) => {
+      const btn = page.locator('.scroll-to-top');
+
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect(btn).toHaveClass(/is-visible/, { timeout: 3000 });
+
+      await btn.tap();
+
+      await expect
+        .poll(() => page.evaluate(() => window.scrollY), {
+          timeout: 3000,
+          intervals: [50, 100, 250],
+          message: 'smooth scroll should reach the top',
+        })
+        .toBeLessThan(50);
+
+      const state = await page.evaluate(() => {
+        const el = document.getElementById('scrollToTop')!;
+        const cs = getComputedStyle(el);
+        return {
+          opacity: cs.opacity,
+          pointerEvents: cs.pointerEvents,
+          isVisible: el.classList.contains('is-visible'),
+          hovered: el.matches(':hover'),
+        };
+      });
+
+      // The class is gone; CSS must not resurrect the button through :hover.
+      expect(state.isVisible).toBe(false);
+      expect(state.opacity).toBe('0');
+      expect(state.pointerEvents).toBe('none');
+    });
+  });
 });
