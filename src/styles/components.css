@@ -1096,11 +1096,13 @@
   cursor: pointer;
   opacity: 0;
   transform: translateY(20px);
+  visibility: hidden;
   transition:
-    opacity 0.4s,
-    transform 0.4s,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.5s,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
   pointer-events: none;
   -webkit-tap-highlight-color: transparent;
   box-shadow:
@@ -1110,7 +1112,15 @@
 .scroll-to-top.is-visible {
   opacity: 1;
   transform: translateY(0);
+  visibility: visible;
   pointer-events: all;
+  /* mostrar: visibility inmediata; (ocultar usa el retardo de 0.5s) */
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
 }
 /* Sólo con hover real y sólo mientras el botón debe verse. Sin el
    `.is-visible`, el sticky :hover de touch resucitaba el botón (opacity 1)
