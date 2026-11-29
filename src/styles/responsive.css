@@ -280,6 +280,10 @@
     padding: 0 var(--space-lg);
     padding-top: 4vh;
     padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    /* Sin esto gana el height:100dvh de components.css y la sección ocupa
+       una pantalla entera con ~650px vacíos arriba del título. El piso
+       sigue siendo media pantalla. */
+    height: auto;
     min-height: 50vh;
   }
   .cta-final .cta-content {
