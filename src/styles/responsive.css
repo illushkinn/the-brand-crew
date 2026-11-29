@@ -267,9 +267,11 @@
     padding-bottom: 0;
   }
   .footer-card {
-    /* Card ajustado al contenido: 5.5rem cubre la zona del scroll-to-top
-       (20px del borde + 46px de alto + aire), no relleno muerto. */
-    padding: 1rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    /* Card ajustado al contenido. Antes reservaba 5.5rem de padding-bottom
+       para no tapar links con el scroll-to-top; con la fila legal abajo
+       generaba un vacío scrolleable. La liberación del scroll-to-top se
+       resuelve con scroll-to-top a la izquierda + arriba, no con vacío. */
+    padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
     gap: var(--space-md);
     align-items: center;
     text-align: center;
@@ -605,8 +607,14 @@
     border-color: oklch(0.42 0.08 200 / 0.35);
   }
 
-  /* Scroll-to-top: glass con tinte bordó */
+  /* Scroll-to-top: glass con tinte bordó. En mobile a la izquierda para
+     no tapar la fila legal centrada (ya no se reserva vacío abajo). */
   .scroll-to-top {
+    right: auto;
+    left: calc(20px + env(safe-area-inset-left, 0px));
+    /* subir + no-Y-overlap con la fila legal (ya no hay vacío scrolleable);
+       no toca al FAB de WhatsApp que flota bottom-right. */
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(135deg, oklch(0.42 0.08 200 / 0.10), oklch(0.42 0.08 200 / 0.03));
     border-color: oklch(0.42 0.08 200 / 0.3);
     box-shadow:
