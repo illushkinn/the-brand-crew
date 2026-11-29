@@ -9,7 +9,7 @@ const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section class="cta-final reveal" id="contacto" aria-label="Contact">
+<section class="cta-final" id="contacto" aria-label="Contact">
   <div class="cta-content">
     <h2><span class="cta-dale">{t('cta.title1')}</span>{t('cta.title2') && <span class="text-terracota cta-empecemos"> {t('cta.title2')}</span>}.</h2>
     <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn-lg btn-premium cta-btn" data-calendly-url={CALENDLY_URL}>

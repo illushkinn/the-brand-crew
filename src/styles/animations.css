@@ -35,14 +35,6 @@
 #faq.reveal {
   transform: none;
 }
-/* Footer: último bloque de la página. El translateY(32px) del reveal
-   extendía el overflow scrolleable; al revelarse lo encogía y el navegador
-   clampeaba el scroll (rebote al llegar al fondo). Fade-only: la opacidad
-   no afecta el layout. */
-.footer-card.reveal,
-.footer-card.reveal.visible {
-  transform: none;
-}
 .reveal-stagger .rv {
   opacity: 0;
   transform: translateY(28px);
