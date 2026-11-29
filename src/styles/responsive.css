@@ -716,4 +716,10 @@
     justify-self: center;
     translate: clamp(0px, 1vw, 1.25rem) 0;
   }
+  /* Achicar ligeramente el sello en pantallas anchas (notebooks >15",
+     ~Pavilion 15" 1920). `scale`, no `transform`: no choca con la
+     animación hero-logo-in, el `translate` ni el @container seal. */
+  .hero-split .hero-logo .hero-logo-ring {
+    scale: 0.9;
+  }
 }
