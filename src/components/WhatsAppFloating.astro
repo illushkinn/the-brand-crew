@@ -30,7 +30,7 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
   if (fab && footer) {
     const observer = new IntersectionObserver(
       ([entry]) => fab.classList.toggle('is-hidden', entry.isIntersecting),
-      { threshold: 0.5 } // linger: recién se oculta con el footer medio entrado
+      { threshold: 0.99 } // ~entero; 1.0 no dispara porque intersectionRatio ~0.999
     );
     observer.observe(footer);
   }
@@ -52,7 +52,7 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    opacity: 0;
+    opacity: 1;
     transform: scale(0.8);
     transition:
       opacity 0.3s ease,
@@ -68,8 +68,17 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
 
   @keyframes wa-float-in {
     to {
-      opacity: 1;
       transform: scale(1);
+    }
+  }
+
+  /* Fade-in CSS-only sin animar opacity en wa-float-in (no rompe el
+     fade-out de .is-hidden). Nada cambia con prefers-reduced-motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      .whatsapp-floating {
+        opacity: 0;
+      }
     }
   }
 
@@ -89,10 +98,11 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
     transform: scale(0.95);
   }
 
-  /* Con el footer a la vista. El !important de opacity es necesario porque
-     wa-float-in corre con fill: forwards y pisa cualquier opacity normal. */
+  /* Con el footer a la vista. Sin !important (bloquea el fundido); como
+     wa-float-in ya no anima opacity no hay conflicto. No se toca
+     animation/transform: si se remueve wa-float-in rearranca al volver. */
   .whatsapp-floating.is-hidden {
-    opacity: 0 !important;
+    opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.4s ease, visibility 0s linear 0.4s;
