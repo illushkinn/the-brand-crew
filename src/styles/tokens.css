@@ -76,7 +76,10 @@
   --charcoal: var(--oklch-charcoal);
   --charcoal-hover: var(--oklch-charcoal-hover);
   --slate: var(--oklch-slate);
-  --slate-dim: var(--oklch-slate-dim);
+  /* "dim" = texto secundario/atenuado. Reusa el primitivo --oklch-slate-dark
+     (mismo valor que --oklch-body-dim) en vez de un primitivo slate-dim que
+     no existía: el alias quedaba inválido. Así hereda el override del tema oscuro. */
+  --slate-dim: var(--oklch-slate-dark);
   --crimson: var(--oklch-crimson);
   --crimson-hover: var(--oklch-crimson-hover);
 
