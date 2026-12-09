@@ -269,8 +269,8 @@
   .footer-card {
     /* Card ajustado al contenido. Antes reservaba 5.5rem de padding-bottom
        para no tapar links con el scroll-to-top; con la fila legal abajo
-       generaba un vacío scrolleable. La liberación del scroll-to-top se
-       resuelve con scroll-to-top a la izquierda + arriba, no con vacío. */
+       generaba un vacío scrolleable. Se resuelve subiendo el scroll-to-top
+       (ver su @media mobile más abajo), no con vacío. */
     padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
     gap: var(--space-md);
     align-items: center;
@@ -607,14 +607,12 @@
     border-color: oklch(0.42 0.08 200 / 0.35);
   }
 
-  /* Scroll-to-top: glass con tinte bordó. En mobile a la izquierda para
-     no tapar la fila legal centrada (ya no se reserva vacío abajo). */
+  /* Scroll-to-top: glass con tinte bordó, en todas las resoluciones. La
+     posición NO se fija acá: la base es components.css (abajo a la derecha)
+     y el override mobile está justo después de este bloque. Este bloque llegó
+     a fijar `left`/`bottom` sin @media y el botón quedó a la izquierda también
+     en desktop. El botón sólo se ve con el footer en pantalla (scroll.js). */
   .scroll-to-top {
-    right: auto;
-    left: calc(20px + env(safe-area-inset-left, 0px));
-    /* subir + no-Y-overlap con la fila legal (ya no hay vacío scrolleable);
-       no toca al FAB de WhatsApp que flota bottom-right. */
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(135deg, oklch(0.42 0.08 200 / 0.10), oklch(0.42 0.08 200 / 0.03));
     border-color: oklch(0.42 0.08 200 / 0.3);
     box-shadow:
@@ -622,6 +620,19 @@
       0 1px 0 oklch(0.42 0.08 200 / 0.15) inset,
       0 0 0 1px oklch(0.42 0.08 200 / 0.05);
   }
+
+/* Mobile: sigue a la derecha, pero más arriba. La fila legal del footer va
+   centrada y ocupa casi todo el ancho, así que abajo a la derecha la taparía.
+   A 160px queda sobre la tarjeta del footer y no toca nada en NINGÚN instante:
+   el contenido del footer arranca a 137px del borde (a 320/360/390) y el FAB
+   de WhatsApp ocupa 76..128. Oculto el botón baja 20px (translateY), así que
+   su caja va de 140..186 (entrada) a 160..206 (reposo). */
+@media (max-width: 768px) {
+  .scroll-to-top {
+    bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (hover: hover) {
   .scroll-to-top.is-visible:hover {
     box-shadow:

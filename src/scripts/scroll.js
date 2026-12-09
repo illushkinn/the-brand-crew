@@ -34,28 +34,55 @@
   }
 
   // --- Scroll-to-top visibility ---
-  // IntersectionObserver sobre el hero: el botón aparece solo cuando el
-  // hero salió COMPLETO del viewport y desaparece solo al volver (el
-  // smooth scroll a top lo re-inserta en el viewport). Zero locks, zero
-  // timers — y funciona en iOS, donde `scrollend` no existe.
+  // El botón vive SOLO en el footer. Dos IntersectionObserver alimentan un
+  // único estado (threshold 0, como siempre: el único que no depende de
+  // ratios exactos):
+  //   visible ⇔ el footer está en el viewport Y el hero no.
+  // Al volver al hero el footer ya salió del viewport: se oculta en cuanto
+  // arranca el scroll de vuelta. La condición del hero cubre las páginas
+  // cortas en las que ambos se ven a la vez. Zero locks, zero timers — y
+  // funciona en iOS, donde `scrollend` no existe.
   function setButtonVisible(visible) {
     if (scrollToTop) scrollToTop.classList.toggle('is-visible', visible);
   }
 
-  let io = null;
+  const footer = document.querySelector('.footer');
+  let heroInView = !!hero;      // sin hero no hay nada que lo mantenga oculto
+  let footerInView = false;
+
+  function syncScrollToTop() {
+    setButtonVisible(footerInView && !heroInView);
+  }
+
+  let io = null;          // observer del hero
+  let footerIo = null;    // observer del footer
   let onScrollFallback = null;
 
-  if ('IntersectionObserver' in window && hero) {
-    io = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        setButtonVisible(!entry.isIntersecting);
-      });
-    }, { threshold: 0 });
-    io.observe(hero);
+  if ('IntersectionObserver' in window) {
+    if (hero) {
+      io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          heroInView = entry.isIntersecting;
+        });
+        syncScrollToTop();
+      }, { threshold: 0 });
+      io.observe(hero);
+    }
+    if (footer) {
+      footerIo = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          footerInView = entry.isIntersecting;
+        });
+        syncScrollToTop();
+      }, { threshold: 0 });
+      footerIo.observe(footer);
+    }
   } else {
-    // Fallback: sin IntersectionObserver o sin hero → scroll position
+    // Fallback sin IntersectionObserver → medir contra el viewport en scroll
     onScrollFallback = function() {
-      setButtonVisible((window.scrollY || window.pageYOffset) > window.innerHeight);
+      heroInView = !!hero && hero.getBoundingClientRect().bottom > 0;
+      footerInView = !!footer && footer.getBoundingClientRect().top < window.innerHeight;
+      syncScrollToTop();
     };
     window.addEventListener('scroll', onScrollFallback, { passive: true });
     onScrollFallback();
@@ -99,9 +126,12 @@
       scrollToTop.removeEventListener('click', handleScrollToTopClick);
     }
 
-    // Disconnect IntersectionObserver
+    // Disconnect IntersectionObservers
     if (io) {
       io.disconnect();
+    }
+    if (footerIo) {
+      footerIo.disconnect();
     }
 
     // Remove fallback scroll listener if it was used
