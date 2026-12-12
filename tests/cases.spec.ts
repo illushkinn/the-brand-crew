@@ -56,7 +56,7 @@ test.describe('Cases bento gallery', () => {
     );
 
     const linked = page.locator('.resultado-card').filter({ has: page.locator('a.resultado-link') });
-    expect(await linked.count()).toBe(4);
+    expect(await linked.count()).toBe(5);
   });
 
   test('MT case sheet shows summary, build list and next case', async ({ page }) => {
@@ -64,7 +64,9 @@ test.describe('Cases bento gallery', () => {
     await expect(page).toHaveURL(/\/casos\/mt-proyecto-tecnologico$/);
     await expect(page.locator('h1.case-title')).toContainText('MT Proyecto Tecnológico');
     await expect(page.locator('.case-build li')).toHaveCount(3);
-    await expect(page.locator('.case-result')).toHaveCount(1);
+    await expect(page.locator('.case-result')).toHaveCount(2);
+    await expect(page.locator('.case-gallery-item')).toHaveCount(4);
+    await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://mt-proyecto-tecnologico.vercel.app/');
     await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/luisito-playa-grande');
   });
 

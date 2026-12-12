@@ -26,6 +26,12 @@ export interface CaseStudyMetric {
   rating?: boolean;
 }
 
+export interface CaseStudyGalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface CaseStudy {
   key: string;
   slug: string;
@@ -33,6 +39,7 @@ export interface CaseStudy {
   url?: string;
   logo: CaseStudyLogo;
   screenshot?: string;
+  gallery?: CaseStudyGalleryImage[];
   /** Static per-client accent (oklch). Decorative only: bars/rings, never text. */
   accent: string;
   featured?: boolean;
@@ -135,10 +142,18 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       summary: t('caseStudies.mtSummary'),
       build: [t('caseStudies.mtBuild1'), t('caseStudies.mtBuild2'), t('caseStudies.mtBuild3')],
       name: 'MT Proyecto Tecnológico',
+      url: 'https://mt-proyecto-tecnologico.vercel.app/',
       logo: { kind: 'letter', letter: 'MT' },
       screenshot: '/assets/mt-proyecto.webp',
+      gallery: [
+        { src: '/assets/mt/01-hero.webp', alt: t('caseStudies.mtGallery1Alt'), caption: t('caseStudies.mtGallery1Caption') },
+        { src: '/assets/mt/02-modelos.webp', alt: t('caseStudies.mtGallery2Alt'), caption: t('caseStudies.mtGallery2Caption') },
+        { src: '/assets/mt/03-como-funciona.webp', alt: t('caseStudies.mtGallery3Alt'), caption: t('caseStudies.mtGallery3Caption') },
+        { src: '/assets/mt/04-servicios.webp', alt: t('caseStudies.mtGallery4Alt'), caption: t('caseStudies.mtGallery4Caption') },
+      ],
       metrics: [
         { value: t('caseStudies.mtMetric1Value'), label: t('caseStudies.mtMetric1Label') },
+        { value: t('caseStudies.mtMetric2Value'), label: t('caseStudies.mtMetric2Label') },
       ],
     },
   ];

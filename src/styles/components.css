@@ -1088,9 +1088,34 @@
   outline-offset: 4px;
   border-radius: 4px;
 }
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.case-gallery-item { margin: 0; }
+.case-gallery-item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.case-gallery-item figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--body-dim);
+  margin-top: 0.5rem;
+}
 @media (max-width: 900px) {
   .case-hero { grid-template-columns: 1fr; }
   .case-build { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .case-gallery { grid-template-columns: 1fr; }
 }
 .resultados .section-title { margin-bottom: 1.5rem; }
 .resultados .resultado-tag,

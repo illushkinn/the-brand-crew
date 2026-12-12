@@ -90,6 +90,22 @@ const backHref = `${getHomeLink(lang)}#casos`;
     </div>
   </section>
 
+  {c.gallery && c.gallery.length > 0 && (
+    <section class="case-section" aria-labelledby="case-gallery-title">
+      <h2 id="case-gallery-title" class="case-h2">{t('caseStudies.galleryTitle')}</h2>
+      <div class="case-gallery">
+        {
+          c.gallery.map((g) => (
+            <figure class="case-gallery-item">
+              <img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="1000" height="600" />
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+  )}
+
   {nextCase && (
     <nav class="case-next" aria-label={t('caseStudies.nextProject')}>
       <span class="mono case-next-label">{t('caseStudies.nextProject')}</span>
