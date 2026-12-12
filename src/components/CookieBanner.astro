@@ -55,5 +55,7 @@ const privacyHref = getPrivacyLink(lang);
   acceptBtn?.addEventListener('click', () => {
     writeConsent('accepted');
     banner?.classList.remove('visible');
+    // GTM (BaseLayout) escucha esto para cargar recién con consentimiento.
+    window.dispatchEvent(new CustomEvent('tbc:consent-accepted'));
   });
 </script>

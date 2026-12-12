@@ -185,6 +185,44 @@ const breadcrumbSchema =
 <head>
   <meta charset="UTF-8">
   <script is:inline>history.scrollRestoration='manual';</script>
+  <!-- Google Tag Manager (GTM-58KWJNPP): carga solo tras aceptar cookies.
+       CookieBanner despacha `tbc:consent-accepted` al aceptar. -->
+  <script is:inline>
+    (function () {
+      var GTM_ID = 'GTM-58KWJNPP';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      var gtmLoaded = false;
+      function loadGTM() {
+        if (gtmLoaded) return;
+        gtmLoaded = true;
+        window.gtag('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted'
+        });
+        var firstScript = document.getElementsByTagName('script')[0];
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+        firstScript.parentNode.insertBefore(script, firstScript);
+      }
+      function hasAcceptedCookies() {
+        try { return window.localStorage.getItem('tbc-cookie-consent') === 'accepted'; }
+        catch { return false; }
+      }
+      if (hasAcceptedCookies()) loadGTM();
+      window.addEventListener('tbc:consent-accepted', loadGTM);
+    })();
+  </script>
   <meta name="color-scheme" content="only light">
   <meta name="darkreader-lock">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
