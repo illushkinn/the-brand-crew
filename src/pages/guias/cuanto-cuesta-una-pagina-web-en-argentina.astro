@@ -212,6 +212,11 @@ const errores = [
 </BaseLayout>
 
 <style>
+  /* Guía: el line-height global de h1/h2 (0.92) encima los títulos multilínea.
+     Overrides locales, sin tocar Privacy/Terms. */
+  .legal-title { line-height: 1.15; }
+  .legal-h2 { line-height: 1.25; }
+  .legal-p { line-height: 1.8; }
   .guia-list {
     list-style: disc;
     margin: 0.5rem 0 1.5rem 1.4rem;
@@ -220,8 +225,8 @@ const errores = [
     list-style: decimal;
   }
   .guia-list li {
-    margin-bottom: 0.8rem;
-    line-height: 1.65;
+    margin-bottom: 1rem;
+    line-height: 1.75;
     color: var(--body-dim);
     padding-left: 0.25rem;
   }
@@ -259,7 +264,7 @@ const errores = [
     padding: 0.9rem 0.75rem;
     border-bottom: 1px solid var(--border);
     color: var(--body-dim);
-    line-height: 1.55;
+    line-height: 1.65;
     vertical-align: top;
   }
   .precio-tabla tbody tr:last-child td {
