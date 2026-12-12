@@ -72,6 +72,10 @@ export const dictionaries = {
       escoltaMetric1Label: 'Años de experiencia',
       escoltaMetric2Value: 'Miami, FL',
       escoltaMetric2Label: 'Estados Unidos',
+      // MT Proyecto Tecnológico
+      mtTag: 'Nuevo cliente · Mar del Plata',
+      mtMetric1Value: 'Nuevo cliente',
+      mtMetric1Label: 'Sitio corporativo',
     },
     comoFunciona: {
       kicker: 'Cómo trabajamos',
@@ -364,6 +368,10 @@ export const dictionaries = {
       escoltaMetric1Label: 'Years of experience',
       escoltaMetric2Value: 'Miami, FL',
       escoltaMetric2Label: 'United States',
+      // MT Proyecto Tecnológico
+      mtTag: 'New client · Mar del Plata',
+      mtMetric1Value: 'New client',
+      mtMetric1Label: 'Corporate website',
     },
     comoFunciona: {
       kicker: 'How we work',

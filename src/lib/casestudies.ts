@@ -101,5 +101,14 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
         { value: t('caseStudies.pragmaMetric2Value'), label: t('caseStudies.pragmaMetric2Label') },
       ],
     },
+    {
+      key: 'mt-proyecto',
+      name: 'MT Proyecto Tecnológico',
+      logo: { kind: 'letter', letter: 'MT' },
+      screenshot: '/assets/mt-proyecto.webp',
+      metrics: [
+        { value: t('caseStudies.mtMetric1Value'), label: t('caseStudies.mtMetric1Label') },
+      ],
+    },
   ];
 }
