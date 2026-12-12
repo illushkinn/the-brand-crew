@@ -153,7 +153,6 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       ],
       metrics: [
         { value: t('caseStudies.mtMetric1Value'), label: t('caseStudies.mtMetric1Label') },
-        { value: t('caseStudies.mtMetric2Value'), label: t('caseStudies.mtMetric2Label') },
       ],
     },
   ];

@@ -23,6 +23,7 @@ test.describe('Cases bento gallery', () => {
     await expect(page.locator('#resultadosPrev')).toHaveCount(0);
     await expect(page.locator('#resultadosNext')).toHaveCount(0);
     await expect(page.locator('.resultados-bento')).toHaveCSS('display', 'grid');
+    await expect(page.locator('#casos')).not.toContainText('Talcahuano');
     for (let i = 0; i < 6; i++) {
       await expect(cards.nth(i).locator('.resultado-avatar')).toBeVisible();
       await expect(cards.nth(i).locator('.resultado-nombre')).toBeVisible();
@@ -71,7 +72,8 @@ test.describe('Cases bento gallery', () => {
     await expect(page).toHaveURL(/\/casos\/mt-proyecto-tecnologico$/);
     await expect(page.locator('h1.case-title')).toContainText('MT Proyecto Tecnológico');
     await expect(page.locator('.case-build li')).toHaveCount(3);
-    await expect(page.locator('.case-result')).toHaveCount(2);
+    await expect(page.locator('.case-result')).toHaveCount(1);
+    await expect(page.locator('.case-sheet')).not.toContainText('Talcahuano');
     await expect(page.locator('.case-gallery-item')).toHaveCount(4);
     await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://mt-proyecto-tecnologico.vercel.app/');
     await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/luisito-playa-grande');
