@@ -266,6 +266,25 @@
 .navbar-brand .logo-isotype {
   filter: brightness(0);
 }
+/* Hero oscuro (rescate del 11/09): mientras la navbar transparente está
+   sobre el hero, su texto va claro. Al scrollear, .scrolled recupera el
+   fondo claro actual. Con el menú abierto, manda el overlay claro. */
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .nav-links a,
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .lang-btn,
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .hamburger {
+  color: oklch(0.92 0.02 200);
+}
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .nav-links a:hover,
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .lang-btn:hover {
+  color: var(--white);
+}
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .lang-btn.is-active {
+  color: var(--white);
+  background: oklch(1 0 0 / 0.14);
+}
+body:has(#inicio) .navbar:not(.scrolled):not(.is-menu-open) .lang-separator {
+  color: oklch(0.92 0.02 200 / 0.55);
+}
 /* Logo progress ring — scroll indicator */
 .logo-progress-ring {
   position: absolute;
@@ -557,6 +576,38 @@
   transform: translateY(1px) scale(0.985);
   scale: 1;
 }
+/* Hero rescatado: solo su CTA lleva el degradado estático, sin movimiento
+   ni sombra dura. El CTA final conserva el contrato anterior. El color de
+   fondo sólido queda como fallback bajo la imagen degradada. */
+.hero-actions .btn-premium {
+  background-color: var(--terracota);
+  background-image: linear-gradient(135deg, var(--terracota), var(--crimson));
+  box-shadow: none !important;
+  transition: none;
+}
+@media (hover: hover) and (pointer: fine) {
+.hero-actions .btn-premium:hover {
+  background-color: var(--terracota-hover);
+  background-image: linear-gradient(135deg, var(--terracota-hover), var(--crimson-hover));
+  box-shadow: none !important;
+  transform: none;
+  scale: 1;
+}
+}
+.hero-actions .btn-premium:active {
+  background-color: var(--terracota-hover);
+  background-image: linear-gradient(135deg, var(--terracota-hover), var(--crimson-hover));
+  box-shadow: none !important;
+  transform: none;
+  scale: 1;
+}
+.hero-actions .btn-premium:focus-visible {
+  background-color: var(--terracota);
+  background-image: linear-gradient(135deg, var(--terracota), var(--crimson));
+  box-shadow: 0 0 0 3px oklch(0.92 0.02 200 / 0.55) !important;
+  transform: none;
+  scale: 1;
+}
 .hero-b2b-tags {
   display: flex;
   gap: 0.5rem;
@@ -672,6 +723,11 @@
   display: block;
   max-width: 100%;
   height: auto;
+}
+/* El hero rescatado es oscuro en tema claro: el isotipo, que viene en negro
+   puro, se invierte para leerse sobre el verde petróleo. */
+.hero .hero-isotype .logo-isotype {
+  filter: brightness(0) invert(1);
 }
 
 /* ========================================
