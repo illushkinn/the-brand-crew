@@ -42,10 +42,8 @@ const allAtLeast = (c: { r: number; g: number; b: number }, n: number) =>
 
 // Opción A (brand decision): the site is locked to LIGHT. System dark
 // preference must never change it (Chrome auto-dark, force-dark, Dark Reader).
-// Exception by explicit rescue request: the home hero is a fixed dark-petrol
-// band with light text, independent of the system preference. The rest of
-// the page (starting with <body>) stays light. The audited dormant dark
-// palette still activates only via a manual [data-theme="dark"] attribute.
+// The audited dark palette ships DORMANT: it activates only via a manual
+// [data-theme="dark"] attribute on <html> (groundwork for Option B).
 const setDark = (page: Page) =>
   page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
 
@@ -62,8 +60,8 @@ test.describe('Theme lock (Opción A: light fijo de marca)', () => {
 
     const h1 = await channels(page, 'h1.hero-title', 'color');
     expect(
-      allAtLeast(h1, 200),
-      `h1.hero-title should be light on the dark hero, got ${h1.value} -> rgb(${h1.r},${h1.g},${h1.b})`
+      allAtMost(h1, 80),
+      `h1.hero-title should be dark, got ${h1.value} -> rgb(${h1.r},${h1.g},${h1.b})`
     ).toBe(true);
   });
 
@@ -79,14 +77,14 @@ test.describe('Theme lock (Opción A: light fijo de marca)', () => {
 
     const h1 = await channels(page, 'h1.hero-title', 'color');
     expect(
-      allAtLeast(h1, 200),
-      `h1.hero-title must stay light on the dark hero, got ${h1.value} -> rgb(${h1.r},${h1.g},${h1.b})`
+      allAtMost(h1, 80),
+      `h1.hero-title must stay dark, got ${h1.value} -> rgb(${h1.r},${h1.g},${h1.b})`
     ).toBe(true);
 
     const sub = await channels(page, 'p.hero-sub', 'color');
     expect(
-      allAtLeast(sub, 180),
-      `p.hero-sub must stay light on the dark hero, got ${sub.value} -> rgb(${sub.r},${sub.g},${sub.b})`
+      allAtMost(sub, 80),
+      `p.hero-sub must stay dark, got ${sub.value} -> rgb(${sub.r},${sub.g},${sub.b})`
     ).toBe(true);
   });
 
