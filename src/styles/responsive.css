@@ -92,9 +92,6 @@
     font-size: 0.65rem;
     margin-bottom: 0.1rem;
   }
-  .resultado-screenshot img {
-    max-height: 120px;
-  }
   .glass-card {
     padding: 1.25rem;
   }
@@ -212,38 +209,7 @@
     transform-origin: center;
   }
 
-  .resultados-grid {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scroll-padding: 0;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 0.5rem;
-  }
-  .resultados-grid::-webkit-scrollbar { display: none; }
-  .resultados-grid .glass-card {
-    /* One card per view: size to the grid itself, not the viewport, so the
-       section and carousel padding can't push the card's edge out of view */
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-  }
-  .resultado-screenshot img {
-    max-height: 120px;
-  }
-  .resultados-carousel {
-    padding: 0 0.25rem;
-  }
-  .resultados-arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-  .resultados-arrow--prev { left: -2px; }
-  .resultados-arrow--next { right: -2px; }
+  /* Casos: bento de una columna en mobile (sin carrusel). */
   .section-title {
     margin-bottom: 1rem;
   }
@@ -408,19 +374,7 @@
     margin-top: var(--space-md);
     margin-bottom: 3.5rem;
   }
-  .resultados-grid {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    gap: 0.75rem;
-  }
-  .resultados-grid::-webkit-scrollbar { display: none; }
-  .resultados-grid .glass-card {
-    flex: 0 0 calc(50% - 0.375rem);
-    scroll-snap-align: start;
-  }
+  /* Casos: la grilla bento de components.css ya pasa a 2 columnas <=900px. */
   .hero-actions .btn-lg {
     padding: 0.75rem 1.8rem;
     font-size: 1rem;

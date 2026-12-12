@@ -126,6 +126,17 @@ test.describe('FAQ Accordion', () => {
     }
   });
 
+  test('accordion animates fast (transition <= 0.3s)', async ({ page }) => {
+    const answerDur = await page.locator('.faq-answer').first().evaluate(
+      (el) => parseFloat(window.getComputedStyle(el).transitionDuration) || 0
+    );
+    const chevronDur = await page.locator('.faq-chevron').first().evaluate(
+      (el) => parseFloat(window.getComputedStyle(el).transitionDuration) || 0
+    );
+    expect(answerDur).toBeLessThanOrEqual(0.3);
+    expect(chevronDur).toBeLessThanOrEqual(0.3);
+  });
+
   test('chevron rotates when item opens', async ({ page }) => {
     const firstQuestion = page.locator('.faq-question').first();
     const chevron = firstQuestion.locator('.faq-chevron');

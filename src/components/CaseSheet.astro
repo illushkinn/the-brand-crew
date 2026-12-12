@@ -1,0 +1,102 @@
+---
+// CaseSheet.astro — Ficha de caso: plantilla única y personalizada por cliente.
+// Sin JS: hero con métricas, resumen, entregables, señales y siguiente caso.
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/ui';
+import type { CaseStudy } from '../lib/casestudies';
+import { getCaseLink, getHomeLink } from '../lib/routing';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang?: Lang;
+  caseStudy: CaseStudy;
+  nextCase?: CaseStudy;
+}
+
+const { lang = 'es', caseStudy: c, nextCase } = Astro.props;
+const t = useTranslations(lang);
+const tag = t(`caseStudies.${c.key}Tag`);
+const backHref = `${getHomeLink(lang)}#casos`;
+---
+
+<article class="case-sheet" style={`--case-accent:${c.accent}`}>
+  <a class="case-back" href={backHref}>← {t('caseStudies.backToCases')}</a>
+
+  <header class="case-hero">
+    <div class="case-hero-text">
+      <span class="mono case-tag">{tag}</span>
+      <h1 class="case-title">{c.name}</h1>
+      <p class="case-summary">{c.summary}</p>
+      <div class="case-hero-actions">
+        {c.url && (
+          <a class="btn btn-premium case-visit" href={c.url} target="_blank" rel="noopener">
+            {t('caseStudies.visitSite')}
+            <Icon name="arrow-external" size={16} strokeWidth={2} />
+          </a>
+        )}
+      </div>
+      <dl class="case-signals">
+        {
+          c.metrics.map((m) => (
+            <div class="case-signal">
+              <dt class="case-signal-label">{m.label}</dt>
+              <dd class="case-signal-value">{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <figure class="case-figure">
+      <span class={`resultado-avatar case-avatar${c.logo.kind === 'letter' ? ' letter-avatar' : c.logo.class ? ` ${c.logo.class}` : ''}`}>
+        {c.logo.kind === 'letter' ? (
+          <>{c.logo.letter}</>
+        ) : (
+          <img src={c.logo.src} alt={c.logo.alt} class={c.logo.kind === 'img' && c.logo.class === 'invert-dark' ? 'invert-dark' : undefined} width="48" height="48" decoding="async" />
+        )}
+      </span>
+      {c.screenshot && (
+        <img
+          class="case-shot"
+          src={c.screenshot}
+          srcset={`${c.screenshot.replace(/\.webp$/, '-400.webp')} 400w, ${c.screenshot} 600w`}
+          sizes="(max-width: 900px) 92vw, 560px"
+          alt={`Screenshot de ${c.name}`}
+          decoding="async"
+          width="600"
+          height="280"
+        />
+      )}
+    </figure>
+  </header>
+
+  <section class="case-section" aria-labelledby="case-built-title">
+    <h2 id="case-built-title" class="case-h2">{t('caseStudies.builtTitle')}</h2>
+    <ul class="case-build">
+      {c.build.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section class="case-section" aria-labelledby="case-results-title">
+    <h2 id="case-results-title" class="case-h2">{t('caseStudies.resultsTitle')}</h2>
+    <div class="case-results">
+      {
+        c.metrics.map((m) => (
+          <div class="case-result">
+            <span class="case-result-value">{m.value}</span>
+            <span class="case-result-label">{m.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {nextCase && (
+    <nav class="case-next" aria-label={t('caseStudies.nextProject')}>
+      <span class="mono case-next-label">{t('caseStudies.nextProject')}</span>
+      <a class="case-next-link" href={getCaseLink(lang, nextCase.slug)}>
+        <span class="case-next-name">{nextCase.name}</span>
+        <span class="case-next-arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  )}
+</article>

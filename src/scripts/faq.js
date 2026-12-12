@@ -2,11 +2,19 @@
 (function() {
   'use strict';
 
-  const faqItems = document.querySelectorAll('.faq-item');
-  const questionHandlers = new WeakMap();
+  const list = document.querySelector('.faq-list');
+  if (!list) return;
+
+  const answers = new Set(
+    Array.from(list.querySelectorAll('.faq-item')).map((item) => item.querySelector('.faq-answer')).filter(Boolean)
+  );
   const releaseTimers = new WeakMap();
 
+  let openQuestion = null;
+  let openAnswer = null;
+
   function clearRelease(answer) {
+    if (!answer) return;
     const timer = releaseTimers.get(answer);
     if (timer) {
       clearTimeout(timer);
@@ -31,72 +39,70 @@
     answer.style.maxHeight = '0';
   }
 
-  faqItems.forEach(function(item) {
-    const question = item.querySelector('.faq-question');
-    const answer = item.querySelector('.faq-answer');
+  // Delegated transitionend: release the px cap once, instead of one
+  // listener per answer.
+  function handleTransitionEnd(event) {
+    if (event.propertyName === 'max-height' && event.target.classList.contains('is-open')) {
+      releaseCap(event.target);
+    }
+  }
 
-    // Once the expand transition ends, drop the height cap. A px cap measured
-    // once would clip the answer if its content reflows later (font swap,
-    // resize, zoom).
-    answer.addEventListener('transitionend', function(event) {
-      if (event.propertyName === 'max-height' && answer.classList.contains('is-open')) {
-        releaseCap(answer);
-      }
-    });
+  function handleQuestionClick(event) {
+    const question = event.target.closest('.faq-question');
+    if (!question || !list.contains(question)) return;
 
-    const handleQuestionClick = function(e) {
-      e.stopPropagation();
-      const isOpen = question.getAttribute('aria-expanded') === 'true';
+    const item = question.closest('.faq-item');
+    const answer = item && item.querySelector('.faq-answer');
+    if (!answer) return;
 
-      // Close all items
-      faqItems.forEach(function(otherItem) {
-        const otherQ = otherItem.querySelector('.faq-question');
-        const otherA = otherItem.querySelector('.faq-answer');
-        otherQ.setAttribute('aria-expanded', 'false');
-        collapse(otherA);
-      });
+    const isOpen = question.getAttribute('aria-expanded') === 'true';
 
-      // Open this item if it was closed
-      if (!isOpen) {
-        question.setAttribute('aria-expanded', 'true');
-        answer.classList.add('is-open');
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-        // Reduced motion has no transition (so no transitionend), and a
-        // dropped transition must never leave the cap stuck: release it now
-        // or on a timer that mirrors the transition duration.
-        const duration = parseFloat(window.getComputedStyle(answer).transitionDuration) || 0;
-        if (duration === 0) {
-          releaseCap(answer);
-        } else {
-          clearRelease(answer);
-          releaseTimers.set(
-            answer,
-            setTimeout(function() {
-              releaseCap(answer);
-            }, duration * 1000 + 100)
-          );
-        }
-      }
-    };
+    // Single-open: close only the tracked open item (no full-list scan).
+    if (openAnswer && openAnswer !== answer) {
+      collapse(openAnswer);
+      openQuestion && openQuestion.setAttribute('aria-expanded', 'false');
+      openQuestion = null;
+      openAnswer = null;
+    }
 
-    question.addEventListener('click', handleQuestionClick);
-    questionHandlers.set(question, handleQuestionClick);
-  });
+    if (isOpen) {
+      collapse(answer);
+      question.setAttribute('aria-expanded', 'false');
+      openQuestion = null;
+      openAnswer = null;
+      return;
+    }
 
-  /**
-   * Cleanup function to prevent memory leaks
-   * Removes all event listeners
-   */
-  function cleanup() {
-    faqItems.forEach(function(item) {
-      const question = item.querySelector('.faq-question');
-      const answer = item.querySelector('.faq-answer');
-      const handler = questionHandlers.get(question);
-      if (handler) {
-        question.removeEventListener('click', handler);
-      }
+    question.setAttribute('aria-expanded', 'true');
+    answer.classList.add('is-open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+    openQuestion = question;
+    openAnswer = answer;
+
+    // Reduced motion has no transition (so no transitionend), and a dropped
+    // transition must never leave the cap stuck: release it now or on a
+    // timer that mirrors the transition duration.
+    const duration = parseFloat(window.getComputedStyle(answer).transitionDuration) || 0;
+    if (duration === 0) {
+      releaseCap(answer);
+    } else {
       clearRelease(answer);
-    });
+      releaseTimers.set(
+        answer,
+        setTimeout(function() {
+          releaseCap(answer);
+        }, duration * 1000 + 100)
+      );
+    }
+  }
+
+  list.addEventListener('click', handleQuestionClick);
+  list.addEventListener('transitionend', handleTransitionEnd);
+
+  function cleanup() {
+    list.removeEventListener('click', handleQuestionClick);
+    list.removeEventListener('transitionend', handleTransitionEnd);
+    answers.forEach(clearRelease);
   }
 
   // Listen for Astro page transitions to cleanup before swap

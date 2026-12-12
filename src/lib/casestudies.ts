@@ -28,10 +28,16 @@ export interface CaseStudyMetric {
 
 export interface CaseStudy {
   key: string;
+  slug: string;
   name: string;
   url?: string;
   logo: CaseStudyLogo;
   screenshot?: string;
+  /** Static per-client accent (oklch). Decorative only: bars/rings, never text. */
+  accent: string;
+  featured?: boolean;
+  summary: string;
+  build: string[];
   metrics: CaseStudyMetric[];
 }
 
@@ -46,6 +52,11 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
   return [
     {
       key: 'luisito',
+      slug: 'luisito-playa-grande',
+      featured: true,
+      accent: 'oklch(0.55 0.16 35)',
+      summary: t('caseStudies.luisitoSummary'),
+      build: [t('caseStudies.luisitoBuild1'), t('caseStudies.luisitoBuild2'), t('caseStudies.luisitoBuild3')],
       name: 'Luisito Playa Grande',
       // El dominio propio (luisitoplayagrande.com) está caído (NXDOMAIN);
       // el sitio vive en el deployment de Vercel.
@@ -58,6 +69,10 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
     },
     {
       key: 'apolonia',
+      slug: 'apolonia',
+      accent: 'oklch(0.55 0.15 150)',
+      summary: t('caseStudies.apoloniaSummary'),
+      build: [t('caseStudies.apoloniaBuild1'), t('caseStudies.apoloniaBuild2'), t('caseStudies.apoloniaBuild3')],
       name: 'Apolonia',
       url: 'https://verduleria-apolonia-mar-del-plata.vercel.app',
       logo: { kind: 'img', src: '/assets/logos/apolonia.svg', alt: 'Logotipo de Apolonia' },
@@ -69,6 +84,10 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
     },
     {
       key: 'hoco',
+      slug: 'hoco',
+      accent: 'oklch(0.52 0.14 285)',
+      summary: t('caseStudies.hocoSummary'),
+      build: [t('caseStudies.hocoBuild1'), t('caseStudies.hocoBuild2'), t('caseStudies.hocoBuild3')],
       name: 'Hoco - Accesorios Premium',
       url: 'https://hococatalog.vercel.app',
       logo: { kind: 'letter', letter: 'H' },
@@ -81,6 +100,10 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
     },
     {
       key: 'escolta',
+      slug: 'escolta-miami',
+      accent: 'oklch(0.45 0.08 240)',
+      summary: t('caseStudies.escoltaSummary'),
+      build: [t('caseStudies.escoltaBuild1'), t('caseStudies.escoltaBuild2'), t('caseStudies.escoltaBuild3')],
       name: 'Escolta Miami',
       url: 'https://escoltamiami.com',
       logo: { kind: 'img', src: '/assets/logos/escolta-miami.png', alt: 'Logotipo de Escolta Miami', class: 'dark-bg' },
@@ -92,6 +115,10 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
     },
     {
       key: 'pragma',
+      slug: 'pragma',
+      accent: 'oklch(0.52 0.10 190)',
+      summary: t('caseStudies.pragmaSummary'),
+      build: [t('caseStudies.pragmaBuild1'), t('caseStudies.pragmaBuild2'), t('caseStudies.pragmaBuild3')],
       name: 'Pragma',
       // Sin URL: el dominio histórico (pragma.com.ar) ya no resuelve (NXDOMAIN).
       logo: { kind: 'img', src: '/assets/logos/pragma.webp', alt: 'Logotipo de Pragma', class: 'dark-bg' },
@@ -103,6 +130,10 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
     },
     {
       key: 'mt-proyecto',
+      slug: 'mt-proyecto-tecnologico',
+      accent: 'oklch(0.58 0.13 220)',
+      summary: t('caseStudies.mtSummary'),
+      build: [t('caseStudies.mtBuild1'), t('caseStudies.mtBuild2'), t('caseStudies.mtBuild3')],
       name: 'MT Proyecto Tecnológico',
       logo: { kind: 'letter', letter: 'MT' },
       screenshot: '/assets/mt-proyecto.webp',

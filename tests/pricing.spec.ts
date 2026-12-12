@@ -18,6 +18,12 @@ test.describe('Pricing smoke', () => {
     await expect(page.locator('.plan-footnote')).toContainText('Solo 3 proyectos por mes');
   });
 
+  test('does not render the old subtitle under the Pricing heading', async ({ page }) => {
+    await gotoPricing(page);
+    await expect(page.locator('#precios .section-sub')).toHaveCount(0);
+    await expect(page.locator('#precios')).not.toContainText('empieza a vender online');
+  });
+
   test('renders 3 plan cards with exactly 4 features each', async ({ page }) => {
     await gotoPricing(page);
     const cards = page.locator('#precios .plan-card');

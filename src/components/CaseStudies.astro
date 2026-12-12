@@ -1,87 +1,98 @@
 ---
-// CaseStudies.astro - Case study carousel with navigation
+// CaseStudies.astro — Bento gallery of client work (static CSS grid, no JS).
+// Each tile links to its internal case sheet (/casos/<slug>); the external
+// live-site link stays secondary when the client has a public URL.
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import { getCaseStudies } from '../lib/casestudies';
+import { getCaseLink } from '../lib/routing';
 import Icon from './Icon.astro';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
 const cases = getCaseStudies(lang);
-
+const viewSheet = t('caseStudies.viewSheet');
 ---
 
 <section class="section resultados reveal-stagger" id="casos" aria-label="Case Studies">
   <span class="section-label mono text-terracota">{t('caseStudies.kicker')}</span>
   <h2 class="section-title">{t('caseStudies.title1')} {t('caseStudies.title2')}.</h2>
-  <div class="resultados-carousel rv">
-    <button class="resultados-arrow resultados-arrow--prev" id="resultadosPrev" aria-label={`${t('caseStudies.previousCase')} ‹`}>‹</button>
-    <div class="resultados-grid">
-      {
-        cases.map((c) => {
-          const name = c.name;
-          const tag = t(`caseStudies.${c.key}Tag`);
-          const seeCase = t('caseStudies.seeCase');
-          return (
-            <article class="glass-card resultado-card">
-              <div class="resultado-header">
-                <div class={`resultado-avatar${c.logo.kind === 'letter' ? ' letter-avatar' : c.logo.class ? ` ${c.logo.class}` : ''}`}>
-                  {c.logo.kind === 'letter' ? (
-                    <>{c.logo.letter}</>
-                  ) : (
-                    <img src={c.logo.src} alt={c.logo.alt} class={c.logo.kind === 'img' && c.logo.class === 'invert-dark' ? 'invert-dark' : undefined} width="48" height="48" loading="lazy" decoding="async" />
-                  )}
-                </div>
-                <div class="resultado-info">
-                  <span class="mono resultado-tag">
-                    {tag}
-                  </span>
-                  <h3 class="resultado-nombre">{name}</h3>
-                  {c.url && (
-                    <a href={c.url} class="resultado-link" target="_blank" rel="noopener">
-                      {seeCase}<span class="sr-only">: {name}</span>
-                      <Icon name="arrow-external" size={16} strokeWidth={2} />
-                    </a>
-                  )}
-                </div>
+  <div class="resultados-bento rv">
+    {
+      cases.map((c) => {
+        const name = c.name;
+        const tag = t(`caseStudies.${c.key}Tag`);
+        const seeCase = t('caseStudies.seeCase');
+        const detailHref = getCaseLink(lang, c.slug);
+        return (
+          <article
+            class:list={['glass-card', 'resultado-card', { 'is-featured': c.featured }]}
+            style={`--case-accent:${c.accent}`}
+          >
+            <div class="resultado-accent" aria-hidden="true" />
+            <div class="resultado-header">
+              <div class={`resultado-avatar${c.logo.kind === 'letter' ? ' letter-avatar' : c.logo.class ? ` ${c.logo.class}` : ''}`}>
+                {c.logo.kind === 'letter' ? (
+                  <>{c.logo.letter}</>
+                ) : (
+                  <img src={c.logo.src} alt={c.logo.alt} class={c.logo.kind === 'img' && c.logo.class === 'invert-dark' ? 'invert-dark' : undefined} width="48" height="48" loading="lazy" decoding="async" />
+                )}
               </div>
-              {c.screenshot && (
-                <div class="resultado-screenshot">
+              <div class="resultado-info">
+                <span class="mono resultado-tag">{tag}</span>
+                <h3 class="resultado-nombre">
+                  <a class="resultado-detail-link" href={detailHref}>{name}</a>
+                </h3>
+              </div>
+            </div>
+            {c.screenshot && (
+              <a class="resultado-shot-link" href={detailHref} aria-label={`${viewSheet}: ${name}`}>
+                <span class="resultado-screenshot">
                   <img
                     src={c.screenshot}
                     srcset={`${c.screenshot.replace(/\.webp$/, '-400.webp')} 400w, ${c.screenshot} 600w`}
-                    sizes="(max-width: 640px) 90vw, 340px"
+                    sizes={c.featured ? '(max-width: 768px) 90vw, 640px' : '(max-width: 768px) 90vw, 340px'}
                     alt={`Screenshot de ${name}`}
                     loading="lazy"
                     decoding="async"
                     width="600"
                     height="280"
                   />
-                </div>
+                </span>
+              </a>
+            )}
+            <p class="resultado-summary">{c.summary}</p>
+            <div class="resultado-metricas">
+              {
+                c.metrics.map((m) => (
+                  <div class="resultado-metrica">
+                    <span class={`resultado-metrica-valor${m.rating ? ' rating-value' : ''}`}>
+                      {m.value}
+                      {m.rating && (
+                        <svg class="rating-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.91-6.51L2 9.27l5-4.87L12 2z"/></svg>
+                      )}
+                    </span>
+                    <span class="resultado-metrica-label">{m.label}</span>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="resultado-actions">
+              <a class="resultado-detail-link resultado-sheet-link" href={detailHref}>
+                {viewSheet}
+                <Icon name="arrow-right" size={16} strokeWidth={2} />
+              </a>
+              {c.url && (
+                <a href={c.url} class="resultado-link" target="_blank" rel="noopener">
+                  {seeCase}<span class="sr-only">: {name}</span>
+                  <Icon name="arrow-external" size={16} strokeWidth={2} />
+                </a>
               )}
-              <div class="resultado-metricas">
-                {
-                  c.metrics.map((m) => (
-                    <div class="resultado-metrica">
-                      <span class={`resultado-metrica-valor${m.rating ? ' rating-value' : ''}`}>
-                        {m.value}
-                        {m.rating && (
-                          <svg class="rating-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                        )}
-                      </span>
-                      <span class="resultado-metrica-label">{m.label}</span>
-                    </div>
-                  ))
-                }
-              </div>
-            </article>
-          );
-        })
-      }
-    </div>
-    <button class="resultados-arrow resultados-arrow--next" id="resultadosNext" aria-label={`${t('caseStudies.nextCase')} ›`}>›</button>
+            </div>
+          </article>
+        );
+      })
+    }
   </div>
 </section>
-
-<script src="../scripts/carousel.js"></script>

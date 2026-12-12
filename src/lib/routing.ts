@@ -47,6 +47,11 @@ export function getWebDesignLink(lang: Lang): string {
   return lang === 'es' ? '/servicios/diseno-web' : '/en/services/web-design';
 }
 
+/** Case-study detail page (“ficha”) for a client slug. */
+export function getCaseLink(lang: Lang, slug: string): string {
+  return lang === 'es' ? `/casos/${slug}` : `/en/work/${slug}`;
+}
+
 /** Spanish-only price guide (no English twin yet) */
 export const PRICE_GUIDE_PATH = '/guias/cuanto-cuesta-una-pagina-web-en-argentina';
 
@@ -70,6 +75,12 @@ const translatedPaths: Record<string, string> = {
  */
 export function getAlternatePaths(pathname: string): { es: string; en: string | null } {
   const path = pathname.split('?')[0].replace(/\/+$/, '') || '/';
+
+  // Case sheets: ES /casos/<slug> <-> EN /en/work/<slug>
+  const enWork = /^\/en\/work\/([^/]+)$/.exec(path);
+  if (enWork) return { es: `/casos/${enWork[1]}`, en: path };
+  const esCase = /^\/casos\/([^/]+)$/.exec(path);
+  if (esCase) return { es: path, en: `/en/work/${esCase[1]}` };
 
   const esPath = /^\/en(\/|$)/.test(path)
     ? (Object.entries(translatedPaths).find(([, en]) => en === path)?.[0] ??

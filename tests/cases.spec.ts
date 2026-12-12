@@ -1,0 +1,92 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Cases bento gallery', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      const pw = document.getElementById('preloader-wrapper');
+      if (pw && !pw.classList.contains('is-dismissed')) {
+        pw.classList.add('is-dismissed');
+        pw.style.display = 'none';
+      }
+      const cookieBanner = document.getElementById('cookie-banner');
+      if (cookieBanner) cookieBanner.classList.remove('visible');
+      localStorage.setItem('tbc-cookie-consent', 'accepted');
+    });
+    await page.locator('#casos').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+  });
+
+  test('renders six bento cards with no carousel arrows or JS scroller', async ({ page }) => {
+    const cards = page.locator('.resultado-card');
+    await expect(cards).toHaveCount(6);
+    await expect(page.locator('#resultadosPrev')).toHaveCount(0);
+    await expect(page.locator('#resultadosNext')).toHaveCount(0);
+    await expect(page.locator('.resultados-bento')).toHaveCSS('display', 'grid');
+    for (let i = 0; i < 6; i++) {
+      await expect(cards.nth(i).locator('.resultado-avatar')).toBeVisible();
+      await expect(cards.nth(i).locator('.resultado-nombre')).toBeVisible();
+    }
+  });
+
+  test('featured card is wider than a regular card on desktop', async ({ page }) => {
+    const widths = await page.locator('.resultado-card').evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { featured: el.classList.contains('is-featured'), w: r.width };
+      })
+    );
+    const featured = widths.find((c) => c.featured);
+    const regular = widths.find((c) => !c.featured);
+    expect(featured).toBeTruthy();
+    expect(regular).toBeTruthy();
+    expect(featured!.w).toBeGreaterThan(regular!.w);
+  });
+
+  test('each card links to its internal case sheet; four keep an external live link', async ({ page }) => {
+    // Each card links to its sheet twice (title + screenshot/viewSheet), so
+    // assert on the explicit sheet link: exactly one per card.
+    const detailLinks = page.locator('.resultado-card a.resultado-sheet-link[href^="/casos/"]');
+    await expect(detailLinks).toHaveCount(6);
+
+    const luisito = page.locator('.resultado-card', { hasText: 'Luisito Playa Grande' });
+    await expect(luisito.locator('a.resultado-link')).toHaveAttribute(
+      'href',
+      'https://luisito-playa-grande.vercel.app'
+    );
+
+    const linked = page.locator('.resultado-card').filter({ has: page.locator('a.resultado-link') });
+    expect(await linked.count()).toBe(4);
+  });
+
+  test('MT case sheet shows summary, build list and next case', async ({ page }) => {
+    await page.locator('.resultado-card', { hasText: 'MT Proyecto Tecnológico' }).locator('a.resultado-sheet-link').click();
+    await expect(page).toHaveURL(/\/casos\/mt-proyecto-tecnologico$/);
+    await expect(page.locator('h1.case-title')).toContainText('MT Proyecto Tecnológico');
+    await expect(page.locator('.case-build li')).toHaveCount(3);
+    await expect(page.locator('.case-result')).toHaveCount(1);
+    await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/luisito-playa-grande');
+  });
+
+  test('EN case sheet loads at /en/work/<slug> with its live link', async ({ page }) => {
+    await page.goto('/en/work/escolta-miami');
+    await expect(page.locator('h1.case-title')).toContainText('Escolta Miami');
+    await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://escoltamiami.com');
+  });
+
+  test('cards fit inside the viewport on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.locator('#casos').scrollIntoViewIfNeeded();
+    const { viewport, boxes } = await page.evaluate(() => ({
+      viewport: window.innerWidth,
+      boxes: [...document.querySelectorAll('.resultado-card')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right };
+      }),
+    }));
+    for (const b of boxes) {
+      expect(b.left).toBeGreaterThanOrEqual(-1);
+      expect(b.right).toBeLessThanOrEqual(viewport + 1);
+    }
+  });
+});
