@@ -42,7 +42,6 @@ export interface CaseStudy {
   gallery?: CaseStudyGalleryImage[];
   /** Static per-client accent (oklch). Decorative only: bars/rings, never text. */
   accent: string;
-  featured?: boolean;
   summary: string;
   build: string[];
   metrics: CaseStudyMetric[];
@@ -60,7 +59,6 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
     {
       key: 'luisito',
       slug: 'luisito-playa-grande',
-      featured: true,
       accent: 'oklch(0.55 0.16 35)',
       summary: t('caseStudies.luisitoSummary'),
       build: [t('caseStudies.luisitoBuild1'), t('caseStudies.luisitoBuild2'), t('caseStudies.luisitoBuild3')],

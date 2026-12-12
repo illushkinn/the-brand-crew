@@ -29,18 +29,19 @@ test.describe('Cases bento gallery', () => {
     }
   });
 
-  test('featured card is wider than a regular card on desktop', async ({ page }) => {
-    const widths = await page.locator('.resultado-card').evaluateAll((els) =>
+  test('all cards are the same size on desktop (uniform grid)', async ({ page }) => {
+    const boxes = await page.locator('.resultado-card').evaluateAll((els) =>
       els.map((el) => {
         const r = el.getBoundingClientRect();
-        return { featured: el.classList.contains('is-featured'), w: r.width };
+        return { w: r.width, h: r.height, top: r.top };
       })
     );
-    const featured = widths.find((c) => c.featured);
-    const regular = widths.find((c) => !c.featured);
-    expect(featured).toBeTruthy();
-    expect(regular).toBeTruthy();
-    expect(featured!.w).toBeGreaterThan(regular!.w);
+    expect(boxes).toHaveLength(6);
+    const firstWidth = boxes[0].w;
+    for (const b of boxes) expect(Math.abs(b.w - firstWidth)).toBeLessThanOrEqual(1);
+    // First row: three cards share the same top edge.
+    expect(Math.abs(boxes[1].top - boxes[0].top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(boxes[2].top - boxes[0].top)).toBeLessThanOrEqual(1);
   });
 
   test('each card links to its internal case sheet; four keep an external live link', async ({ page }) => {

@@ -27,7 +27,7 @@ const viewSheet = t('caseStudies.viewSheet');
         const detailHref = getCaseLink(lang, c.slug);
         return (
           <article
-            class:list={['glass-card', 'resultado-card', { 'is-featured': c.featured }]}
+            class="glass-card resultado-card"
             style={`--case-accent:${c.accent}`}
           >
             <div class="resultado-accent" aria-hidden="true" />
@@ -52,7 +52,7 @@ const viewSheet = t('caseStudies.viewSheet');
                   <img
                     src={c.screenshot}
                     srcset={`${c.screenshot.replace(/\.webp$/, '-400.webp')} 400w, ${c.screenshot} 600w`}
-                    sizes={c.featured ? '(max-width: 768px) 90vw, 640px' : '(max-width: 768px) 90vw, 340px'}
+                    sizes="(max-width: 768px) 90vw, 340px"
                     alt={`Screenshot de ${name}`}
                     loading="lazy"
                     decoding="async"
