@@ -163,9 +163,9 @@
     text-align: left;
   }
   .hero-title {
-    /* 11vw (no 13.5): 'Páginas web' (línea 1 con .nowrap) y 'que garpan'
-       (línea 2) deben entrar en 375px sin romper el marco. */
-    font-size: clamp(2.3rem, 11vw, 3.5rem);
+    /* 11.5vw (no 13.5): apenas más grande en mobile, pero 'Páginas web'
+       (línea 1 con .nowrap) y 'que garpan' deben seguir entrando en 320px. */
+    font-size: clamp(2.4rem, 11.5vw, 3.5rem);
     line-height: 1.08;
     margin-bottom: 0.8rem;
     word-spacing: -1px;
@@ -176,13 +176,13 @@
     white-space: normal;
   }
   .hero-sub {
-    font-size: clamp(1.3rem, 4vw, 2rem);
+    font-size: clamp(1.38rem, 4.3vw, 2.05rem);
     text-wrap: balance;
     margin-top: 1rem;
     margin-bottom: 2rem;
   }
   .tag-b2b {
-    font-size: clamp(0.7rem, 2vw, 1rem);
+    font-size: clamp(0.75rem, 2.15vw, 1.06rem);
     padding: 0.5rem 1rem;
   }
   .hero-actions {

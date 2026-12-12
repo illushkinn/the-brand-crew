@@ -63,6 +63,36 @@ test.describe('Hero Section', () => {
     expect(wide.overflowX).toBeLessThanOrEqual(1);
   });
 
+  test('mobile hero text is slightly larger and still fits at 320/360/390', async ({ page }) => {
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.reload();
+      await page.waitForTimeout(500);
+
+      const m = await page.evaluate(() => {
+        const title = document.querySelector('.hero-title')!;
+        const sub = document.querySelector('.hero-sub')!;
+        const tag = document.querySelector('.hero-b2b-tags .tag-b2b')!;
+        const nowrap = title.querySelector('.nowrap')!;
+        const hero = document.querySelector('.hero')!.getBoundingClientRect();
+        const line = nowrap.getBoundingClientRect();
+        return {
+          titleFs: parseFloat(getComputedStyle(title).fontSize),
+          subFs: parseFloat(getComputedStyle(sub).fontSize),
+          tagFs: parseFloat(getComputedStyle(tag).fontSize),
+          lineFits: line.right <= hero.right + 1,
+          overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+
+      expect(m.titleFs).toBeGreaterThanOrEqual(38.4);
+      expect(m.subFs).toBeGreaterThanOrEqual(22);
+      expect(m.tagFs).toBeGreaterThanOrEqual(12);
+      expect(m.lineFits).toBe(true);
+      expect(m.overflowX).toBeLessThanOrEqual(1);
+    }
+  });
+
   test('below 1440 the wide hero adjustments do not apply', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.reload();
