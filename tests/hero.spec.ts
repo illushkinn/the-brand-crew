@@ -32,4 +32,52 @@ test.describe('Hero Section', () => {
   test('hero has no price', async ({ page }) => {
     await expect(page.locator('.hero .current-price')).toHaveCount(0);
   });
+
+  test('wide screens (>=1440): seal shrinks and shifts right, text grows slightly', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.reload();
+    await page.waitForTimeout(600);
+
+    const wide = await page.evaluate(() => {
+      const ring = document.querySelector('.hero-logo-ring')!;
+      const logo = document.querySelector('.hero-logo')!;
+      const title = document.querySelector('.hero-title')!;
+      const sub = document.querySelector('.hero-sub')!;
+      const r = ring.getBoundingClientRect();
+      return {
+        scale: getComputedStyle(ring).scale,
+        translateX: parseFloat(getComputedStyle(logo).translate) || 0,
+        ringW: r.width,
+        ringRight: r.right,
+        titleFs: parseFloat(getComputedStyle(title).fontSize),
+        subFs: parseFloat(getComputedStyle(sub).fontSize),
+        overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+
+    expect(wide.scale).toBe('0.82');
+    expect(wide.translateX).toBeGreaterThanOrEqual(32);
+    expect(wide.ringW).toBeLessThan(480);
+    expect(wide.titleFs).toBeGreaterThanOrEqual(80);
+    expect(wide.subFs).toBeGreaterThan(31.2);
+    expect(wide.overflowX).toBeLessThanOrEqual(1);
+  });
+
+  test('below 1440 the wide hero adjustments do not apply', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.reload();
+    await page.waitForTimeout(600);
+
+    const narrow = await page.evaluate(() => {
+      const ring = document.querySelector('.hero-logo-ring')!;
+      const title = document.querySelector('.hero-title')!;
+      return {
+        scale: getComputedStyle(ring).scale,
+        titleFs: parseFloat(getComputedStyle(title).fontSize),
+      };
+    });
+
+    expect(narrow.scale).toBe('none');
+    expect(narrow.titleFs).toBeLessThanOrEqual(76.8 + 0.1);
+  });
 });
