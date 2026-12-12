@@ -125,7 +125,9 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       summary: t('caseStudies.pragmaSummary'),
       build: [t('caseStudies.pragmaBuild1'), t('caseStudies.pragmaBuild2'), t('caseStudies.pragmaBuild3')],
       name: 'Pragma',
-      // Sin URL: el dominio histórico (pragma.com.ar) ya no resuelve (NXDOMAIN).
+      // El dominio histórico (pragma.com.ar) ya no resuelve (NXDOMAIN); el
+      // sitio vive en el deployment de Vercel.
+      url: 'https://pragma-gules.vercel.app',
       logo: { kind: 'img', src: '/assets/logos/pragma.webp', alt: 'Logotipo de Pragma', class: 'dark-bg' },
       screenshot: '/assets/Pragma.webp',
       metrics: [

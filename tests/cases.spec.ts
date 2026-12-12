@@ -44,7 +44,7 @@ test.describe('Cases bento gallery', () => {
     expect(Math.abs(boxes[2].top - boxes[0].top)).toBeLessThanOrEqual(1);
   });
 
-  test('each card links to its internal case sheet; four keep an external live link', async ({ page }) => {
+  test('each card links to its internal case sheet; all six keep an external live link', async ({ page }) => {
     // Each card links to its sheet twice (title + screenshot/viewSheet), so
     // assert on the explicit sheet link: exactly one per card.
     const detailLinks = page.locator('.resultado-card a.resultado-sheet-link[href^="/casos/"]');
@@ -57,7 +57,13 @@ test.describe('Cases bento gallery', () => {
     );
 
     const linked = page.locator('.resultado-card').filter({ has: page.locator('a.resultado-link') });
-    expect(await linked.count()).toBe(5);
+    expect(await linked.count()).toBe(6);
+
+    const pragma = page.locator('.resultado-card', { hasText: 'Pragma' });
+    await expect(pragma.locator('a.resultado-link')).toHaveAttribute('href', 'https://pragma-gules.vercel.app');
+
+    await page.goto('/casos/pragma');
+    await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://pragma-gules.vercel.app');
   });
 
   test('MT case sheet shows summary, build list and next case', async ({ page }) => {
