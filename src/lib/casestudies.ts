@@ -110,7 +110,7 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       summary: t('caseStudies.escoltaSummary'),
       build: [t('caseStudies.escoltaBuild1'), t('caseStudies.escoltaBuild2'), t('caseStudies.escoltaBuild3')],
       name: 'Escolta Miami',
-      url: 'https://escoltamiami.com',
+      // Sin link público al sitio del cliente: la ficha interna se mantiene.
       logo: { kind: 'img', src: '/assets/logos/escolta-miami.png', alt: 'Logotipo de Escolta Miami', class: 'dark-bg' },
       screenshot: '/assets/Escolta.jpg',
       metrics: [

@@ -45,7 +45,7 @@ test.describe('Cases bento gallery', () => {
     expect(Math.abs(boxes[2].top - boxes[0].top)).toBeLessThanOrEqual(1);
   });
 
-  test('each card links to its internal case sheet; all six keep an external live link', async ({ page }) => {
+  test('each card links to its internal case sheet; five keep an external live link', async ({ page }) => {
     // Each card links to its sheet twice (title + screenshot/viewSheet), so
     // assert on the explicit sheet link: exactly one per card.
     const detailLinks = page.locator('.resultado-card a.resultado-sheet-link[href^="/casos/"]');
@@ -58,13 +58,60 @@ test.describe('Cases bento gallery', () => {
     );
 
     const linked = page.locator('.resultado-card').filter({ has: page.locator('a.resultado-link') });
-    expect(await linked.count()).toBe(6);
+    expect(await linked.count()).toBe(5);
+
+    // Escolta keeps its internal case sheet but no longer exposes a live-site link.
+    const escolta = page.locator('.resultado-card', { hasText: 'Escolta Miami' });
+    await expect(escolta.locator('a.resultado-link')).toHaveCount(0);
+    await expect(escolta.locator('a.resultado-sheet-link')).toHaveAttribute('href', '/casos/escolta-miami');
 
     const pragma = page.locator('.resultado-card', { hasText: 'Pragma' });
     await expect(pragma.locator('a.resultado-link')).toHaveAttribute('href', 'https://pragma-gules.vercel.app');
 
     await page.goto('/casos/pragma');
     await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://pragma-gules.vercel.app');
+  });
+
+  test('Apolonia card and sheet use the refreshed 600x280 screenshot', async ({ page }) => {
+    const card = page.locator('.resultado-card', { hasText: 'Apolonia' });
+    const shot = card.locator('.resultado-screenshot img');
+    await expect(shot).toHaveAttribute('src', '/assets/Apolonia.webp');
+    await expect(shot).toHaveAttribute(
+      'srcset',
+      '/assets/Apolonia-400.webp 400w, /assets/Apolonia.webp 600w'
+    );
+    await expect(shot).toHaveAttribute('loading', 'lazy');
+    await expect(shot).toHaveAttribute('width', '600');
+    await expect(shot).toHaveAttribute('height', '280');
+    await expect
+      .poll(() => shot.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
+
+    // naturalWidth is density-corrected when the img uses srcset + sizes, so
+    // load the served assets directly to check their real intrinsic dimensions.
+    const dims = await page.evaluate(async () => {
+      const load = async (src: string) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        return { w: img.naturalWidth, h: img.naturalHeight };
+      };
+      return {
+        large: await load('/assets/Apolonia.webp'),
+        small: await load('/assets/Apolonia-400.webp'),
+      };
+    });
+    expect(dims.large).toEqual({ w: 600, h: 280 });
+    expect(dims.small).toEqual({ w: 400, h: 187 });
+
+    await page.goto('/casos/apolonia');
+    const caseShot = page.locator('.case-shot');
+    await expect(caseShot).toHaveAttribute('src', '/assets/Apolonia.webp');
+    await expect(caseShot).toHaveAttribute('width', '600');
+    await expect(caseShot).toHaveAttribute('height', '280');
+    await expect
+      .poll(() => caseShot.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBe(true);
   });
 
   test('MT case sheet shows summary, build list and next case', async ({ page }) => {
@@ -79,10 +126,10 @@ test.describe('Cases bento gallery', () => {
     await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/luisito-playa-grande');
   });
 
-  test('EN case sheet loads at /en/work/<slug> with its live link', async ({ page }) => {
+  test('EN case sheet loads at /en/work/<slug> without an external live link', async ({ page }) => {
     await page.goto('/en/work/escolta-miami');
     await expect(page.locator('h1.case-title')).toContainText('Escolta Miami');
-    await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://escoltamiami.com');
+    await expect(page.locator('.case-visit')).toHaveCount(0);
   });
 
   test('cards fit inside the viewport on mobile', async ({ page }) => {
