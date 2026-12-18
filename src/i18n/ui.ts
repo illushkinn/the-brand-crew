@@ -73,7 +73,7 @@ export const dictionaries = {
       escoltaMetric2Value: 'Miami, FL',
       escoltaMetric2Label: 'Estados Unidos',
       // MT Proyecto Tecnológico
-      mtTag: 'Tienda de tecnología · Mar del Plata',
+      'mt-proyectoTag': 'MT Proyecto Tecnológico · Mar del Plata',
       mtMetric1Value: '6 cuotas sin interés',
       mtMetric1Label: 'Todos los medios de pago',
       mtGallery1Alt: 'Captura de la portada de MT Proyecto Tecnológico',
@@ -407,7 +407,7 @@ export const dictionaries = {
       escoltaMetric2Value: 'Miami, FL',
       escoltaMetric2Label: 'United States',
       // MT Proyecto Tecnológico
-      mtTag: 'Tech store · Mar del Plata',
+      'mt-proyectoTag': 'MT Proyecto Tecnológico · Mar del Plata',
       mtMetric1Value: '6 interest-free payments',
       mtMetric1Label: 'All payment methods',
       mtGallery1Alt: 'Screenshot of the MT Proyecto Tecnológico hero',

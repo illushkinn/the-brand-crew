@@ -51,12 +51,12 @@ const backHref = `${getHomeLink(lang)}#casos`;
         {c.logo.kind === 'letter' ? (
           <>{c.logo.letter}</>
         ) : (
-          <img src={c.logo.src} alt={c.logo.alt} class={c.logo.kind === 'img' && c.logo.class === 'invert-dark' ? 'invert-dark' : undefined} width="48" height="48" decoding="async" />
+          <img src={c.logo.src} alt={c.logo.alt} class={`case-logo-img${c.logo.kind === 'img' && c.logo.class === 'invert-dark' ? ' invert-dark' : ''}`} width="48" height="48" decoding="async" />
         )}
       </span>
       {c.screenshot && (
         <img
-          class="case-shot"
+          class={`case-shot${c.shotFit === 'contain' ? ' case-shot-contain' : ''}`}
           src={c.screenshot}
           srcset={`${c.screenshot.replace(/\.webp$/, '-400.webp')} 400w, ${c.screenshot} 600w`}
           sizes="(max-width: 900px) 92vw, 560px"

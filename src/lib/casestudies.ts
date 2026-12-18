@@ -39,6 +39,8 @@ export interface CaseStudy {
   url?: string;
   logo: CaseStudyLogo;
   screenshot?: string;
+  /** How the cover screenshot fits its frame. Default 'cover'. Wide captures use 'contain' to avoid zoom-cropping. */
+  shotFit?: 'cover' | 'contain';
   gallery?: CaseStudyGalleryImage[];
   /** Static per-client accent (oklch). Decorative only: bars/rings, never text. */
   accent: string;
@@ -143,8 +145,9 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       build: [t('caseStudies.mtBuild1'), t('caseStudies.mtBuild2'), t('caseStudies.mtBuild3')],
       name: 'MT Proyecto Tecnológico',
       url: 'https://mt-proyecto-tecnologico.vercel.app/',
-      logo: { kind: 'letter', letter: 'MT' },
+      logo: { kind: 'img', src: '/assets/mt/logo-mt.png', alt: 'Logotipo de MT Proyecto Tecnológico' },
       screenshot: '/assets/mt-proyecto.webp',
+      shotFit: 'contain',
       gallery: [
         { src: '/assets/mt/01-hero.webp', alt: t('caseStudies.mtGallery1Alt'), caption: t('caseStudies.mtGallery1Caption') },
         { src: '/assets/mt/02-modelos.webp', alt: t('caseStudies.mtGallery2Alt'), caption: t('caseStudies.mtGallery2Caption') },
