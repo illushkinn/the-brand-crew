@@ -58,4 +58,23 @@ test.describe('Pricing smoke', () => {
     const href = await page.locator('.plan-card.is-star .plan-cta').getAttribute('href');
     expect(decodeURIComponent((href ?? '').replace(/\+/g, ' '))).toContain('(ref: Juan)');
   });
+
+  test('mobile: card es un preview y al tapear abre fullscreen, X lo cierra', async ({ page }) => {
+    await gotoPricing(page);
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.waitForTimeout(300);
+
+    const card = page.locator('#precios .plan-card').first();
+    await expect(card.locator('.plan-cta')).toBeHidden();
+    await expect(card.locator('.plan-tap-hint')).toBeVisible();
+
+    await card.click();
+    const modal = page.locator('.plan-modal');
+    await expect(modal).toHaveClass(/is-open/);
+    await expect(modal.locator('.plan-card')).toHaveCount(1);
+    await expect(modal.locator('.plan-cta')).toBeVisible();
+
+    await modal.locator('.plan-modal-close').click();
+    await expect(modal).not.toHaveClass(/is-open/);
+  });
 });

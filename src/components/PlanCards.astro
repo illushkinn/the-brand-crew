@@ -41,6 +41,7 @@ const plans = [
             {plan.price}
           </p>
           <p class="plan-tagline">{plan.tagline}</p>
+          <span class="plan-tap-hint">{p.planTapHint}</span>
           <ul class="plan-features">
             {
               p.pricingFeatures.map((f, i) => {
@@ -78,6 +79,16 @@ const plans = [
   }
 </div>
 
+<div class="plan-modal" role="dialog" aria-modal="true">
+  <div class="plan-modal-backdrop" data-plan-close></div>
+  <div class="plan-modal-panel">
+    <button class="plan-modal-close" type="button" aria-label={lang === 'es' ? 'Cerrar' : 'Close'} data-plan-close>
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <div class="plan-modal-content"></div>
+  </div>
+</div>
+
 <p class="plan-footnote">{p.planFootnote}</p>
 
 <p class="plan-growth">
@@ -97,6 +108,96 @@ const plans = [
       url.searchParams.set('text', `${a.dataset.waMessage} (${refLabel}: ${clean})`);
       a.href = url.toString();
     });
+  })();
+</script>
+
+<script is:inline>
+  (() => {
+    const modal = document.querySelector('.plan-modal');
+    const content = modal ? modal.querySelector('.plan-modal-content') : null;
+    const grid = document.querySelector('.plan-grid');
+    if (!modal || !content || !grid) return;
+
+    // Portal: sacar el modal de cualquier stacking context (reveal/transform)
+    // y dejarlo como hijo directo de <body>, por encima de la navbar fija.
+    document.body.appendChild(modal);
+
+    const mq = window.matchMedia('(max-width: 560px)');
+    const cards = Array.from(grid.querySelectorAll('.plan-card'));
+    let activeCard = null;
+
+    const setCardInteractive = () => {
+      cards.forEach((card) => {
+        if (mq.matches) {
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-haspopup', 'dialog');
+          const name = card.querySelector('.plan-name');
+          card.setAttribute('aria-label', name ? name.textContent.trim() : '');
+        } else {
+          card.removeAttribute('tabindex');
+          card.removeAttribute('role');
+          card.removeAttribute('aria-haspopup');
+          card.removeAttribute('aria-label');
+        }
+      });
+    };
+
+    const open = (card) => {
+      if (!mq.matches) return;
+      activeCard = card;
+      content.innerHTML = '';
+      content.appendChild(card.cloneNode(true));
+      const name = card.querySelector('.plan-name');
+      modal.setAttribute('aria-label', name ? name.textContent.trim() : '');
+      modal.classList.add('is-open');
+      document.documentElement.style.overflow = 'hidden';
+      const closeBtn = modal.querySelector('.plan-modal-close');
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const close = () => {
+      if (!modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      if (activeCard) activeCard.focus();
+      activeCard = null;
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => open(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(card);
+        }
+      });
+    });
+
+    modal.querySelectorAll('[data-plan-close]').forEach((el) => el.addEventListener('click', close));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    // Foco atrapado dentro del modal mientras está abierto.
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusables = modal.querySelectorAll('a[href], button:not([disabled])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    setCardInteractive();
+    mq.addEventListener('change', setCardInteractive);
   })();
 </script>
 
@@ -290,6 +391,70 @@ const plans = [
     outline-offset: 2px;
   }
 
+  .plan-tap-hint {
+    display: none;
+  }
+
+  /* Fullscreen modal (mobile): card expandida a detalle completo. */
+  .plan-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+  }
+  .plan-modal.is-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .plan-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: oklch(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+  .plan-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .plan-modal-close {
+    align-self: flex-end;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    color: var(--headline);
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .plan-modal-close:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+  }
+  .plan-modal-content {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .plan-modal-content .plan-card {
+    width: 100%;
+    flex: none;
+    margin: 0;
+    border-radius: var(--radius-lg);
+  }
+
   .plan-footnote {
     margin-top: 2rem;
     text-align: center;
@@ -342,6 +507,20 @@ const plans = [
       scroll-snap-align: center;
     }
     .plan-card.is-star { order: 0; }
+    /* Preview en el carrusel: el detalle completo vive en el modal */
+    .plan-grid .plan-card .plan-features,
+    .plan-grid .plan-card .plan-payment,
+    .plan-grid .plan-card .plan-cta {
+      display: none;
+    }
+    .plan-grid .plan-card .plan-tap-hint {
+      display: block;
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+    }
     @media (prefers-reduced-motion: no-preference) {
       .plan-grid { scroll-behavior: smooth; }
     }
