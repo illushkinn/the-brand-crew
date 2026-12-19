@@ -217,11 +217,6 @@ const plans = [
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    transition: border-color 0.3s, transform 0.3s cubic-bezier(0.2, 0, 0, 1);
-  }
-  .plan-card:hover {
-    border-color: var(--glass-border);
-    transform: translateY(-2px);
   }
   /* Plan recomendado: se distingue por color, no por altura */
   .plan-card.is-star {
@@ -231,9 +226,6 @@ const plans = [
     box-shadow:
       inset 0 0 0 1px var(--terracota),
       0 12px 40px -12px oklch(0.48 0.2 20 / 0.35);
-  }
-  .plan-card.is-star:hover {
-    border-color: var(--terracota);
   }
   .is-star .plan-tagline {
     border-bottom-color: oklch(0.48 0.2 20 / 0.3);
@@ -513,13 +505,6 @@ const plans = [
     }
     @media (prefers-reduced-motion: no-preference) {
       .plan-grid { scroll-behavior: smooth; }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .plan-card,
-    .plan-card:hover {
-      transition: none;
-      transform: none;
     }
   }
 </style>
