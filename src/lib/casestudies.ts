@@ -165,8 +165,8 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       summary: t('caseStudies.ecopandaSummary'),
       build: [t('caseStudies.ecopandaBuild1'), t('caseStudies.ecopandaBuild2'), t('caseStudies.ecopandaBuild3')],
       name: 'Ecopanda BA',
-      // Etapa 0: repo esqueleto, sin sitio público ni logo real.
-      logo: { kind: 'letter', letter: 'E' },
+      logo: { kind: 'img', src: '/assets/logos/ecopanda.webp', alt: 'Logotipo de Ecopanda BA', class: 'invert-dark' },
+      screenshot: '/assets/ecopanda.webp',
       metrics: [],
     },
   ];
