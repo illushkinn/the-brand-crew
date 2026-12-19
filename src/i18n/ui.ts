@@ -311,9 +311,9 @@ export const dictionaries = {
       whatsapp: 'WhatsApp',
     },
     seo: {
-      title: 'Desarrollo, diseño y branding en Mar del Plata | The Brand Crew',
+      title: 'Desarrollo web, diseño y branding en Mar del Plata | The Brand Crew',
       description: 'Agencia de desarrollo web, diseño y branding en Mar del Plata para negocios de toda Argentina. Precios publicados desde USD 300 y online en 7 días.',
-      ogTitle: 'Desarrollo, diseño y branding en Mar del Plata | The Brand Crew',
+      ogTitle: 'Desarrollo web, diseño y branding en Mar del Plata | The Brand Crew',
       ogDescription: 'Agencia creativa en Mar del Plata: desarrollo web, diseño y branding para que tu negocio venda online. Precios publicados desde USD 300.',
       ogImageAlt: 'The Brand Crew · Agencia creativa argentina',
       websiteDescription: 'The Brand Crew, agencia creativa argentina: desarrollo web, diseño y branding para negocios que quieren crecer online.',
