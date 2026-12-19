@@ -89,7 +89,7 @@
     margin-bottom: 0.4rem;
   }
   .resultado-tag {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     margin-bottom: 0.1rem;
   }
   .glass-card {
@@ -182,7 +182,7 @@
     margin-bottom: 2rem;
   }
   .tag-b2b {
-    font-size: clamp(0.75rem, 2.15vw, 1.06rem);
+    font-size: clamp(0.7rem, 2vw, 1rem);
     padding: 0.5rem 1rem;
   }
   .hero-actions {
@@ -680,7 +680,7 @@
     font-size: clamp(1.5rem, 3.2vw, 2.15rem);
   }
   .hero-split .hero-content .tag-b2b {
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
   .hero-split .hero-actions .btn-premium {
     font-size: clamp(1.15rem, 2.4vw, 1.45rem);
