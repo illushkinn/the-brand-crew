@@ -30,7 +30,7 @@ test.describe('Cases bento gallery', () => {
     }
   });
 
-  test('all cards are the same size on desktop (uniform grid)', async ({ page }) => {
+  test('desktop bento: wide tiles at the ends, medium tiles in the middle', async ({ page }) => {
     const boxes = await page.locator('.resultado-card').evaluateAll((els) =>
       els.map((el) => {
         const r = el.getBoundingClientRect();
@@ -38,11 +38,17 @@ test.describe('Cases bento gallery', () => {
       })
     );
     expect(boxes).toHaveLength(7);
-    const firstWidth = boxes[0].w;
-    for (const b of boxes) expect(Math.abs(b.w - firstWidth)).toBeLessThanOrEqual(1);
-    // First row: three cards share the same top edge.
+    const wide = boxes[0].w;
+    const medium = boxes[2].w;
+    expect(wide).toBeGreaterThan(medium);
+    // Puntas anchas (1-2 y 6-7), centro medio (3-4-5).
+    for (const i of [0, 1, 5, 6]) expect(Math.abs(boxes[i].w - wide)).toBeLessThanOrEqual(1);
+    for (const i of [2, 3, 4]) expect(Math.abs(boxes[i].w - medium)).toBeLessThanOrEqual(1);
+    // Cada fila comparte el borde superior: 1-2 · 3-4-5 · 6-7.
     expect(Math.abs(boxes[1].top - boxes[0].top)).toBeLessThanOrEqual(1);
-    expect(Math.abs(boxes[2].top - boxes[0].top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(boxes[3].top - boxes[2].top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(boxes[4].top - boxes[2].top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(boxes[6].top - boxes[5].top)).toBeLessThanOrEqual(1);
   });
 
   test('each card links to its internal case sheet; five keep an external live link', async ({ page }) => {

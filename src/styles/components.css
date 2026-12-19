@@ -712,11 +712,21 @@
   margin-bottom: 0;
   transition: border-color 0.3s ease;
 }
+/* Bento mosaic: tiles anchos en las puntas, medianos en el medio.
+   Orden fijo de casos (casestudies.ts): 1-2 y 6-7 = span 3, 3-4-5 = span 2.
+   Si se agrega un 8.º caso, revisar este patrón. */
+.resultado-card:nth-child(1),
+.resultado-card:nth-child(2),
+.resultado-card:nth-child(6),
+.resultado-card:nth-child(7) {
+  grid-column: span 3;
+}
 .resultado-accent {
   height: 4px;
   border-radius: var(--radius-full);
-  /* Metalizado champán uniforme en todas las cards (decisión 18-dic-2026). */
-  background: linear-gradient(90deg, #8a7a5a 0%, #d9c9a3 35%, #f3e5bd 55%, #b3a17e 80%, #8a7a5a 100%);
+  /* Terracota del CTA de contacto (decisión 19-dic-2026): el acento de las
+     cards se unifica con el color del botón principal del sitio. */
+  background: var(--terracota);
   margin-bottom: 1rem;
 }
 .resultado-summary {
@@ -773,11 +783,11 @@
 }
 @media (max-width: 900px) {
   .resultados-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .resultado-card { grid-column: span 1; }
+  .resultado-card:nth-child(n) { grid-column: span 1; }
 }
 @media (max-width: 560px) {
   .resultados-bento { grid-template-columns: 1fr; }
-  .resultado-card { grid-column: auto; }
+  .resultado-card:nth-child(n) { grid-column: auto; }
 }
 .resultado-header {
   display: flex;
