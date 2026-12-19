@@ -3,6 +3,7 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { getPrivacyLink, getTermsLink, getWebDesignLink, getPricingLink, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
 
 interface Props { lang?: Lang }
@@ -20,6 +21,7 @@ const socialLinks = [
 <footer class="footer" role="contentinfo">
   <div class="footer-card">
     <div class="footer-card-content">
+      <Logo size={40} ariaLabel="The Brand Crew" />
       <div class="footer-social">
         {socialLinks.map((link) => (
           <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>

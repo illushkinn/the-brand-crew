@@ -1230,10 +1230,6 @@
 .cta-final h2 {
   margin-bottom: var(--space-md);
 }
-.cta-wordmark {
-  text-align: left;
-  align-self: flex-start;
-}
 .footer {
   border-top: none;
 }

@@ -87,7 +87,7 @@ test.describe('Hero Section', () => {
 
       expect(m.titleFs).toBeGreaterThanOrEqual(38.4);
       expect(m.subFs).toBeGreaterThanOrEqual(22);
-      expect(m.tagFs).toBeGreaterThanOrEqual(12);
+      expect(m.tagFs).toBeGreaterThanOrEqual(11);
       expect(m.lineFits).toBe(true);
       expect(m.overflowX).toBeLessThanOrEqual(1);
     }

@@ -718,3 +718,13 @@
     padding: 0.35rem 0.9rem;
   }
 }
+/* Footer — contenido un poco más grande en notebooks (14-15"+). */
+@media (min-width: 1440px) {
+  .footer .footer-links {
+    font-size: 0.85rem;
+  }
+  .footer-social-link {
+    width: 40px;
+    height: 40px;
+  }
+}
