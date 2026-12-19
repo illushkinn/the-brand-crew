@@ -129,7 +129,7 @@ export const dictionaries = {
       step1Text: 'Contanos qué ofreces, a quién y qué tiene que lograr tu web.',
       step2Title: 'Diseño y lanzamiento',
       step2Text: 'En 48 hs ves el prototipo andando. Ajustamos lo que necesites.',
-      step3Title: 'Estás online',
+      step3Title: 'En una semana tu website está online',
       step3Text: 'En una semana está online.',
     },
     pricing: {
@@ -484,7 +484,7 @@ export const dictionaries = {
       step1Text: 'Tell us what you offer, to whom, and what your site needs to achieve.',
       step2Title: 'Design & launch',
       step2Text: 'In 48 hours you see the prototype running. We adjust what you need.',
-      step3Title: "You're live",
+      step3Title: 'In one week your website is live',
       step3Text: 'Live in one week.',
     },
     pricing: {
