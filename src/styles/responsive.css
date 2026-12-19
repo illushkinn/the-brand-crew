@@ -160,13 +160,15 @@
     text-align: left;
   }
   .hero-title {
-    /* 11.5vw (no 13.5): apenas más grande en mobile, pero 'Páginas web'
-       (línea 1 con .nowrap) y 'que garpan' deben seguir entrando en 320px. */
-    font-size: clamp(2.4rem, 11.5vw, 3.5rem);
-    line-height: 1.08;
+    /* Dimensiones del main title del hero de Hoco Catalog, replicadas para
+       mobile: clamp(2.8rem, 14vw, 7rem), line-height 0.82, tracking -0.06em
+       y margen óptico -0.04em. */
+    font-size: clamp(2.8rem, 14vw, 7rem);
+    line-height: 0.82;
     margin-bottom: 0.8rem;
     word-spacing: -1px;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.06em;
+    margin-left: -0.04em;
   }
   /* Let typewriter chars wrap on word boundaries instead of overflowing */
   .hero-phrase {

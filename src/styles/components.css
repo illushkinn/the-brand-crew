@@ -1535,9 +1535,9 @@
   --fa-strong: oklch(0.42 0.08 200 / 0.5);
   --fa-soft: oklch(0.42 0.08 200 / 0.14);
   display: flex;
-  gap: 1.25rem;
+  gap: 1.4rem;
   align-items: flex-start;
-  padding: 1.75rem;
+  padding: 2rem;
   position: relative;
   border-color: var(--fa-soft);
   transition: border-color 0.3s ease;
@@ -1552,15 +1552,15 @@
   opacity: 0.65;
 }
 .founder-avatar {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
   border-radius: var(--radius-md);
   corner-shape: squircle;
   background: var(--terracota);
   color: var(--white);
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -1592,14 +1592,14 @@
 }
 .founder-name {
   font-family: var(--font-display);
-  font-size: 1.4rem;  /* Editorial: increased from 1.25rem */
+  font-size: 1.55rem;  /* Editorial: increased from 1.25rem */
   font-weight: 500;
   color: var(--headline);
   margin-bottom: 0.4rem;
 }
 .founder-bio {
   color: var(--body-dim);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   margin-bottom: 0.75rem;
 }
