@@ -35,7 +35,6 @@ const breadcrumb = [
 const packs: ReadonlyArray<{ name: string; price: string; desc: string }> = [
   { name: p.starterTitle, price: p.starterPrice, desc: s.pack1Desc },
   { name: p.proTitle, price: p.proPrice, desc: s.pack2Desc },
-  { name: p.scaleTitle, price: p.scalePrice, desc: s.pack3Desc },
 ];
 const fits: readonly string[] = s.fits;
 const steps: ReadonlyArray<{ title: string; text: string }> = s.steps;
@@ -83,7 +82,7 @@ const steps: ReadonlyArray<{ title: string; text: string }> = s.steps;
                 packs.map((pack) => (
                   <tr>
                     <td data-label={s.colPack}>{pack.name}</td>
-                    <td data-label={s.colPrice}>USD {pack.price}</td>
+                    <td data-label={s.colPrice}>$ {pack.price}</td>
                     <td data-label={s.colWhat}>
                       {pack.desc}{' '}
                       <a href={pricingLink}>{s.packLink} →</a>

@@ -3,13 +3,13 @@ import { dictionaries } from '../i18n/ui';
 import { FEATURE_TIERS } from './plans';
 
 describe('FEATURE_TIERS', () => {
-  it('has exactly 13 entries', () => {
-    expect(FEATURE_TIERS).toHaveLength(13);
+  it('has exactly 11 entries', () => {
+    expect(FEATURE_TIERS).toHaveLength(11);
   });
 
-  it('only contains tiers 1, 2 and 3', () => {
+  it('only contains tiers 1 and 2', () => {
     for (const tier of FEATURE_TIERS) {
-      expect([1, 2, 3]).toContain(tier);
+      expect([1, 2]).toContain(tier);
     }
   });
 

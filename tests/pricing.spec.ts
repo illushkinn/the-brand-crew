@@ -24,25 +24,24 @@ test.describe('Pricing smoke', () => {
     await expect(page.locator('#precios')).not.toContainText('empieza a vender online');
   });
 
-  test('renders 3 cumulative plan cards: 13 features each, locked ones dimmed', async ({ page }) => {
+  test('renders 2 cumulative plan cards: 11 features each, locked ones dimmed', async ({ page }) => {
     await gotoPricing(page);
     const cards = page.locator('#precios .plan-card');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(2);
     for (const card of await cards.all()) {
-      await expect(card.locator('.plan-features li')).toHaveCount(13);
+      await expect(card.locator('.plan-features li')).toHaveCount(11);
     }
-    // Arrancá (tier 1): 8 bloqueadas · Crecé (tier 2): 4 · Escalá (tier 3): 0
-    await expect(cards.nth(0).locator('.plan-features li.is-locked')).toHaveCount(8);
-    await expect(cards.nth(1).locator('.plan-features li.is-locked')).toHaveCount(4);
-    await expect(cards.nth(2).locator('.plan-features li.is-locked')).toHaveCount(0);
+    // Arrancá (tier 1): 6 bloqueadas · Crecé (tier 2): 0
+    await expect(cards.nth(0).locator('.plan-features li.is-locked')).toHaveCount(6);
+    await expect(cards.nth(1).locator('.plan-features li.is-locked')).toHaveCount(0);
   });
 
   test('shows the 50/50 payment split on every card', async ({ page }) => {
     await gotoPricing(page);
     const cards = page.locator('#precios .plan-card');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(2);
     for (const card of await cards.all()) {
-      await expect(card.locator('.plan-payment-amount')).toContainText('2 pagos de USD');
+      await expect(card.locator('.plan-payment-amount')).toContainText('2 pagos de $');
       await expect(card.locator('.plan-payment-detail')).toContainText('50%');
     }
   });

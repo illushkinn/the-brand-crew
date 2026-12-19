@@ -18,12 +18,11 @@ const p = dictionaries.es.pricing;
 
 const title = 'Diseño web en Mar del Plata | Agencia local | The Brand Crew';
 const description =
-  'Webs a medida para negocios de Mar del Plata. Online en 7 días, desde USD 1.500. Nos juntamos en persona y trabajamos con precios claros.';
+  'Webs a medida para negocios de Mar del Plata. Online en 7 días, desde $700.000. Nos juntamos en persona y trabajamos con precios claros.';
 
 const packs = [
   { name: p.starterTitle, price: p.starterPrice, desc: 'Landing de una página' },
   { name: p.proTitle, price: p.proPrice, desc: 'Web completa + marca' },
-  { name: p.scaleTitle, price: p.scalePrice, desc: 'Tienda online o pedidos' },
 ];
 
 const waLink = getWhatsAppLink('es', '¡Hola The Brand Crew! Tengo un negocio en Mar del Plata y quiero una web.');
@@ -46,9 +45,9 @@ const schemas = [
     areaServed: { '@type': 'City', name: 'Mar del Plata' },
     offers: {
       '@type': 'AggregateOffer',
-      priceCurrency: 'USD',
+      priceCurrency: 'ARS',
       lowPrice: p.starterPrice.replace(/[.,]/g, ''),
-      highPrice: p.scalePrice.replace(/[.,]/g, ''),
+      highPrice: p.proPrice.replace(/[.,]/g, ''),
     },
   },
 ];
@@ -60,7 +59,7 @@ const schemas = [
   <section class="legal-main mdp-hero">
     <span class="section-label mono text-terracota">Mar del Plata</span>
     <h1 class="legal-title">Diseño web en Mar del Plata</h1>
-    <p class="mdp-sub">Webs a medida para negocios de la ciudad. Online en 7 días, desde USD {p.starterPrice}.</p>
+    <p class="mdp-sub">Webs a medida para negocios de la ciudad. Online en 7 días, desde ${p.starterPrice}.</p>
     <div class="mdp-actions">
       <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn-premium" data-calendly-url={CALENDLY_URL}>Agendar una llamada</a>
       <a href={waLink} target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
@@ -76,7 +75,7 @@ const schemas = [
         <li>
           <span class="mdp-pack-name">{pack.name}</span>
           <span class="mdp-pack-desc">{pack.desc}</span>
-          <span class="mdp-pack-price mono">USD {pack.price}</span>
+          <span class="mdp-pack-price mono">$ {pack.price}</span>
         </li>
       ))}
     </ul>

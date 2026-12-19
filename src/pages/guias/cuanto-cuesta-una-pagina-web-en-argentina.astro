@@ -8,7 +8,7 @@ import { getTranslation } from '../../i18n/ui';
 const canonicalURL = `${DOMAIN}/guias/cuanto-cuesta-una-pagina-web-en-argentina`;
 const title = '¿Cuánto cuesta una página web en Argentina? (2026) | The Brand Crew';
 const description =
-  'Cuánto cuesta una página web en Argentina en 2026: rangos en USD de plantilla, freelancer, agencia y retainer. Qué incluye cada tramo y errores al cotizar.';
+  'Cuánto cuesta una página web en Argentina en 2026: rangos en pesos de plantilla, freelancer, agencia y retainer. Qué incluye cada tramo y errores al cotizar.';
 const breadcrumb = [
   { name: getTranslation('es', 'seo.title'), url: '/' },
   { name: title, url: canonicalURL.replace(DOMAIN, '') },
@@ -17,26 +17,26 @@ const breadcrumb = [
 const rangos = [
   {
     rango: 'Plantilla / DIY',
-    precio: 'USD 100 – 500',
+    precio: '$100.000 – $500.000',
     esperas:
       'Constructor visual con tema comprado. Vos armás todo: textos, fotos, enlaces y SEO. Sirve para probar una idea, no para competir en Google.',
   },
   {
     rango: 'Freelancer',
-    precio: 'USD 500 – 1.500',
+    precio: '$500.000 – $1.500.000',
     esperas:
       'Una sola persona hace diseño, desarrollo y contenido. La variación es enorme según experiencia: hay trabajo sólido y hay plantillas disfrazadas de "a medida".',
   },
   {
     rango: 'Agencia',
-    precio: 'USD 1.500 – 4.500',
+    precio: '$1.500.000 – $4.500.000',
     esperas:
-      'Equipo (dev + diseño + contenido) con proceso, fechas y soporte. Nuestros tres packs publicados viven acá: Arrancá, Crecé y Escalá.',
-    link: { href: '/pricing', text: 'Ver los tres packs con precio' },
+      'Equipo (dev + diseño + contenido) con proceso, fechas y soporte. Nuestros dos packs publicados viven acá: Arrancá y Crecé.',
+    link: { href: '/pricing', text: 'Ver los dos packs con precio' },
   },
   {
     rango: 'Retainer mensual',
-    precio: 'desde USD 750 / mes',
+    precio: 'desde $750.000 / mes',
     esperas:
       'La web no se termina el día del launch: se itera. Rediseño, contenido y métricas mes a mes.',
     link: { href: '/pricing/growth-partner', text: 'Ver Socio de crecimiento' },
@@ -108,7 +108,7 @@ const errores = [
       <section class="legal-block">
         <h2 class="legal-h2">El precio depende de cuatro cosas</h2>
         <p class="legal-p">
-          La respuesta corta: entre USD 100 y USD 4.500. La respuesta honesta:
+          La respuesta corta: entre $100.000 y $4.500.000. La respuesta honesta:
           ese rango no existe porque unos cobren "de más" y otros "de menos",
           sino porque no estás comprando lo mismo. Mirá estas cuatro variables:
         </p>
@@ -137,7 +137,7 @@ const errores = [
       </section>
 
       <section class="legal-block">
-        <h2 class="legal-h2">Rangos de precio en USD</h2>
+        <h2 class="legal-h2">Rangos de precio en pesos</h2>
         <p class="legal-p">
           Los cuatro tramos que vas a encontrar al pedir presupuesto en
           Argentina, con lo que podés esperar en cada uno. Los valores de
