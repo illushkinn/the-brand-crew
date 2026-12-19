@@ -1,0 +1,40 @@
+---
+// CaptainCrew.astro — El Capitán Crew: mascota simple para las cards de "solución".
+// Flat + geométrica, usa tokens del theme para recolorear sola.
+interface Props {
+  size?: number;
+  label?: string;
+}
+const { size = 72, label = 'Capitán Crew' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 120 120"
+  width={size}
+  height={size}
+  role="img"
+  aria-label={label}
+  class="capitan-crew"
+>
+  <!-- Cara -->
+  <circle cx="60" cy="80" r="32" fill="var(--espuma)" />
+  <!-- Gorra de capitán -->
+  <path d="M36 56 Q40 32 60 32 Q80 32 84 56 Z" fill="var(--vino)" />
+  <rect x="34" y="52" width="52" height="7" rx="3.5" fill="var(--terracota)" />
+  <rect x="28" y="56" width="64" height="10" rx="5" fill="var(--vino)" />
+  <!-- Ojos -->
+  <circle cx="50" cy="78" r="3" fill="var(--charcoal)" />
+  <circle cx="70" cy="78" r="3" fill="var(--charcoal)" />
+  <!-- Mejillas -->
+  <circle cx="44" cy="86" r="4.5" fill="var(--terracota)" opacity="0.4" />
+  <circle cx="76" cy="86" r="4.5" fill="var(--terracota)" opacity="0.4" />
+  <!-- Sonrisa -->
+  <path d="M50 89 Q60 96 70 89" fill="none" stroke="var(--charcoal)" stroke-width="2.5" stroke-linecap="round" />
+</svg>
+
+<style>
+  .capitan-crew {
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+</style>
