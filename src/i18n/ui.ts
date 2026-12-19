@@ -122,16 +122,6 @@ export const dictionaries = {
       ecopandaBuild2: 'Canal de ventas por Instagram y WhatsApp',
       ecopandaBuild3: 'Catálogo pendiente (bloquea el V1 real)',
     },
-    comoFunciona: {
-      kicker: 'Cómo trabajamos',
-      title1: 'Tres pasos.',
-      step1Title: 'Nos contás tu idea',
-      step1Text: 'Contanos qué ofreces, a quién y qué tiene que lograr tu web.',
-      step2Title: 'Diseño y lanzamiento',
-      step2Text: 'En 48 hs ves el prototipo andando. Ajustamos lo que necesites.',
-      step3Title: 'En una semana tu website está online',
-      step3Text: 'En una semana está online.',
-    },
     pricing: {
       title1: 'Precios',
       backToHome: '← Volver al inicio',
@@ -476,16 +466,6 @@ export const dictionaries = {
       ecopandaBuild1: 'Skeleton repo in stage 0',
       ecopandaBuild2: 'Sales channel via Instagram + WhatsApp',
       ecopandaBuild3: 'Catalog pending (blocks the real V1)',
-    },
-    comoFunciona: {
-      kicker: 'How we work',
-      title1: 'Three steps.',
-      step1Title: 'You tell us your idea',
-      step1Text: 'Tell us what you offer, to whom, and what your site needs to achieve.',
-      step2Title: 'Design & launch',
-      step2Text: 'In 48 hours you see the prototype running. We adjust what you need.',
-      step3Title: 'In one week your website is live',
-      step3Text: 'Live in one week.',
     },
     pricing: {
       title1: 'Pricing',

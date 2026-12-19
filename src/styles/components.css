@@ -1156,34 +1156,6 @@
 .resultados .resultado-metrica-label {
   color: var(--charcoal);  /* Editorial: texto negro */
 }
-.como-funciona {
-  background: transparent;
-  backdrop-filter: none;
-  border-radius: 0;
-  margin: 0;
-}
-.como-funciona-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
-  margin-top: 2rem;
-  container-type: inline-size;
-}
-.como-funciona-card {
-  pointer-events: none;
-}
-.como-funciona-card h3 {   /* antes apuntaba a h4 — el HTML renderiza h3 */
-  margin-bottom: var(--space-sm);
-  line-height: 1.35;
-  text-wrap: pretty;
-}
-.como-funciona-card p {
-  color: var(--body-dim);
-  line-height: 1.7;  /* Editorial: increased from 1.6 */
-  font-size: 0.95rem;
-  text-wrap: pretty;
-}
-
 .pricing {
   position: relative;
   overflow: hidden;
