@@ -95,4 +95,71 @@ const viewSheet = t('caseStudies.viewSheet');
       })
     }
   </div>
+  <div class="casos-dots" role="group" aria-label={lang === 'es' ? 'Seleccionar caso' : 'Select case'}>
+    {cases.map((_, i) => (
+      <button
+        class="casos-dot"
+        type="button"
+        aria-label={lang === 'es' ? `Ir al caso ${i + 1} de ${cases.length}` : `Go to case ${i + 1} of ${cases.length}`}
+        data-index={i}
+      ></button>
+    ))}
+  </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('.resultados-bento');
+    const dots = Array.from(document.querySelectorAll('.casos-dot'));
+    if (!root || !dots.length) return;
+    const cards = Array.from(root.querySelectorAll('.resultado-card'));
+
+    const setActive = (i) => {
+      dots.forEach((d, di) => {
+        const on = di === i;
+        d.classList.toggle('is-active', on);
+        if (on) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    };
+
+    const clear = () => dots.forEach((d) => {
+      d.classList.remove('is-active');
+      d.removeAttribute('aria-current');
+    });
+
+    let ticking = false;
+    const sync = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        // Fuera de carrusel (desktop/tablet) no hay posición que marcar.
+        if (root.scrollWidth <= root.clientWidth + 1) {
+          clear();
+          ticking = false;
+          return;
+        }
+        const rect = root.getBoundingClientRect();
+        const center = rect.left + rect.width / 2;
+        let idx = 0;
+        cards.forEach((c, i) => {
+          const r = c.getBoundingClientRect();
+          if (center >= r.left + r.width / 2) idx = i;
+        });
+        setActive(idx);
+        ticking = false;
+      });
+    };
+
+    root.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+
+    dots.forEach((d) => {
+      d.addEventListener('click', () => {
+        const card = cards[Number(d.dataset.index)];
+        if (card) card.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+      });
+    });
+  })();
+</script>

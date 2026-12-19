@@ -754,13 +754,57 @@
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
+.casos-dots { display: none; }
 @media (max-width: 900px) {
   .resultados-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .resultado-card:nth-child(n) { grid-column: span 1; }
 }
 @media (max-width: 560px) {
-  .resultados-bento { grid-template-columns: 1fr; }
-  .resultado-card:nth-child(n) { grid-column: auto; }
+  /* Carrusel snap con peek: el bento pasa a fila deslizable horizontal.
+     Scroll nativo + snap CSS (sin librerías), scrollbar oculta y tajada
+     visible de la card siguiente como affordance de swipe. */
+  .resultados-bento {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1rem;
+  }
+  .resultados-bento::-webkit-scrollbar { display: none; }
+  .resultado-card:nth-child(n) {
+    flex: 0 0 82%;
+    scroll-snap-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .resultados-bento { scroll-behavior: smooth; }
+  }
+  /* Dots de progreso del carrusel */
+  .casos-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .casos-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--border);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .casos-dot.is-active {
+    background: var(--terracota);
+    transform: scale(1.4);
+  }
+  .casos-dot:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+  }
 }
 .resultado-header {
   display: flex;

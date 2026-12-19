@@ -138,19 +138,33 @@ test.describe('Cases bento gallery', () => {
     await expect(page.locator('.case-visit')).toHaveCount(0);
   });
 
-  test('cards fit inside the viewport on mobile', async ({ page }) => {
+  test('mobile (<=560): cases become a snap carousel with peek and dots', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.locator('#casos').scrollIntoViewIfNeeded();
-    const { viewport, boxes } = await page.evaluate(() => ({
-      viewport: window.innerWidth,
-      boxes: [...document.querySelectorAll('.resultado-card')].map((el) => {
-        const r = el.getBoundingClientRect();
-        return { left: r.left, right: r.right };
-      }),
-    }));
-    for (const b of boxes) {
-      expect(b.left).toBeGreaterThanOrEqual(-1);
-      expect(b.right).toBeLessThanOrEqual(viewport + 1);
-    }
+    await page.waitForTimeout(300);
+
+    const bento = page.locator('.resultados-bento');
+    await expect(bento).toHaveCSS('display', 'flex');
+    await expect(bento).toHaveCSS('overflow-x', 'auto');
+    const snapType = await bento.evaluate((el) => getComputedStyle(el).scrollSnapType);
+    expect(snapType).toContain('x');
+
+    await expect(page.locator('.resultado-card')).toHaveCount(7);
+    const dots = page.locator('.casos-dot');
+    await expect(dots).toHaveCount(7);
+
+    // El primer dot arranca activo.
+    await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
+
+    // Hay más contenido del que entra: el carrusel scrollea horizontal.
+    await expect
+      .poll(() => bento.evaluate((el) => el.scrollWidth > el.clientWidth))
+      .toBe(true);
+
+    // Click en el último dot → el carrusel se desplaza.
+    await dots.nth(6).click();
+    await expect
+      .poll(() => bento.evaluate((el) => el.scrollLeft), { timeout: 3000 })
+      .toBeGreaterThan(0);
   });
 });
