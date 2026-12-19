@@ -33,7 +33,7 @@ export const dictionaries = {
       headline3: 'que garpan',
       sub: 'Para negocios que <span class="hero-em">laburan</span>.',
       cta: 'Contacto',
-      tag: 'Diseño web · Identidad · Pauta'
+      tag: 'Desarrollo · Diseño · Branding'
     },
     caseStudies: {
       kicker: 'Casos',
@@ -377,7 +377,7 @@ export const dictionaries = {
       headline3: 'that pay',
       sub: 'For businesses that <span class="hero-em">actually work</span>.',
       cta: 'Contact',
-      tag: 'Web design · Identity · Paid media · Argentina'
+      tag: 'Development · Design · Branding · Argentina'
     },
     caseStudies: {
       kicker: 'Work',
