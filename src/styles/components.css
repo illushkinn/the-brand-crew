@@ -223,6 +223,13 @@
   .hamburger {
     display: none;
   }
+  /* El hamburguesa se oculta acá y el switcher ya no vive en la navbar:
+     .navbar-actions queda vacío. Su margin-left:auto dividiría el espacio
+     libre con el de .nav-links y centraría los links; lo neutralizamos para
+     que .nav-links quede pegado al lado del botón flotante (derecha). */
+  .navbar .navbar-actions {
+    margin-left: 0;
+  }
 }
 .navbar-actions {
   display: flex;
@@ -298,35 +305,6 @@
   stroke-dashoffset: 238.76;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.15s ease-out;
-}
-/* Switcher de idioma: pastilla segmentada (vive en el footer). Dos
-   segmentos iguales; el activo va relleno de terracota con texto espuma
-   (7:1, mismo par blanco-sobre-terracota de skip-link/::selection/CTAs). */
-.lang-switcher {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-full);
-  background: var(--bg);
-}
-.lang-btn {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  color: var(--body-dim);
-  padding: 0.3rem 0.9rem;
-  border-radius: var(--radius-full);
-  transition: color 0.2s, background-color 0.2s;
-  min-width: 0;
-  text-align: center;
-}
-.lang-btn:hover {
-  color: var(--crimson);
-}
-.lang-btn.is-active {
-  background: var(--terracota);
-  color: var(--white);
 }
 .hamburger {
   width: 28px;
