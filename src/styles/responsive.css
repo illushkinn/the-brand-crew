@@ -701,9 +701,31 @@
     padding: 0.9rem 1.25rem;
   }
 }
-/* Navbar — links ligeramente más grandes en notebooks (14-15"+). */
+/* Navbar — links más grandes en notebooks (14-15"+). */
 @media (min-width: 1440px) {
   .nav-links a {
-    font-size: 0.9rem;
+    font-size: 1rem;
+  }
+}
+/* Founders — cards del equipo más grandes en notebooks (14-15"+). */
+@media (min-width: 1440px) {
+  .founder-card {
+    gap: 1.5rem;
+    padding: 2.25rem;
+  }
+  .founder-avatar {
+    width: 72px;
+    height: 72px;
+    font-size: 2rem;
+  }
+  .founder-name {
+    font-size: 1.65rem;
+  }
+  .founder-bio {
+    font-size: 1rem;
+  }
+  .founder-skills li {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
   }
 }
