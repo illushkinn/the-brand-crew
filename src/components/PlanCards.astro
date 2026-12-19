@@ -6,6 +6,7 @@ import Icon from './Icon.astro';
 import { getWhatsAppLink } from '../lib/whatsapp';
 import { getGrowthPartnerLink } from '../lib/routing';
 import { splitPrice } from '../lib/pricing';
+import { FEATURE_TIERS } from '../lib/plans';
 
 interface Props {
   lang?: Lang;
@@ -19,9 +20,9 @@ const Heading = titleHeading;
 const STAR_INDEX = 1;
 
 const plans = [
-  { name: p.starterTitle, price: p.starterPrice, tagline: p.starterTagline, features: p.starterFeatures },
-  { name: p.proTitle, price: p.proPrice, tagline: p.proTagline, features: p.proFeatures },
-  { name: p.scaleTitle, price: p.scalePrice, tagline: p.scaleTagline, features: p.scaleFeatures },
+  { name: p.starterTitle, price: p.starterPrice, tagline: p.starterTagline, tier: 1 },
+  { name: p.proTitle, price: p.proPrice, tagline: p.proTagline, tier: 2 },
+  { name: p.scaleTitle, price: p.scalePrice, tagline: p.scaleTagline, tier: 3 },
 ];
 ---
 
@@ -43,7 +44,21 @@ const plans = [
           </p>
           <p class="plan-tagline">{plan.tagline}</p>
           <ul class="plan-features">
-            {plan.features.map((f) => <li>{f}</li>)}
+            {
+              p.pricingFeatures.map((f, i) => {
+                const unlocked = plan.tier >= FEATURE_TIERS[i];
+                return (
+                  <li class:list={{ 'is-locked': !unlocked }}>
+                    {f}
+                    {!unlocked && (
+                      <span class="sr-only">
+                        {p.featureLockedHint.replace('{plan}', plans[FEATURE_TIERS[i] - 1].name)}
+                      </span>
+                    )}
+                  </li>
+                );
+              })
+            }
           </ul>
           <p class="plan-payment">
             <span class="plan-payment-amount">{p.planSplitText.replace('{amount}', split.halfLabel)}</span>
@@ -213,6 +228,17 @@ const plans = [
     height: 5px;
     border-radius: var(--radius-round);
     background: var(--verde);
+  }
+  /* Feature bloqueada en este tier: atenuada y con marcador hueco.
+     El contraste lleno vs. hueco es la señal no-cromática (sin color). */
+  .plan-features li.is-locked {
+    opacity: 0.45;
+  }
+  .plan-features li.is-locked::before {
+    background: transparent;
+    border: 1.5px solid var(--body-dim);
+    width: 4px;
+    height: 4px;
   }
 
   .plan-payment {
