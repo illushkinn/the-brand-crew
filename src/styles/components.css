@@ -555,7 +555,7 @@
 }
 .tag-b2b.tag-outline {
   border-color: transparent;
-  color: var(--charcoal);
+  color: var(--verde);
   background: transparent;  /* deja ver el grid del hero */
 }
 /* ========================================
@@ -1230,6 +1230,10 @@
 .cta-final h2 {
   margin-bottom: var(--space-md);
 }
+.cta-wordmark {
+  text-align: left;
+  align-self: flex-start;
+}
 .footer {
   border-top: none;
 }
@@ -1245,7 +1249,7 @@
 .footer-card-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-sm);
   position: relative;
 }
@@ -1257,7 +1261,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   /* El punto viaja DENTRO del link (::before), así no queda huérfano al
      final de una línea cuando la fila se parte. */
   column-gap: 0;

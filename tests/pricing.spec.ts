@@ -50,7 +50,7 @@ test.describe('Pricing smoke', () => {
     await gotoPricing(page);
     const href = await page.locator('#precios .plan-card.is-star .plan-cta').getAttribute('href');
     expect(href).toContain('wa.me/');
-    expect(decodeURIComponent(href ?? '')).toContain('Crecé');
+    expect(decodeURIComponent(href ?? '')).toContain('Arrancá');
   });
 
   test('ref param is appended to the WhatsApp message on /socios', async ({ page }) => {

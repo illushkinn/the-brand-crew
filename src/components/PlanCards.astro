@@ -17,7 +17,7 @@ interface Props {
 const { lang = 'es', showBadge = false, badge, titleHeading = 'h3' } = Astro.props;
 const p = dictionaries[lang].pricing;
 const Heading = titleHeading;
-const STAR_INDEX = 1;
+const STAR_INDEX = 0;
 
 const plans = [
   { name: p.starterTitle, price: p.starterPrice, tagline: p.starterTagline, tier: 1 },
