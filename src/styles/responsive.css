@@ -673,14 +673,14 @@
    físicas, se traduce a CSS px; p. ej. Pavilion 15" 1920×1080).
    La imagen del sello ya está centrada en su mitad derecha (`.hero-logo`
    justify-content + `.hero-logo-ring` min(100%,330px)). Acá sólo se la
-   empuja LIGERAMENTE hacia la derecha, sin reordenar la grilla.
+   empuja hacia la izquierda, sin reordenar la grilla.
    `translate`, no `transform`: `.hero-anim-logo` anima transform con
    fill forwards (hero-logo-in → translateY(0) scale(1)). */
 @media (min-width: 1440px) {
   .hero-split .hero-logo {
     justify-self: center;
-    /* Sello corrido hacia la derecha en pantallas anchas (notebooks 14-15"+). */
-    translate: clamp(1rem, 1.5vw, 2rem) 0;
+    /* Sello corrido hacia la izquierda en pantallas anchas (notebooks 14-15"+). */
+    translate: clamp(-2.5rem, -3vw, -4.5rem) 0;
   }
   /* Achicar ligeramente el sello en pantallas anchas (notebooks >15",
      ~Pavilion 15" 1920). `scale`, no `transform`: no choca con la

@@ -31,7 +31,7 @@ export const dictionaries = {
     hero: {
       headline2: 'Páginas web',
       headline3: 'que garpan',
-      sub: 'Para negocios que <span class="hero-strong">laburan</span>.',
+      sub: 'Para negocios que laburan.',
       cta: 'Contacto',
       tag: 'Desarrollo · Diseño · Branding'
     },
@@ -375,7 +375,7 @@ export const dictionaries = {
     hero: {
       headline2: 'Websites',
       headline3: 'that pay',
-      sub: 'For businesses that <span class="hero-strong">actually work</span>.',
+      sub: 'For businesses that actually work.',
       cta: 'Contact',
       tag: 'Development · Design · Branding · Argentina'
     },
