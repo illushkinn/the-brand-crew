@@ -158,5 +158,16 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
         { value: t('caseStudies.mtMetric1Value'), label: t('caseStudies.mtMetric1Label') },
       ],
     },
+    {
+      key: 'ecopanda',
+      slug: 'ecopanda-ba',
+      accent: 'oklch(0.50 0.12 90)',
+      summary: t('caseStudies.ecopandaSummary'),
+      build: [t('caseStudies.ecopandaBuild1'), t('caseStudies.ecopandaBuild2'), t('caseStudies.ecopandaBuild3')],
+      name: 'Ecopanda BA',
+      // Etapa 0: repo esqueleto, sin sitio público ni logo real.
+      logo: { kind: 'letter', letter: 'E' },
+      metrics: [],
+    },
   ];
 }

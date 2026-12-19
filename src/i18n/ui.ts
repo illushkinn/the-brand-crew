@@ -84,6 +84,8 @@ export const dictionaries = {
       mtGallery3Caption: 'Cómo accedés a tu equipo',
       mtGallery4Alt: 'Captura de la sección de servicios de MT',
       mtGallery4Caption: 'Servicios y accesorios',
+      // Ecopanda BA
+      ecopandaTag: 'Ecopanda BA · Buenos Aires',
       viewSheet: 'Ver ficha',
       galleryTitle: 'Capturas del sitio',
       builtTitle: 'Qué construimos',
@@ -115,6 +117,10 @@ export const dictionaries = {
       mtBuild1: 'Sitio corporativo orientado a ventas',
       mtBuild2: 'Modelos, cuotas y envíos visibles',
       mtBuild3: 'Contacto directo por WhatsApp',
+      ecopandaSummary: 'Ecopanda BA: reseller autorizado de Maraki Sustentable, en higiene personal y cosmética natural, con productos vistos en Instagram (cepillos de bamboo, hisopos compostables, Kima Heat Coffee) y canal por Instagram + WhatsApp.',
+      ecopandaBuild1: 'Repo esqueleto en etapa 0',
+      ecopandaBuild2: 'Canal de ventas por Instagram y WhatsApp',
+      ecopandaBuild3: 'Catálogo pendiente (bloquea el V1 real)',
     },
     comoFunciona: {
       kicker: 'Cómo trabajamos',
@@ -418,6 +424,8 @@ export const dictionaries = {
       mtGallery3Caption: 'How you get your device',
       mtGallery4Alt: 'Screenshot of the MT services section',
       mtGallery4Caption: 'Services and accessories',
+      // Ecopanda BA
+      ecopandaTag: 'Ecopanda BA · Buenos Aires',
       viewSheet: 'View case file',
       galleryTitle: 'Site screenshots',
       builtTitle: 'What we built',
@@ -449,6 +457,10 @@ export const dictionaries = {
       mtBuild1: 'Corporate website focused on sales',
       mtBuild2: 'Models, installments and shipping up front',
       mtBuild3: 'Direct contact via WhatsApp',
+      ecopandaSummary: 'Ecopanda BA: an authorized reseller of Maraki Sustentable, in personal hygiene and natural cosmetics, with products seen on Instagram (bamboo brushes, compostable wipes, Kima Heat Coffee) and a channel via Instagram + WhatsApp.',
+      ecopandaBuild1: 'Skeleton repo in stage 0',
+      ecopandaBuild2: 'Sales channel via Instagram + WhatsApp',
+      ecopandaBuild3: 'Catalog pending (blocks the real V1)',
     },
     comoFunciona: {
       kicker: 'How we work',
