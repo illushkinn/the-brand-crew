@@ -161,10 +161,11 @@
   }
   .hero-title {
     /* Dimensiones del main title del hero de Hoco Catalog, replicadas para
-       mobile: clamp(2.8rem, 14vw, 7rem), line-height 0.82, tracking -0.06em
-       y margen óptico -0.04em. */
+       mobile: clamp(2.8rem, 14vw, 7rem), tracking -0.06em y margen óptico
+       -0.04em. line-height subido de 0.82 a 1.05: con la serif y los
+       descendentes de "Páginas web / que garpan", 0.82 apretaba las líneas. */
     font-size: clamp(2.8rem, 14vw, 7rem);
-    line-height: 0.82;
+    line-height: 1.05;
     margin-bottom: 0.8rem;
     word-spacing: -1px;
     letter-spacing: -0.06em;
