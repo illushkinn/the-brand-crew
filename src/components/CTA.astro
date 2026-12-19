@@ -3,6 +3,7 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import { CALENDLY_URL } from '../lib/constants';
+import Logo from './Logo.astro';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
@@ -11,7 +12,7 @@ const t = useTranslations(lang);
 
 <section class="cta-final" id="contacto" aria-label="Contact">
   <div class="cta-content">
-    <h2><span class="cta-dale">{t('cta.title1')}</span>{t('cta.title2') && <span class="text-terracota cta-empecemos"> {t('cta.title2')}</span>}.</h2>
+    <h2 class="cta-wordmark"><Logo size={96} ariaLabel="The Brand Crew" /></h2>
     <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn-lg btn-premium cta-btn" data-calendly-url={CALENDLY_URL}>
       {t('cta.schedule')}
     </a>
