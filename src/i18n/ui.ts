@@ -31,7 +31,7 @@ export const dictionaries = {
     hero: {
       headline2: 'Páginas web',
       headline3: 'que garpan',
-      sub: 'Para negocios que <span class="hero-em">laburan</span>.',
+      sub: 'Para negocios que <span class="hero-strong">laburan</span>.',
       cta: 'Contacto',
       tag: 'Desarrollo · Diseño · Branding'
     },
@@ -311,13 +311,13 @@ export const dictionaries = {
       whatsapp: 'WhatsApp',
     },
     seo: {
-      title: 'Diseño web y branding en Mar del Plata | The Brand Crew',
-      description: 'Agencia de diseño web, branding y automatizaciones en Mar del Plata para negocios de toda Argentina. Precios publicados desde USD 300 y online en 7 días.',
-      ogTitle: 'Diseño web y branding en Mar del Plata | The Brand Crew',
-      ogDescription: 'Agencia creativa en Mar del Plata: diseño web, marca, contenido y automatizaciones para que tu negocio venda online. Precios publicados desde USD 300.',
+      title: 'Desarrollo, diseño y branding en Mar del Plata | The Brand Crew',
+      description: 'Agencia de desarrollo web, diseño y branding en Mar del Plata para negocios de toda Argentina. Precios publicados desde USD 300 y online en 7 días.',
+      ogTitle: 'Desarrollo, diseño y branding en Mar del Plata | The Brand Crew',
+      ogDescription: 'Agencia creativa en Mar del Plata: desarrollo web, diseño y branding para que tu negocio venda online. Precios publicados desde USD 300.',
       ogImageAlt: 'The Brand Crew · Agencia creativa argentina',
-      websiteDescription: 'The Brand Crew, agencia creativa argentina: diseño web, marca, contenido y automatizaciones para negocios que quieren crecer online.',
-      businessDescription: 'Agencia creativa argentina: The Brand Crew crea webs, marcas, contenido y automatizaciones para negocios que quieren crecer online.',
+      websiteDescription: 'The Brand Crew, agencia creativa argentina: desarrollo web, diseño y branding para negocios que quieren crecer online.',
+      businessDescription: 'Agencia creativa argentina: The Brand Crew hace desarrollo web, diseño y branding para negocios que quieren crecer online.',
     },
     servicios: {
       web: {
@@ -375,7 +375,7 @@ export const dictionaries = {
     hero: {
       headline2: 'Websites',
       headline3: 'that pay',
-      sub: 'For businesses that <span class="hero-em">actually work</span>.',
+      sub: 'For businesses that <span class="hero-strong">actually work</span>.',
       cta: 'Contact',
       tag: 'Development · Design · Branding · Argentina'
     },
@@ -649,13 +649,13 @@ export const dictionaries = {
       whatsapp: 'WhatsApp',
     },
     seo: {
-      title: 'Web design & branding agency in Argentina | The Brand Crew',
-      description: 'Web design, branding and automation agency based in Mar del Plata, Argentina, working with clients in LATAM and the US. Published prices from $300 USD.',
-      ogTitle: 'Web design & branding agency in Argentina | The Brand Crew',
-      ogDescription: 'Creative agency in Argentina: web design, brand identity, content and automations for your business. Clear quote, no surprises.',
+      title: 'Web development, design & branding agency in Argentina | The Brand Crew',
+      description: 'Web development, design and branding agency based in Mar del Plata, Argentina, working with clients in LATAM and the US. Published prices from $300 USD.',
+      ogTitle: 'Web development, design & branding agency in Argentina | The Brand Crew',
+      ogDescription: 'Creative agency in Argentina: web development, design and branding for your business. Clear quote, no surprises.',
       ogImageAlt: 'The Brand Crew · Creative agency in Argentina',
-      websiteDescription: 'The Brand Crew, creative agency in Argentina: web design, brand identity, content and automations for businesses that want to grow online.',
-      businessDescription: 'Creative agency in Argentina: The Brand Crew builds websites, brands, content and automations for businesses that want to grow online.',
+      websiteDescription: 'The Brand Crew, creative agency in Argentina: web development, design and branding for businesses that want to grow online.',
+      businessDescription: 'Creative agency in Argentina: The Brand Crew does web development, design and branding for businesses that want to grow online.',
     },
     servicios: {
       web: {

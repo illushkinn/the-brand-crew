@@ -497,8 +497,8 @@
   margin-bottom: 5rem;
   text-wrap: pretty;
 }
-.hero-em {
-  font-style: italic;
+.hero-strong {
+  font-weight: 700;
 }
 .nowrap {
   white-space: nowrap;
