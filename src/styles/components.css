@@ -1231,65 +1231,42 @@
   margin-bottom: var(--space-md);
 }
 .footer {
-  border-top: none;
+  border-top: 1px solid var(--border);
+  padding: 3.5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
 }
-.footer-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem 2.5rem 3rem;
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.footer-main {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-}
-.footer-card-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  position: relative;
-}
-.footer p {
-  color: var(--body-dim);
-  font-size: 0.9rem;
-}
-.footer .footer-links {
-  display: flex;
   align-items: center;
+  gap: 1.75rem;
+  margin-bottom: 3rem;
+}
+.footer-nav {
+  display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  /* El punto viaja DENTRO del link (::before), así no queda huérfano al
-     final de una línea cuando la fila se parte. */
-  column-gap: 0;
-  row-gap: 0.25rem;
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
 }
-.footer .footer-link + .footer-link::before {
-  content: '';
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-inline: 0.25rem;
-  border-radius: 50%;
-  background: var(--body-dim);
-  opacity: 0.5;
-  vertical-align: middle;
-}
-.footer .footer-link {
+.footer-link {
   color: var(--body-dim);
+  font-size: 0.85rem;
   text-decoration: none;
   transition: color 0.2s;
 }
-.footer .footer-link:hover {
+.footer-link:hover {
   color: var(--crimson);
   text-decoration: underline;
 }
 .footer-social {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
-  margin-top: 0;
 }
 .footer-social-link {
   display: flex;
@@ -1301,6 +1278,10 @@
   border: 1px solid var(--glass-border);
   color: var(--body-dim);
   transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.footer-signature {
+  display: flex;
+  justify-content: center;
 }
 @media (hover: hover) {
   /* Instagram - rosa */

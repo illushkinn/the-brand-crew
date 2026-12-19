@@ -18,7 +18,7 @@ test.describe('Footer stability', () => {
   });
 
   test('footer is visible on arrival (no reveal flash)', async ({ page }) => {
-    const card = page.locator('.footer-card');
+    const card = page.locator('.footer');
 
     // The last block must not carry a scroll reveal: its 0.6s fade used to
     // start ~34px before the bottom, so users landed on an invisible footer.
@@ -32,7 +32,7 @@ test.describe('Footer stability', () => {
   });
 
   test('reaching the bottom does not change scroll height (no bounce)', async ({ page }) => {
-    const card = page.locator('.footer-card');
+    const card = page.locator('.footer');
     const before = await page.evaluate(() => document.documentElement.scrollHeight);
 
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

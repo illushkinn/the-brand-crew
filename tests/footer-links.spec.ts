@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Footer legal links', () => {
+test.describe('Footer links', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test.beforeEach(async ({ page }) => {
@@ -17,43 +17,18 @@ test.describe('Footer legal links', () => {
     });
   });
 
-  test('privacy and terms share one line with a tight separator', async ({ page }) => {
-    const row = page.locator('.footer-card-content > .footer-links:last-child');
+  test('renders all footer links without dot separators', async ({ page }) => {
+    const links = page.locator('.footer-nav .footer-link');
+    await expect(links).toHaveCount(6);
 
-    // Separators are ::before on the links now, so a dot can never be
-    // orphaned at the end of a wrapped line.
-    expect(await row.locator('.footer-separator').count()).toBe(0);
-
-    const tops = await row.evaluate((el) =>
-      [...el.querySelectorAll('.footer-link')].map((link) =>
-        Math.round(link.getBoundingClientRect().top)
-      )
-    );
-    expect(tops).toHaveLength(2);
-    expect(new Set(tops).size).toBe(1);
-
-    const dot = await row.locator('.footer-link').nth(1).evaluate((el) => {
-      const cs = getComputedStyle(el, '::before');
-      return { width: cs.width, height: cs.height, radius: cs.borderRadius };
-    });
-    expect(dot.width).toBe('4px');
-    expect(dot.height).toBe('4px');
-    expect(dot.radius).toBe('50%');
+    // El rediseño del footer eliminó los puntitos separadores: ::before vacío.
+    const content = await links.nth(1).evaluate((el) => getComputedStyle(el, '::before').content);
+    expect(content).toBe('none');
   });
 
-  test.describe('at 320px', () => {
-    test.use({ viewport: { width: 320, height: 640 } });
-
-    test('legal links still fit on one line', async ({ page }) => {
-      const row = page.locator('.footer-card-content > .footer-links:last-child');
-
-      const tops = await row.evaluate((el) =>
-        [...el.querySelectorAll('.footer-link')].map((link) =>
-          Math.round(link.getBoundingClientRect().top)
-        )
-      );
-      expect(tops).toHaveLength(2);
-      expect(new Set(tops).size).toBe(1);
-    });
+  test('privacy and terms links are present', async ({ page }) => {
+    const nav = page.locator('.footer-nav');
+    await expect(nav.locator('a', { hasText: 'Política de privacidad' })).toHaveCount(1);
+    await expect(nav.locator('a', { hasText: 'Términos' })).toHaveCount(1);
   });
 });

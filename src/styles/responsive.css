@@ -222,19 +222,9 @@
     padding: 2rem 1rem;
   }
   .footer {
-    /* Sin banda debajo de la tarjeta: el footer termina en el borde del
-       viewport. El aire para los controles flotantes vive dentro del card. */
-    padding-bottom: 0;
-  }
-  .footer-card {
-    /* Card ajustado al contenido. Antes reservaba 5.5rem de padding-bottom
-       para no tapar links con el scroll-to-top; con la fila legal abajo
-       generaba un vacío scrolleable. Se resuelve subiendo el scroll-to-top
-       (ver su @media mobile más abajo), no con vacío. */
-    padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
-    gap: var(--space-md);
-    align-items: center;
-    text-align: center;
+    padding-top: 2.5rem;
+    /* Aire para los controles flotantes (WhatsApp + scroll-to-top). */
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 
   .cta-final {
@@ -363,13 +353,6 @@
     padding: 0.75rem 1.8rem;
     font-size: 1rem;
   }
-
-
-  .footer {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-  }
 }
 
 /* Pricing + Founders responsive columns */
@@ -459,7 +442,7 @@
 /* 320px: con 1.5rem de padding lateral la fila legal queda 2px corta
    (274px de contenido en 272px útiles) y se parte. Con 1rem entra. */
 @media (max-width: 340px) {
-  .footer-card {
+  .footer {
     padding-inline: 1rem;
   }
 }
@@ -720,8 +703,8 @@
 }
 /* Footer — contenido un poco más grande en notebooks (14-15"+). */
 @media (min-width: 1440px) {
-  .footer .footer-links {
-    font-size: 0.85rem;
+  .footer-link {
+    font-size: 0.9rem;
   }
   .footer-social-link {
     width: 40px;

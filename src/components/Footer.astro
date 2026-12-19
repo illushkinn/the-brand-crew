@@ -19,17 +19,9 @@ const socialLinks = [
 ---
 
 <footer class="footer" role="contentinfo">
-  <div class="footer-card">
-    <div class="footer-card-content">
-      <Logo size={40} ariaLabel="The Brand Crew" />
-      <div class="footer-social">
-        {socialLinks.map((link) => (
-          <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>
-            <Icon name={link.icon} size={18} strokeWidth={2} />
-          </a>
-        ))}
-      </div>
-      <nav class="footer-links footer-links-seo" aria-label={lang === 'es' ? 'Servicios y guías' : 'Services'}>
+  <div class="footer-inner">
+    <div class="footer-main">
+      <nav class="footer-nav" aria-label={lang === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
         <a href={getWebDesignLink(lang)} class="footer-link">{t('footer.services')}</a>
         <a href={getPricingLink(lang)} class="footer-link">{t('footer.pricing')}</a>
         {lang === 'es' && (
@@ -38,11 +30,19 @@ const socialLinks = [
             <a href={LOCAL_LANDING_PATH} class="footer-link">{t('footer.local')}</a>
           </>
         )}
-      </nav>
-      <div class="footer-links">
         <a href={getPrivacyLink(lang)} class="footer-link">{t('footer.privacy')}</a>
         <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
+      </nav>
+      <div class="footer-social">
+        {socialLinks.map((link) => (
+          <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>
+            <Icon name={link.icon} size={18} strokeWidth={2} />
+          </a>
+        ))}
       </div>
+    </div>
+    <div class="footer-signature">
+      <Logo size={96} ariaLabel="The Brand Crew" />
     </div>
   </div>
 </footer>
