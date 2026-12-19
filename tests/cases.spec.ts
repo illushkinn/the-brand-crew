@@ -17,14 +17,14 @@ test.describe('Cases bento gallery', () => {
     await page.waitForTimeout(300);
   });
 
-  test('renders six bento cards with no carousel arrows or JS scroller', async ({ page }) => {
+  test('renders seven bento cards with no carousel arrows or JS scroller', async ({ page }) => {
     const cards = page.locator('.resultado-card');
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(7);
     await expect(page.locator('#resultadosPrev')).toHaveCount(0);
     await expect(page.locator('#resultadosNext')).toHaveCount(0);
     await expect(page.locator('.resultados-bento')).toHaveCSS('display', 'grid');
     await expect(page.locator('#casos')).not.toContainText('Talcahuano');
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       await expect(cards.nth(i).locator('.resultado-avatar')).toBeVisible();
       await expect(cards.nth(i).locator('.resultado-nombre')).toBeVisible();
     }
@@ -37,7 +37,7 @@ test.describe('Cases bento gallery', () => {
         return { w: r.width, h: r.height, top: r.top };
       })
     );
-    expect(boxes).toHaveLength(6);
+    expect(boxes).toHaveLength(7);
     const firstWidth = boxes[0].w;
     for (const b of boxes) expect(Math.abs(b.w - firstWidth)).toBeLessThanOrEqual(1);
     // First row: three cards share the same top edge.
@@ -49,7 +49,7 @@ test.describe('Cases bento gallery', () => {
     // Each card links to its sheet twice (title + screenshot/viewSheet), so
     // assert on the explicit sheet link: exactly one per card.
     const detailLinks = page.locator('.resultado-card a.resultado-sheet-link[href^="/casos/"]');
-    await expect(detailLinks).toHaveCount(6);
+    await expect(detailLinks).toHaveCount(7);
 
     const luisito = page.locator('.resultado-card', { hasText: 'Luisito Playa Grande' });
     await expect(luisito.locator('a.resultado-link')).toHaveAttribute(
@@ -123,7 +123,7 @@ test.describe('Cases bento gallery', () => {
     await expect(page.locator('.case-sheet')).not.toContainText('Talcahuano');
     await expect(page.locator('.case-gallery-item')).toHaveCount(4);
     await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://mt-proyecto-tecnologico.vercel.app/');
-    await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/luisito-playa-grande');
+    await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/ecopanda-ba');
   });
 
   test('EN case sheet loads at /en/work/<slug> without an external live link', async ({ page }) => {
