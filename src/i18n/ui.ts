@@ -22,7 +22,6 @@ export const hreflangMap: Record<Lang, string> = {
 export const dictionaries = {
   es: {
     nav: {
-      howItWorks: 'Solución',
       cases: 'Casos',
       pricing: 'Precios',
       faq: 'FAQ',
@@ -371,7 +370,6 @@ export const dictionaries = {
 
   en: {
     nav: {
-      howItWorks: 'Solution',
       cases: 'Cases',
       pricing: 'Pricing',
       faq: 'FAQ',
