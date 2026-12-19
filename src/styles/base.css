@@ -71,18 +71,18 @@ body::after {
    `opacity` o box-shadow en los keyframes. */
 .grid-pulse {
   position: fixed;
-  z-index: 1;               /* capa del grid; debajo de la viñeta (2) y del contenido (10) */
+  z-index: 3;               /* encima del grid (1) y de la viñeta (2), debajo del contenido (10) */
   pointer-events: none;
   left: 12vw;
   top: 30vh;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--verde);
-  /* Glow sutil y estático: halo corto + halo difuso al 45% de transparencia. */
+  background: var(--espuma);   /* punto de luz claro */
+  /* Glow sutil: halo blanco corto + halo cálido tenue para leerse sobre fondo claro. */
   box-shadow:
-    0 0 6px 1px var(--verde),
-    0 0 18px 4px color-mix(in oklch, var(--verde) 45%, transparent);
+    0 0 4px 1px color-mix(in oklch, var(--espuma) 90%, transparent),
+    0 0 12px 3px color-mix(in oklch, var(--terracota) 25%, transparent);
   will-change: transform;
   contain: layout paint style size;
   animation: grid-circuit 14s linear infinite;
