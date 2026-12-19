@@ -63,6 +63,50 @@ body::after {
   );
 }
 
+/* Pulso "señal": un punto que recorre las líneas del grid en un circuito
+   cuadrado cerrado, en loop infinito.
+   CONTRATO DE PERFORMANCE: SOLO `transform` se anima (propiedad de capa
+   compositora — cero layout y cero paint por frame). El glow (box-shadow)
+   es estático: se pinta UNA vez, no se anima. Prohibido meter `filter`,
+   `opacity` o box-shadow en los keyframes. */
+.grid-pulse {
+  position: fixed;
+  z-index: 1;               /* capa del grid; debajo de la viñeta (2) y del contenido (10) */
+  pointer-events: none;
+  left: 12vw;
+  top: 30vh;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--verde);
+  /* Glow sutil y estático: halo corto + halo difuso al 45% de transparencia. */
+  box-shadow:
+    0 0 6px 1px var(--verde),
+    0 0 18px 4px color-mix(in oklch, var(--verde) 45%, transparent);
+  will-change: transform;
+  contain: layout paint style size;
+  animation: grid-circuit 14s linear infinite;
+}
+
+/* Recorrido cerrado de tramos rectos, en múltiplos del paso del grid (100px).
+   Perímetro total: 2000px. Cada keyframe es proporcional a la distancia del
+   tramo y el easing es lineal entre tramos → velocidad constante. */
+@keyframes grid-circuit {
+  0%   { transform: translate3d(0, 0, 0); }         /* punto de salida */
+  15%  { transform: translate3d(300px, 0, 0); }     /* → derecha 300px */
+  25%  { transform: translate3d(300px, 200px, 0); } /* ↓ abajo 200px */
+  35%  { transform: translate3d(500px, 200px, 0); } /* → derecha 200px */
+  40%  { transform: translate3d(500px, 100px, 0); } /* ↑ arriba 100px */
+  45%  { transform: translate3d(600px, 100px, 0); } /* → derecha 100px */
+  55%  { transform: translate3d(600px, 300px, 0); } /* ↓ abajo 200px */
+  85%  { transform: translate3d(0, 300px, 0); }     /* ← izquierda 600px */
+  100% { transform: translate3d(0, 0, 0); }         /* ↑ arriba 300px: cierra el circuito */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-pulse { display: none; }
+}
+
 /* Grid token-driven (--grid-line): abisal en claro, espuma tenue en dark */
 html::-webkit-scrollbar {
   width: 8px;

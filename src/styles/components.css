@@ -299,39 +299,34 @@
   stroke-linecap: round;
   transition: stroke-dashoffset 0.15s ease-out;
 }
+/* Switcher de idioma: pastilla segmentada (vive en el footer). Dos
+   segmentos iguales; el activo va relleno de terracota con texto espuma
+   (7:1, mismo par blanco-sobre-terracota de skip-link/::selection/CTAs). */
 .lang-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.2rem;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
 }
 .lang-btn {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--body-dim);
-  padding: 0.2rem 0.35rem;
-  border-radius: var(--radius-sm);
-  transition: color 0.2s, background 0.2s;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-full);
+  transition: color 0.2s, background-color 0.2s;
   min-width: 0;
+  text-align: center;
 }
 .lang-btn:hover {
-  color: var(--verde);
+  color: var(--crimson);
 }
 .lang-btn.is-active {
-  /* Abisal un paso más oscuro: AA sobre el fondo tintado */
-  color: oklch(0.36 0.075 200);
-  background: oklch(0.42 0.08 200 / 0.12);
-}
-:root[data-theme="dark"] .lang-btn.is-active { color: var(--verde); }
-.lang-separator {
-  color: var(--body-dim);
-  opacity: 0.4;
-  font-size: 0.75rem;
+  background: var(--terracota);
+  color: var(--white);
 }
 .hamburger {
   width: 28px;
@@ -1003,9 +998,9 @@
   border: 1px solid var(--border);
   background: var(--bg-card);
 }
-/* Capturas anchas (ej. MT 600x246): sin recorte ni zoom grotesco. */
+/* Capturas anchas (ej. MT 600x280): sin recorte ni zoom grotesco. */
 .case-shot-contain {
-  aspect-ratio: 600 / 246;
+  aspect-ratio: 600 / 280;
   height: auto;
   object-fit: contain;
   object-position: top center;

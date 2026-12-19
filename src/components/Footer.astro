@@ -3,11 +3,13 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
-import { getPrivacyLink, getTermsLink, getWebDesignLink, getPricingLink, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
+import { getPrivacyLink, getTermsLink, getWebDesignLink, getPricingLink, getLangSwitchLinks, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
+
+const { es: esHref, en: enHref } = getLangSwitchLinks(Astro.url.pathname);
 
 const socialLinks = [
   { name: 'Instagram', url: 'https://www.instagram.com/the.brand.crew/', icon: 'instagram' as const },
@@ -20,6 +22,20 @@ const socialLinks = [
 <footer class="footer" role="contentinfo">
   <div class="footer-card">
     <div class="footer-card-content">
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <a
+          href={esHref}
+          class={`lang-btn ${lang === 'es' ? 'is-active' : ''}`}
+          aria-label="ES, Español"
+          aria-current={lang === 'es' ? 'true' : undefined}
+        >ES</a>
+        <a
+          href={enHref}
+          class={`lang-btn ${lang === 'en' ? 'is-active' : ''}`}
+          aria-label="EN, English"
+          aria-current={lang === 'en' ? 'true' : undefined}
+        >EN</a>
+      </div>
       <div class="footer-social">
         {socialLinks.map((link) => (
           <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>
