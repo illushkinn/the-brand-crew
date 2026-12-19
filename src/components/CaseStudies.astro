@@ -142,9 +142,11 @@ const viewSheet = t('caseStudies.viewSheet');
         const rect = root.getBoundingClientRect();
         const center = rect.left + rect.width / 2;
         let idx = 0;
+        let best = Infinity;
         cards.forEach((c, i) => {
           const r = c.getBoundingClientRect();
-          if (center >= r.left + r.width / 2) idx = i;
+          const d = Math.abs(r.left + r.width / 2 - center);
+          if (d < best) { best = d; idx = i; }
         });
         setActive(idx);
         ticking = false;
