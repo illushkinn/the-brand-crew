@@ -1,5 +1,5 @@
 ---
-// PlanCards.astro — tarjetas de planes (Arrancá, Crecé) compartidas por /pricing y /socios
+// PlanCards.astro — tarjetas de planes (Kit 01, Kit 02) compartidas por /pricing y /socios
 import type { Lang } from '../i18n/ui';
 import { dictionaries } from '../i18n/ui';
 import Icon from './Icon.astro';
@@ -219,18 +219,6 @@ const plans = [
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-  }
-  /* Plan recomendado: se distingue por color, no por altura */
-  .plan-card.is-star {
-    border-color: var(--terracota);
-    background: color-mix(in oklch, var(--bg-card), var(--terracota) 4%);
-    /* inset = anillo de 2px sin mover el contenido respecto de las otras tarjetas */
-    box-shadow:
-      inset 0 0 0 1px var(--terracota),
-      0 12px 40px -12px oklch(0.48 0.2 20 / 0.35);
-  }
-  .is-star .plan-tagline {
-    border-bottom-color: oklch(0.48 0.2 20 / 0.3);
   }
 
   .plan-card-top {

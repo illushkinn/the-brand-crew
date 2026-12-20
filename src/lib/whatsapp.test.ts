@@ -30,7 +30,7 @@ describe('getWhatsAppLink', () => {
   });
 
   it('respects a custom message', () => {
-    const custom = 'Hola, quiero el plan Crecé.';
+    const custom = 'Hola, quiero el plan Kit 02.';
     const link = getWhatsAppLink('es', custom);
 
     expect(link).toBe(`${BASE_URL}?text=${encodeURIComponent(custom)}`);

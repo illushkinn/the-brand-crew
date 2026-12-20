@@ -31,7 +31,7 @@ test.describe('Pricing smoke', () => {
     for (const card of await cards.all()) {
       await expect(card.locator('.plan-features li')).toHaveCount(10);
     }
-    // Arrancá (tier 1): 4 bloqueadas · Crecé (tier 2): 0
+    // Kit 01 (tier 1): 4 bloqueadas · Kit 02 (tier 2): 0
     await expect(cards.nth(0).locator('.plan-features li.is-locked')).toHaveCount(4);
     await expect(cards.nth(1).locator('.plan-features li.is-locked')).toHaveCount(0);
   });
@@ -50,7 +50,7 @@ test.describe('Pricing smoke', () => {
     await gotoPricing(page);
     const href = await page.locator('#precios .plan-card.is-star .plan-cta').getAttribute('href');
     expect(href).toContain('wa.me/');
-    expect(decodeURIComponent(href ?? '')).toContain('Arrancá');
+    expect(decodeURIComponent(href ?? '')).toContain('Kit 01');
   });
 
   test('ref param is appended to the WhatsApp message on /socios', async ({ page }) => {

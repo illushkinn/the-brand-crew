@@ -127,13 +127,13 @@ export const dictionaries = {
       title1: 'Precios',
       backToHome: '← Volver al inicio',
       // Kit 1 — Diseño web
-      starterTitle: 'Arrancá',
+      starterTitle: 'Kit 01',
       starterPrice: '300.000',
       starterTagline: 'Tu primera web, lista para recibir consultas.',
       // Lista canónica y acumulativa de features: cada plan muestra las 10,
       // y las bloqueadas se atenúan (ver lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
-        'Sitio web de 1 página (mobile-first)',
+        'Web (mobile-first)',
         'Identidad esencial: logo, paleta y tipografías',
         'Textos base + SEO inicial',
         'Ficha de Google',
@@ -145,7 +145,7 @@ export const dictionaries = {
         'Contenido de venta + 30 días de redes',
       ],
       featureLockedHint: 'Se desbloquea en {plan}',
-      proTitle: 'Crecé',
+      proTitle: 'Kit 02',
       proPrice: '700.000',
       proTagline: 'Para que te encuentren en Google y te elijan.',
       metaTitle: 'Precios de web, marca y contenido | The Brand Crew',
@@ -215,7 +215,7 @@ export const dictionaries = {
       q4: '¿Cuánto tarda y qué necesito?',
       a4: 'Una web simple está online en 7 días. Sólo necesitamos que nos cuentes qué vendés y a quién; logo, fotos y textos los resolvemos nosotros.',
       q5: '¿Qué incluye el soporte?',
-      a5: 'Arrancá y Crecé incluyen 12 meses de soporte. Páginas nuevas o rediseños van en el plan mensual.',
+      a5: 'Kit 01 y Kit 02 incluyen 12 meses de soporte. Páginas nuevas o rediseños van en el plan mensual.',
     },
     team: {
       title1: 'Nuestro',
@@ -465,13 +465,13 @@ export const dictionaries = {
     pricing: {
       title1: 'Pricing',
       backToHome: '← Back to home',
-      starterTitle: 'Launch',
+      starterTitle: 'Kit 01',
       starterPrice: '300.000',
       starterTagline: 'Your first site, ready for enquiries.',
       // Canonical cumulative feature list: every plan shows all 10,
       // locked ones are dimmed (see lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
-        'One-page site (mobile-first)',
+        'Website (mobile-first)',
         'Essential identity: logo, palette and type',
         'Core copy + initial SEO',
         'Google Business Profile',
@@ -483,7 +483,7 @@ export const dictionaries = {
         'Sales copy + 30 days of content',
       ],
       featureLockedHint: 'Unlocks in {plan}',
-      proTitle: 'Grow',
+      proTitle: 'Kit 02',
       proPrice: '700.000',
       proTagline: 'So they find you on Google and choose you.',
       metaTitle: 'Web, brand and content pricing | The Brand Crew',
@@ -552,7 +552,7 @@ export const dictionaries = {
       q4: 'How long does it take and what do I need?',
       a4: 'A simple site goes live in 7 days. We just need to know what you sell and to whom; logo, photos and copy are on us.',
       q5: 'What does support include?',
-      a5: 'Launch and Grow include 12 months of support. New pages or redesigns belong to the monthly plan.',
+      a5: 'Kit 01 and Kit 02 include 12 months of support. New pages or redesigns belong to the monthly plan.',
     },
     team: {
       title1: 'Our',
