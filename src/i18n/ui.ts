@@ -151,7 +151,7 @@ export const dictionaries = {
       metaTitle: 'Precios de web, marca y contenido | The Brand Crew',
       metaDescription: 'Precios claros desde $300.000: web, marca y contenido. Prototipo en 48 hs, 50% al aprobarlo y 50% a la entrega. Hosting del primer año y factura incluidos.',
       planCta: 'Elegir plan',
-      planTapHint: 'Tocá para ver el detalle',
+      planTapHint: 'Tocá para ver en detalle',
       planCtaMessage: 'Hola 👋, me interesa el plan {plan}.',
       planRefLabel: 'ref',
       planSplitText: '2 pagos de ${amount}',
