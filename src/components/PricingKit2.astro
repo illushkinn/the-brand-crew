@@ -1,5 +1,6 @@
 ---
-// PricingKit2.astro — Kit 2: Socio de crecimiento (Crecimiento mensual, Automatizaciones)
+// PricingKit2.astro — Kit 2: Socio de crecimiento (Crecimiento mensual).
+// Automatizaciones se reincorpora en enero 2027 (pedido del dueño, 20-dic-2026).
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
@@ -12,7 +13,6 @@ const { lang = 'es', titleHeading = 'h3' } = Astro.props;
 const t = useTranslations(lang);
 
 const growthFeatures = [1, 2, 3, 4].map((i) => t(`pricing.growthF${i}`));
-const autoFeatures = [1, 2, 3, 4].map((i) => t(`pricing.autoF${i}`));
 ---
 
 <div class="pricing-kit">
@@ -31,23 +31,6 @@ const autoFeatures = [1, 2, 3, 4].map((i) => t(`pricing.autoF${i}`));
        <ul class="pricing-card-features">
          {
            growthFeatures.map((f) => (
-             <li>
-               <Icon name="check" size={16} strokeWidth={2.5} />
-               {f}
-             </li>
-           ))
-         }
-       </ul>
-     </article>
-
-     <!-- Automatizaciones -->
-     <article class="glass-card pricing-card-v2">
-       <h3 class="pricing-card-title">{t('pricing.autoTitle')}</h3>
-       <p class="pricing-card-amount">${t('pricing.autoPrice')} <small class="price-currency">ARS</small></p>
-       <p class="pricing-card-sub">{t('pricing.autoSub')}</p>
-       <ul class="pricing-card-features">
-         {
-           autoFeatures.map((f) => (
              <li>
                <Icon name="check" size={16} strokeWidth={2.5} />
                {f}

@@ -368,10 +368,6 @@
   .pricing-card-v2.is-star {
     transform: translateY(-0.75rem);
   }
-  .pricing-grid.growth {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-  }
   .founders-grid {
     grid-template-columns: repeat(2, 1fr);
   }

@@ -1439,6 +1439,10 @@
 }
 .pricing-grid.growth {
   grid-template-columns: 1fr;
+  /* Una sola card hasta enero 2027 (Automatizaciones vuelve después):
+     ancho de lectura cómodo en vez de estirarla a todo el viewport. */
+  max-width: 720px;
+  margin-inline: auto;
 }
 .pricing-card-v2 {
   display: flex;

@@ -13,8 +13,7 @@ describe('FEATURE_TIERS', () => {
     }
   });
 
-  it('aligns 1:1 with the pricing features in both dictionaries', () => {
+  it('aligns 1:1 with the pricing features in the dictionary', () => {
     expect(FEATURE_TIERS).toHaveLength(dictionaries.es.pricing.pricingFeatures.length);
-    expect(FEATURE_TIERS).toHaveLength(dictionaries.en.pricing.pricingFeatures.length);
   });
 });

@@ -1,105 +1,60 @@
 /**
  * URL routing helpers for The Brand Crew
- * Centralizes language-specific routing logic to avoid duplication
+ * El sitio es solo en español: cada helper devuelve la ruta ES.
+ * El parámetro `lang` se conserva por compatibilidad de las firmas.
  */
 
-export type Lang = 'es' | 'en';
+export type Lang = 'es';
 
 /**
- * Get the home page link for the given language
+ * Get the home page link
  */
-export function getHomeLink(lang: Lang): string {
-  return lang === 'es' ? '/' : '/en';
+export function getHomeLink(_lang: Lang = 'es'): string {
+  return '/';
 }
 
 /**
- * Get the pricing page link for the given language
+ * Get the pricing page link
  */
-export function getPricingLink(lang: Lang): string {
-  return lang === 'es' ? '/pricing' : '/en/pricing';
+export function getPricingLink(_lang: Lang = 'es'): string {
+  return '/pricing';
 }
 
 /**
- * Get the Growth Partner kit page link for the given language
+ * Get the Growth Partner kit page link
  */
-export function getGrowthPartnerLink(lang: Lang): string {
-  return lang === 'es' ? '/pricing/growth-partner' : '/en/pricing/growth-partner';
+export function getGrowthPartnerLink(_lang: Lang = 'es'): string {
+  return '/pricing/growth-partner';
 }
 
 /**
- * Get the privacy policy page link for the given language
+ * Get the privacy policy page link
  */
-export function getPrivacyLink(lang: Lang): string {
-  return lang === 'es' ? '/privacy' : '/en/privacy';
+export function getPrivacyLink(_lang: Lang = 'es'): string {
+  return '/privacy';
 }
 
 /**
- * Get the terms of service page link for the given language
+ * Get the terms of service page link
  */
-export function getTermsLink(lang: Lang): string {
-  return lang === 'es' ? '/terms' : '/en/terms';
+export function getTermsLink(_lang: Lang = 'es'): string {
+  return '/terms';
 }
 
 /**
- * Get the web design service page link for the given language
+ * Get the web design service page link
  */
-export function getWebDesignLink(lang: Lang): string {
-  return lang === 'es' ? '/servicios/diseno-web' : '/en/services/web-design';
+export function getWebDesignLink(_lang: Lang = 'es'): string {
+  return '/servicios/diseno-web';
 }
 
 /** Case-study detail page (“ficha”) for a client slug. */
-export function getCaseLink(lang: Lang, slug: string): string {
-  return lang === 'es' ? `/casos/${slug}` : `/en/work/${slug}`;
+export function getCaseLink(_lang: Lang, slug: string): string {
+  return `/casos/${slug}`;
 }
 
-/** Spanish-only price guide (no English twin yet) */
+/** Guía de precios (página propia, SEO) */
 export const PRICE_GUIDE_PATH = '/guias/cuanto-cuesta-una-pagina-web-en-argentina';
 
-/** Spanish-only local landing (SEO "diseño web mar del plata") */
+/** Landing local (SEO "diseño web mar del plata") */
 export const LOCAL_LANDING_PATH = '/diseno-web-mar-del-plata';
-
-/** Pages with no English twin: hreflang only emits ES + x-default. */
-const ES_ONLY_PATHS: readonly string[] = [PRICE_GUIDE_PATH, LOCAL_LANDING_PATH];
-
-/**
- * Pages whose ES and EN paths differ. Used for hreflang alternates.
- * Key = ES path, value = EN path.
- */
-const translatedPaths: Record<string, string> = {
-  '/servicios/diseno-web': '/en/services/web-design',
-};
-
-/**
- * ES/EN equivalents for a pathname. `en: null` means the page has no English
- * twin (ES-only content). Shared by hreflang and the language switcher.
- */
-export function getAlternatePaths(pathname: string): { es: string; en: string | null } {
-  const path = pathname.split('?')[0].replace(/\/+$/, '') || '/';
-
-  // Case sheets: ES /casos/<slug> <-> EN /en/work/<slug>
-  const enWork = /^\/en\/work\/([^/]+)$/.exec(path);
-  if (enWork) return { es: `/casos/${enWork[1]}`, en: path };
-  const esCase = /^\/casos\/([^/]+)$/.exec(path);
-  if (esCase) return { es: path, en: `/en/work/${esCase[1]}` };
-
-  const esPath = /^\/en(\/|$)/.test(path)
-    ? (Object.entries(translatedPaths).find(([, en]) => en === path)?.[0] ??
-      (path.replace(/^\/en/, '') || '/'))
-    : path;
-
-  if (ES_ONLY_PATHS.includes(esPath) || esPath.startsWith('/guias')) {
-    return { es: esPath, en: null };
-  }
-
-  const enPath = translatedPaths[esPath] ?? (esPath === '/' ? '/en' : `/en${esPath}`);
-  return { es: esPath, en: enPath };
-}
-
-/**
- * Language-switcher hrefs. When the current page has no twin, the missing
- * language falls back to that language's home instead of a 404.
- */
-export function getLangSwitchLinks(pathname: string): { es: string; en: string } {
-  const { es, en } = getAlternatePaths(pathname);
-  return { es, en: en ?? '/en' };
-}

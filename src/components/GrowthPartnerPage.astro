@@ -16,7 +16,7 @@ interface Props {
 }
 const { lang = 'es', canonicalURL } = Astro.props;
 const gp = dictionaries[lang].growthPartner;
-const backHref = lang === 'es' ? '/pricing' : '/en/pricing';
+const backHref = '/pricing';
 const breadcrumb = [
   { name: dictionaries[lang].seo.title, url: '/' },
   { name: dictionaries[lang].pricing.metaTitle, url: '/pricing' },

@@ -132,12 +132,6 @@ test.describe('Cases bento gallery', () => {
     await expect(page.locator('.case-next-link')).toHaveAttribute('href', '/casos/ecopanda-ba');
   });
 
-  test('EN case sheet loads at /en/work/<slug> without an external live link', async ({ page }) => {
-    await page.goto('/en/work/escolta-miami');
-    await expect(page.locator('h1.case-title')).toContainText('Escolta Miami');
-    await expect(page.locator('.case-visit')).toHaveCount(0);
-  });
-
   test('mobile (<=560): cases become a snap carousel with peek and dots', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.locator('#casos').scrollIntoViewIfNeeded();

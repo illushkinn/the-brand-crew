@@ -2,7 +2,7 @@
 
 > Estudio de diseño web en Mar del Plata, Argentina. Diseñamos sitios rápidos, accesibles y con precios publicados para negocios locales. Proyectos desde $390.000 ARS; plan mensual Growth Partner desde $490.000 ARS.
 
-Sitio en español con versión en inglés. Factura (Argentina) y primer año de hosting incluidos en los planes.
+Sitio en español. Factura (Argentina) y primer año de hosting incluidos en los planes.
 
 ## Páginas principales
 
@@ -13,14 +13,6 @@ Sitio en español con versión en inglés. Factura (Argentina) y primer año de 
 - [Growth Partner](https://thebrandcrew.lat/pricing/growth-partner): Plan mensual desde $490.000 ARS — web, marca y contenido de forma continua.
 - [Socios](https://thebrandcrew.lat/socios): Kit de socios estratégicos para revender los servicios.
 - [Guía: ¿Cuánto cuesta una página web en Argentina? (2026)](https://thebrandcrew.lat/guias/cuanto-cuesta-una-pagina-web-en-argentina): Rangos de precio y las variables que los definen.
-
-## English
-
-- [Home](https://thebrandcrew.lat/en): Web design studio in Mar del Plata, Argentina.
-- [Web design service](https://thebrandcrew.lat/en/services/web-design): What a project includes.
-- [Pricing](https://thebrandcrew.lat/en/pricing): Published pricing — projects from $390.000 ARS; monthly plans from $490.000 ARS.
-- [Growth Partner](https://thebrandcrew.lat/en/pricing/growth-partner): Monthly plan from $490.000 ARS.
-- [Partner kit](https://thebrandcrew.lat/en/socios): Strategic partner kit for reselling.
 
 ## Contacto
 

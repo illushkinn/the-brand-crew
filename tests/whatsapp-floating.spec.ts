@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 
 const WHATSAPP_BASE = 'https://wa.me/5491124063009';
 const ES_MESSAGE = 'Hola 👋, vi tu web y quiero saber más.';
-const EN_MESSAGE = "Hi 👋, I saw your site and I'd like to know more.";
 
 function textFromHref(href: string | null): string | null {
   if (!href) return null;
@@ -42,18 +41,6 @@ test.describe('WhatsApp floating button', () => {
       return rect.right + rect.width * 0.25 <= window.innerWidth;
     });
     expect(fitsHorizontally).toBe(true);
-  });
-
-  test('EN: default message', async ({ page }) => {
-    await page.goto('/en');
-    const button = page.locator('.whatsapp-floating');
-
-    await expect(button).toBeVisible();
-
-    const href = await button.getAttribute('href');
-    expect(href).not.toBeNull();
-    expect(href!.startsWith(`${WHATSAPP_BASE}?text=`)).toBe(true);
-    expect(textFromHref(href)).toBe(EN_MESSAGE);
   });
 
   test('ring stays hidden during the wa-ring delay', async ({ page }) => {

@@ -3,7 +3,6 @@ import { WHATSAPP_NUMBER } from './constants';
 import { getWhatsAppLink } from './whatsapp';
 
 const ES_DEFAULT = 'Hola 👋, vi tu web y quiero saber más.';
-const EN_DEFAULT = "Hi 👋, I saw your site and I'd like to know more.";
 const BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 function textOf(link: string): string | null {
@@ -11,18 +10,11 @@ function textOf(link: string): string | null {
 }
 
 describe('getWhatsAppLink', () => {
-  it('builds the ES default message exactly', () => {
+  it('builds the default message exactly', () => {
     const link = getWhatsAppLink('es');
 
     expect(link).toBe(`${BASE_URL}?text=${encodeURIComponent(ES_DEFAULT)}`);
     expect(textOf(link)).toBe(ES_DEFAULT);
-  });
-
-  it('builds the EN default message exactly', () => {
-    const link = getWhatsAppLink('en');
-
-    expect(link).toBe(`${BASE_URL}?text=${encodeURIComponent(EN_DEFAULT)}`);
-    expect(textOf(link)).toBe(EN_DEFAULT);
   });
 
   it('defaults to ES when no language is passed', () => {
@@ -34,13 +26,6 @@ describe('getWhatsAppLink', () => {
     const link = getWhatsAppLink('es', custom);
 
     expect(link).toBe(`${BASE_URL}?text=${encodeURIComponent(custom)}`);
-    expect(textOf(link)).toBe(custom);
-  });
-
-  it('uses a custom message in English too', () => {
-    const custom = "Hi! I'd like the Grow plan.";
-    const link = getWhatsAppLink('en', custom);
-
     expect(textOf(link)).toBe(custom);
   });
 
@@ -57,6 +42,5 @@ describe('getWhatsAppLink', () => {
 
   it('always points at the production WhatsApp number', () => {
     expect(getWhatsAppLink('es').startsWith(`${BASE_URL}?text=`)).toBe(true);
-    expect(getWhatsAppLink('en').startsWith(`${BASE_URL}?text=`)).toBe(true);
   });
 });
