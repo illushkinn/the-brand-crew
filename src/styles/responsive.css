@@ -750,3 +750,13 @@
     margin-top: 0;
   }
 }
+
+/* Monitores de más de 15" (aproximado por ancho CSS: 16" MacBook 1728,
+   24" FHD 1920…): el sello del hero se acerca un poco más al borde derecho,
+   hacia donde vive el FAB de WhatsApp. Solo `translate`, sin tocar la escala
+   ni la animación hero-logo-in. */
+@media (min-width: 1680px) {
+  .hero-split .hero-logo {
+    translate: clamp(3rem, 4vw, 4.5rem) 0;
+  }
+}
