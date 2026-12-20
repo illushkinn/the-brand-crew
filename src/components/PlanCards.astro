@@ -205,10 +205,13 @@ const plans = [
   .plan-grid {
     display: grid;
     /* Dos planes = dos columnas: con 3 pistas la segunda card dejaba un
-       tercio del ancho vacío y las features se partían en dos líneas. */
+       tercio del ancho vacío y las features se partían en dos líneas.
+       El tope de 1240px evita cards demasiado anchas en monitores grandes. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: stretch;
+    max-width: 1240px;
+    margin-inline: auto;
   }
 
   .plan-card {
@@ -253,6 +256,7 @@ const plans = [
   .plan-price {
     display: flex;
     align-items: flex-start;
+    justify-content: center;
     margin: 1.75rem 0 0.75rem;
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 4.5vw, 3.5rem);
@@ -276,6 +280,7 @@ const plans = [
     font-size: 0.95rem;
     font-weight: 400;
     color: var(--headline);
+    text-align: center;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
   }
