@@ -40,7 +40,7 @@ const plans = [
             <span class="plan-currency">$</span>
             {plan.price}
           </p>
-          <p class="plan-tagline">{plan.tagline}</p>
+          <h3 class="plan-tagline">{plan.tagline}</h3>
           <span class="plan-tap-hint">{p.planTapHint}</span>
           <ul class="plan-features">
             {
@@ -280,7 +280,8 @@ const plans = [
     font-size: 0.95rem;
     font-weight: 400;
     color: var(--headline);
-    text-align: center;
+    margin: 0;
+    text-align: left;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
   }
