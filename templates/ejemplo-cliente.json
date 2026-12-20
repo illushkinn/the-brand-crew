@@ -1,0 +1,18 @@
+{
+  "cliente": {
+    "razonSocial": "Estudio Norte S.A.S.",
+    "cuit": "30-71234567-8",
+    "domicilio": "Av. Corrientes 1234, CABA",
+    "representante": "Ana Pérez",
+    "email": "ana@estudionorte.com.ar"
+  },
+  "contrato": {
+    "modulos": ["A", "B", "D"],
+    "montoTotal": 390000,
+    "moneda": "ARS",
+    "fecha": "2026-12-20",
+    "plazoEntrega": "7 días hábiles",
+    "soporteMeses": 12,
+    "revisiones": 2
+  }
+}
