@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-const WHATSAPP_BASE = 'https://wa.me/5491169080533';
-const ES_MESSAGE = 'Hola, vi su sitio y quiero saber más sobre sus servicios.';
-const EN_MESSAGE = "Hi, I saw your site and I'd like to know more about your services.";
+const WHATSAPP_BASE = 'https://wa.me/5491124063009';
+const ES_MESSAGE = 'Hola 👋, vi tu web y quiero saber más.';
+const EN_MESSAGE = "Hi 👋, I saw your site and I'd like to know more.";
 
 function textFromHref(href: string | null): string | null {
   if (!href) return null;

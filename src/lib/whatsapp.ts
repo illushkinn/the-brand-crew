@@ -3,8 +3,8 @@ import type { Lang } from '../i18n/ui';
 import { WHATSAPP_NUMBER } from './constants';
 
 const MESSAGES: Record<Lang, string> = {
-  es: 'Hola, vi su sitio y quiero saber más sobre sus servicios.',
-  en: "Hi, I saw your site and I'd like to know more about your services.",
+  es: 'Hola 👋, vi tu web y quiero saber más.',
+  en: "Hi 👋, I saw your site and I'd like to know more.",
 };
 
 export function getWhatsAppLink(lang: Lang = 'es', message?: string): string {

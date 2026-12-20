@@ -10,6 +10,9 @@ interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
 
+const foundedYear = 2025;
+const currentYear = new Date().getFullYear();
+
 const socialLinks = [
   { name: 'Instagram', url: 'https://www.instagram.com/the.brand.crew/', icon: 'instagram' as const },
   { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61594039034101', icon: 'facebook' as const },
@@ -44,5 +47,6 @@ const socialLinks = [
     <div class="footer-signature">
       <Logo size={96} ariaLabel="The Brand Crew" />
     </div>
+    <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
   </div>
 </footer>

@@ -1283,6 +1283,12 @@
   display: flex;
   justify-content: center;
 }
+.footer-copyright {
+  margin-top: 2rem;
+  color: var(--body-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
 @media (hover: hover) {
   /* Instagram - rosa */
   .footer-social-link[data-social="instagram"]:hover {
