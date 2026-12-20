@@ -129,7 +129,7 @@ export const dictionaries = {
       // Kit 1 — Diseño web
       starterTitle: 'Arrancá',
       starterPrice: '300.000',
-      starterTagline: 'Para tener dirección propia y recibir consultas.',
+      starterTagline: 'Tu primera web, lista para recibir consultas.',
       // Lista canónica y acumulativa de features: cada plan muestra las 13,
       // y las bloqueadas se atenúan (ver lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
@@ -468,7 +468,7 @@ export const dictionaries = {
       backToHome: '← Back to home',
       starterTitle: 'Launch',
       starterPrice: '300.000',
-      starterTagline: 'To have your own address and receive enquiries.',
+      starterTagline: 'Your first site, ready for enquiries.',
       // Canonical cumulative feature list: every plan shows all 13,
       // locked ones are dimmed (see lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
