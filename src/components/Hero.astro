@@ -38,7 +38,7 @@ const ctaLabel = t('hero.cta');
         </div>
       </div>
 
-       <div class="hero-logo hero-anim-logo" style="--hero-delay: 1.0s">
+       <div class="hero-logo hero-anim-logo" style="--hero-delay: 0.6s">
          <div class="hero-logo-ring">
            <div class="hero-isotype">
              <Logo size={280} ariaLabel="The Brand Crew" />
@@ -58,9 +58,12 @@ const ctaLabel = t('hero.cta');
   }
   .hero-anim-logo {
     opacity: 0;
-    transform: translateY(-30px) scale(0.92);
-    animation: hero-logo-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    animation-delay: var(--hero-delay, 1s);
+    transform: translateY(-6px) scale(0.992);
+    filter: blur(6px);
+    /* Asentamiento, no pop: el sello "enfoca" lento con una curva de cola
+       larga. Sin overshoot (se fue el cubic-bezier elástico). */
+    animation: hero-logo-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--hero-delay, 0.6s);
   }
   @keyframes hero-fade-up {
     to {
@@ -72,6 +75,7 @@ const ctaLabel = t('hero.cta');
     to {
       opacity: 1;
       transform: translateY(0) scale(1);
+      filter: blur(0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -79,6 +83,7 @@ const ctaLabel = t('hero.cta');
       animation: none;
       opacity: 1;
       transform: none;
+      filter: none;
     }
   }
 </style>

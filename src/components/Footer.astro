@@ -24,19 +24,24 @@ const socialLinks = [
 
 <footer class="footer" role="contentinfo">
   <div class="footer-inner">
-    <div class="footer-main">
-      <nav class="footer-nav" aria-label={lang === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
-        <a href={getWebDesignLink(lang)} class="footer-link">{t('footer.services')}</a>
-        <a href={getPricingLink(lang)} class="footer-link">{t('footer.pricing')}</a>
-        {lang === 'es' && (
-          <>
-            <a href={PRICE_GUIDE_PATH} class="footer-link">{t('footer.guide')}</a>
-            <a href={LOCAL_LANDING_PATH} class="footer-link">{t('footer.local')}</a>
-          </>
-        )}
-        <a href={getPrivacyLink(lang)} class="footer-link">{t('footer.privacy')}</a>
-        <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
-      </nav>
+    <nav class="footer-nav" aria-label={lang === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
+      <a href={getWebDesignLink(lang)} class="footer-link">{t('footer.services')}</a>
+      <a href={getPricingLink(lang)} class="footer-link">{t('footer.pricing')}</a>
+      {lang === 'es' && (
+        <>
+          <a href={PRICE_GUIDE_PATH} class="footer-link">{t('footer.guide')}</a>
+          <a href={LOCAL_LANDING_PATH} class="footer-link">{t('footer.local')}</a>
+        </>
+      )}
+      <a href={getPrivacyLink(lang)} class="footer-link">{t('footer.privacy')}</a>
+      <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
+    </nav>
+
+    <div class="footer-signature">
+      <Logo size={96} ariaLabel="The Brand Crew" />
+    </div>
+
+    <div class="footer-bottom">
       <div class="footer-social">
         {socialLinks.map((link) => (
           <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>
@@ -44,11 +49,9 @@ const socialLinks = [
           </a>
         ))}
       </div>
+      <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
     </div>
-    <div class="footer-signature">
-      <Logo size={96} ariaLabel="The Brand Crew" />
-    </div>
-    <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
+
     <p class="footer-legal">
       {LEGAL_NAME} · CUIT {CUIT} · {LEGAL_ADDRESS} ·
       <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

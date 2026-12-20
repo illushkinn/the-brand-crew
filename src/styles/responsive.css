@@ -226,6 +226,17 @@
     /* Aire para los controles flotantes (WhatsApp + scroll-to-top). */
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
+  /* En mobile las redes no pueden ir absolutas: se apilan a la izquierda
+     (el copyright sigue centrado por text-align del footer-inner). */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .footer-social {
+    position: static;
+    translate: none;
+  }
 
   .cta-final {
     justify-content: flex-end;

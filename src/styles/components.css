@@ -1250,18 +1250,13 @@
   margin: 0 auto;
   text-align: center;
 }
-.footer-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.75rem;
-  margin-bottom: 3rem;
-}
+/* URLs en columna vertical contra el margen derecho. */
 .footer-nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
 }
 .footer-link {
   color: var(--body-dim);
@@ -1273,11 +1268,23 @@
   color: var(--crimson);
   text-decoration: underline;
 }
-.footer-social {
+/* Fila del copyright: las redes a la izquierda, a su misma altura. */
+.footer-bottom {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  min-height: 36px;
+  margin-top: 2rem;
+}
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
 }
 .footer-social-link {
   display: flex;
@@ -1295,7 +1302,7 @@
   justify-content: center;
 }
 .footer-copyright {
-  margin-top: 2rem;
+  margin: 0;
   color: var(--body-dim);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
