@@ -135,7 +135,7 @@ export const dictionaries = {
       pricingFeatures: [
         'Web (mobile-first)',
         'Identidad esencial: logo, paleta y tipografías',
-        'Identidad verbal + SEO inicial',
+        'Identidad verbal + SEO coherente',
         'Ficha de Google',
         'Branding completo',
         'Brand Book + guía de marca',
@@ -473,7 +473,7 @@ export const dictionaries = {
       pricingFeatures: [
         'Website (mobile-first)',
         'Essential identity: logo, palette and type',
-        'Verbal identity + initial SEO',
+        'Verbal identity + coherent SEO',
         'Google Business Profile',
         'Complete branding',
         'Brand Book + brand guide',
