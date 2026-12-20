@@ -65,9 +65,10 @@ test.describe('Accessibility', () => {
 
   test('navbar has correct ARIA attributes', async ({ page }) => {
     const hamburger = page.locator('#hamburgerBtn');
-    await expect(hamburger).toHaveAttribute('aria-label');
     await expect(hamburger).toHaveAttribute('aria-expanded');
     await expect(hamburger).toHaveAttribute('aria-controls', 'mobileMenu');
+    // El botón ahora es texto ("Menú"/"Cerrar"): el nombre accesible es su contenido.
+    await expect(hamburger).toContainText(/Menú|Menu/);
   });
 
   test('mobile menu links close menu on click', async ({ page }) => {

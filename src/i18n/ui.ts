@@ -26,6 +26,8 @@ export const dictionaries = {
       pricing: 'Precios',
       faq: 'FAQ',
       about: 'Nosotros',
+      menu: 'Menú',
+      close: 'Cerrar',
     },
     hero: {
       headline2: 'Páginas web',
@@ -369,6 +371,8 @@ export const dictionaries = {
       pricing: 'Pricing',
       faq: 'FAQ',
       about: 'About',
+      menu: 'Menu',
+      close: 'Close',
     },
     hero: {
       headline2: 'Websites',
