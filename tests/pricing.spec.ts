@@ -24,12 +24,12 @@ test.describe('Pricing smoke', () => {
     await expect(page.locator('#precios')).not.toContainText('empieza a vender online');
   });
 
-  test('renders 2 cumulative plan cards: 11 features each, locked ones dimmed', async ({ page }) => {
+  test('renders 2 cumulative plan cards: 10 features each, locked ones dimmed', async ({ page }) => {
     await gotoPricing(page);
     const cards = page.locator('#precios .plan-card');
     await expect(cards).toHaveCount(2);
     for (const card of await cards.all()) {
-      await expect(card.locator('.plan-features li')).toHaveCount(11);
+      await expect(card.locator('.plan-features li')).toHaveCount(10);
     }
     // Arrancá (tier 1): 4 bloqueadas · Crecé (tier 2): 0
     await expect(cards.nth(0).locator('.plan-features li.is-locked')).toHaveCount(4);

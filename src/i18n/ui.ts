@@ -130,11 +130,10 @@ export const dictionaries = {
       starterTitle: 'Arrancá',
       starterPrice: '300.000',
       starterTagline: 'Tu primera web, lista para recibir consultas.',
-      // Lista canónica y acumulativa de features: cada plan muestra las 11,
+      // Lista canónica y acumulativa de features: cada plan muestra las 10,
       // y las bloqueadas se atenúan (ver lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
         'Sitio web de 1 página (mobile-first)',
-        'Botón de WhatsApp',
         'Identidad esencial: logo, paleta y tipografías',
         'Textos base + SEO inicial',
         'Ficha de Google',
@@ -469,11 +468,10 @@ export const dictionaries = {
       starterTitle: 'Launch',
       starterPrice: '300.000',
       starterTagline: 'Your first site, ready for enquiries.',
-      // Canonical cumulative feature list: every plan shows all 11,
+      // Canonical cumulative feature list: every plan shows all 10,
       // locked ones are dimmed (see lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
         'One-page site (mobile-first)',
-        'WhatsApp button',
         'Essential identity: logo, palette and type',
         'Core copy + initial SEO',
         'Google Business Profile',

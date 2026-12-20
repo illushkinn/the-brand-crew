@@ -3,8 +3,8 @@ import { dictionaries } from '../i18n/ui';
 import { FEATURE_TIERS } from './plans';
 
 describe('FEATURE_TIERS', () => {
-  it('has exactly 11 entries', () => {
-    expect(FEATURE_TIERS).toHaveLength(11);
+  it('has exactly 10 entries', () => {
+    expect(FEATURE_TIERS).toHaveLength(10);
   });
 
   it('only contains tiers 1 and 2', () => {
