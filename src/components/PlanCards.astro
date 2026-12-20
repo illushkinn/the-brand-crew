@@ -204,7 +204,9 @@ const plans = [
 <style>
   .plan-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Dos planes = dos columnas: con 3 pistas la segunda card dejaba un
+       tercio del ancho vacío y las features se partían en dos líneas. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: stretch;
   }
@@ -487,6 +489,29 @@ const plans = [
     }
     @media (prefers-reduced-motion: no-preference) {
       .plan-grid { scroll-behavior: smooth; }
+    }
+  }
+
+  /* Notebooks 14"+: con el ancho completo las features ya entran en una
+     línea; se recorta el aire vertical para que las dos cards entren en
+     una sola pantalla (1440×900, 1512×982, 1920×1080). */
+  @media (min-width: 1440px) {
+    .plan-card {
+      padding: 1.75rem 1.5rem 1.5rem;
+    }
+    .plan-price {
+      margin: 1rem 0 0.5rem;
+    }
+    .plan-tagline {
+      padding-bottom: 1rem;
+    }
+    .plan-features {
+      gap: 0.5rem;
+      margin: 1rem 0 1rem;
+    }
+    .plan-payment {
+      padding-top: 0.75rem;
+      margin-bottom: 0.75rem;
     }
   }
 </style>
