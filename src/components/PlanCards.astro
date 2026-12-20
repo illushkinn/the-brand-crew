@@ -217,7 +217,10 @@ const plans = [
     flex-direction: column;
     padding: 2.25rem 1.25rem 2rem;
     background: var(--bg-card);
-    border: 1px solid var(--border);
+    /* Borde un punto más oscuro que --border: más presencia sin llegar a
+       competir con el contenido. Mezcla con el color de texto para que
+       también funcione en el tema oscuro dormido. */
+    border: 1px solid color-mix(in oklch, var(--border), var(--body-dim) 20%);
     border-radius: var(--radius-lg);
   }
 
@@ -240,8 +243,8 @@ const plans = [
     font-size: 0.65rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--white);
-    background: var(--terracota);
+    color: var(--charcoal);
+    background: transparent;
     padding: 0.3rem 0.6rem;
     border-radius: 4px;
     white-space: nowrap;
