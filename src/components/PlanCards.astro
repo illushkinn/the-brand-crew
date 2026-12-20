@@ -213,7 +213,7 @@ const plans = [
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 2.25rem 2rem 2rem;
+    padding: 2.25rem 1.25rem 2rem;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -296,32 +296,14 @@ const plans = [
     list-style: none;
   }
   .plan-features li {
-    position: relative;
-    padding-left: 1.1rem;
     font-size: 0.95rem;
     line-height: 1.4;
     color: var(--body);
   }
-  .plan-features li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 5px;
-    height: 5px;
-    border-radius: var(--radius-round);
-    background: var(--verde);
-  }
-  /* Feature bloqueada en este tier: atenuada y con marcador hueco.
-     El contraste lleno vs. hueco es la señal no-cromática (sin color). */
+  /* Feature bloqueada en este tier: atenuada (la señal no-cromática es la
+     opacidad + el sr-only que avisa en qué plan se desbloquea). */
   .plan-features li.is-locked {
     opacity: 0.45;
-  }
-  .plan-features li.is-locked::before {
-    background: transparent;
-    border: 1.5px solid var(--body-dim);
-    width: 4px;
-    height: 4px;
   }
 
   .plan-payment {

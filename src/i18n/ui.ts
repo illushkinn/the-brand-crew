@@ -127,7 +127,6 @@ export const dictionaries = {
       title1: 'Precios',
       backToHome: '← Volver al inicio',
       // Kit 1 — Diseño web
-      kit1Title: 'Web + Marca + Contenido',
       starterTitle: 'Arrancá',
       starterPrice: '300.000',
       starterTagline: 'Para tener dirección propia y recibir consultas.',
@@ -467,7 +466,6 @@ export const dictionaries = {
     pricing: {
       title1: 'Pricing',
       backToHome: '← Back to home',
-      kit1Title: 'Web + Brand + Content',
       starterTitle: 'Launch',
       starterPrice: '300.000',
       starterTagline: 'To have your own address and receive enquiries.',
