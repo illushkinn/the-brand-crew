@@ -134,7 +134,7 @@ export const dictionaries = {
       // y las bloqueadas se atenúan (ver lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
         'Web (mobile-first)',
-        'Identidad esencial: logo, paleta y tipografías',
+        'Identidad tipográfica',
         'Identidad verbal + SEO coherente',
         'Ficha de Google',
         'Branding completo',
@@ -472,7 +472,7 @@ export const dictionaries = {
       // locked ones are dimmed (see lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
         'Website (mobile-first)',
-        'Essential identity: logo, palette and type',
+        'Typographic identity',
         'Verbal identity + coherent SEO',
         'Google Business Profile',
         'Complete branding',
