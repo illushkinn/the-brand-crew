@@ -1322,10 +1322,10 @@
   z-index: var(--z-floating);
   width: 46px;
   height: 46px;
-  background: var(--crimson);  /* Editorial: Crimson sólido */
-  border: 2px solid var(--burgundy-dark);  /* Burgundy oscuro */
+  background: oklch(0.22 0 0 / 0.88);  /* Negro tenue */
+  border: 2px solid oklch(1 0 0 / 0.14);
   border-radius: 50%;
-  color: var(--charcoal);  /* Editorial: texto negro sobre Crimson */
+  color: var(--espuma);  /* Flecha clara sobre negro */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1367,8 +1367,8 @@
     transform: translateY(-2px);
     box-shadow:
       0 2px 12px oklch(0 0 0 / 0.2),
-      0 1px 0 oklch(0.42 0.08 200 / 0.2) inset,
-      0 0 0 1px oklch(0.42 0.08 200 / 0.06),
+      0 1px 0 oklch(1 0 0 / 0.16) inset,
+      0 0 0 1px oklch(1 0 0 / 0.08),
       0 12px 24px -12px oklch(0 0 0 / 0.4);
   }
 }
@@ -1388,7 +1388,7 @@
     background: var(--bg);
   }
   .scroll-to-top {
-    background: var(--bg-card);
+    background: oklch(0.22 0 0 / 0.88);
   }
 }
 .hero-problema-wrap {
