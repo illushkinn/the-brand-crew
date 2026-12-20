@@ -43,9 +43,10 @@
   transition: border-color 0.3s, border-top-color 0.3s, transform 0.3s;
 }
 /* Marea: el horizonte se intensifica al pasar el mouse. Sutil — sin
-   transform ni sombra; solo la línea de mar sube de intensidad. */
+   transform ni sombra; solo la línea de mar sube de intensidad.
+   Las cards de casos (.resultado-card) quedan afuera: sin hover. */
 @media (hover: hover) and (pointer: fine) {
-.glass-card:hover {
+.glass-card:not(.resultado-card):hover {
   border-top-color: color-mix(in srgb, var(--vino) 85%, transparent);
 }
 }
@@ -694,7 +695,6 @@
   min-width: 0;
   padding: 1.5rem;
   margin-bottom: 0;
-  transition: border-color 0.3s ease;
 }
 /* Bento mosaic: tiles anchos en las puntas, medianos en el medio.
    Orden fijo de casos (casestudies.ts): 1-2 y 6-7 = span 3, 3-4-5 = span 2.
