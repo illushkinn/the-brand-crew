@@ -133,7 +133,7 @@ export const dictionaries = {
       // Lista canónica y acumulativa de features: cada plan muestra las 10,
       // y las bloqueadas se atenúan (ver lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
-        'Web (mobile-first)',
+        'Web (mobile-first) + dominio personalizado',
         'Identidad tipográfica',
         'Identidad verbal + SEO coherente',
         'Ficha de Google',
@@ -471,7 +471,7 @@ export const dictionaries = {
       // Canonical cumulative feature list: every plan shows all 10,
       // locked ones are dimmed (see lib/plans.ts, FEATURE_TIERS).
       pricingFeatures: [
-        'Website (mobile-first)',
+        'Website (mobile-first) + custom domain',
         'Typographic identity',
         'Verbal identity + coherent SEO',
         'Google Business Profile',
