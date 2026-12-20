@@ -561,12 +561,12 @@
   padding: 0.3rem 0.75rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--crimson);
-  color: var(--crimson);
+  color: var(--charcoal);
   background: transparent;
 }
 .tag-b2b.tag-outline {
   border-color: transparent;
-  color: var(--verde);
+  color: var(--charcoal);
   background: transparent;  /* deja ver el grid del hero */
 }
 /* ========================================

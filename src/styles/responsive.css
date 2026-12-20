@@ -712,3 +712,24 @@
     height: 40px;
   }
 }
+
+/* iPad Mini (768–1024): el auto-fit de .hero-split no arma dos pistas en
+   portrait (~744px), así que el texto queda centrado solo y la imagen debajo
+   (mucho espacio muerto a los costados). Fijamos dos columnas — texto
+   izquierda, sello a la derecha — y quitamos el recorte lateral del
+   container query (margen muerto a la izquierda en landscape). */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-problema-wrap .hero-split {
+    width: 100%;
+    margin-left: 0;
+  }
+  /* Reubicar el texto (tag + título + subtítulo + CTA) para que ocupe el
+     track izquierdo completo, sin el centrado por auto-margen. */
+  .hero-content {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
