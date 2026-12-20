@@ -256,7 +256,8 @@ const plans = [
   .plan-price {
     display: flex;
     align-items: flex-start;
-    justify-content: center;
+    /* Números al lado derecho de la card (lado del FAB de WhatsApp). */
+    justify-content: flex-end;
     margin: 1.75rem 0 0.75rem;
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 4.5vw, 3.5rem);
@@ -277,10 +278,13 @@ const plans = [
   }
 
   .plan-tagline {
-    font-size: 0.95rem;
+    /* ~35% del tamaño del precio (35 vs 65 de protagonismo):
+       el precio es clamp(2.75rem, 4.5vw, 3.5rem), esto es ese mismo
+       rango x 0.35, así la proporción se mantiene en todo viewport. */
+    font-size: clamp(0.96rem, 1.57vw, 1.22rem);
     font-weight: 400;
     color: var(--headline);
-    margin: 0;
+    margin: 0.5rem 0 0;
     text-align: left;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
