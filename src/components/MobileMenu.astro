@@ -11,6 +11,9 @@ const isHome = getHomeLink(lang);
 ---
 
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu" inert>
+  <button class="mobile-menu-close" type="button" data-mobile-close aria-label={t('nav.close')}>
+    {t('nav.close')}
+  </button>
   <a href={`${isHome}#casos`} class="mobile-link">{t('nav.cases')}</a>
   <a href={`${isHome}#faq`} class="mobile-link">{t('nav.faq')}</a>
   <a href={getPricingLink(lang)} class="mobile-link">{t('nav.pricing')}</a>

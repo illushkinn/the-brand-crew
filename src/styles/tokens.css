@@ -59,7 +59,7 @@
   /* Escala de capas: un solo lugar para el orden de apilado */
   --z-banner: 100;    /* cookie banner */
   --z-floating: 900;  /* WhatsApp, scroll-to-top */
-  --z-menu: 999;      /* menú móvil, bajo la navbar */
+  --z-menu: 1001;     /* menú móvil, sobre la navbar */
   --z-nav: 1000;
   --z-cursor: 1100;
   --z-skip: 1200;     /* skip-link siempre arriba */

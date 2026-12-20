@@ -6,6 +6,8 @@
   const navbar = document.querySelector('.navbar');
   const hero = document.getElementById('inicio');
   const ringFill = document.querySelector('.ring-fill');
+  const ring = document.querySelector('.logo-progress-ring');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CIRCUMFERENCE = 238.76; // 2 * π * 38
 
   // --- Logo progress ring ---
@@ -15,6 +17,10 @@
     var docHeight = document.documentElement.scrollHeight - window.innerHeight;
     var progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
     ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+    // Mecha de dinamita: el anillo se desvanece a medida que avanza el scroll.
+    if (ring) {
+      ring.style.opacity = reduceMotion ? '1' : String(1 - progress * 0.9);
+    }
   }
 
   // --- Navbar background threshold (siempre por scroll) ---

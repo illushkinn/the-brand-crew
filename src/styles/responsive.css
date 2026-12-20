@@ -222,7 +222,7 @@
     padding: 2rem 1rem;
   }
   .footer {
-    padding-top: 2.5rem;
+    padding-top: 3.5rem;
     /* Aire para los controles flotantes (WhatsApp + scroll-to-top). */
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
@@ -530,18 +530,16 @@
     border-color: oklch(0.42 0.08 200 / 0.35);
   }
 
-  /* Scroll-to-top: glass con tinte bordó, en todas las resoluciones. La
-     posición NO se fija acá: la base es components.css (abajo a la derecha)
-     y el override mobile está justo después de este bloque. Este bloque llegó
-     a fijar `left`/`bottom` sin @media y el botón quedó a la izquierda también
-     en desktop. El botón sólo se ve con el footer en pantalla (scroll.js). */
+  /* Scroll-to-top: círculo negro tenue + flecha espuma, en todas las
+     resoluciones. La posición NO se fija acá: la base es components.css (abajo
+     a la derecha) y el override mobile está justo después de este bloque. El
+     botón sólo se ve con el footer en pantalla (scroll.js). */
   .scroll-to-top {
-    background: linear-gradient(135deg, oklch(0.42 0.08 200 / 0.10), oklch(0.42 0.08 200 / 0.03));
-    border-color: oklch(0.42 0.08 200 / 0.3);
+    background: oklch(0.22 0 0 / 0.88);
+    border-color: oklch(1 0 0 / 0.14);
     box-shadow:
-      0 2px 12px oklch(0 0 0 / 0.08),
-      0 1px 0 oklch(0.42 0.08 200 / 0.15) inset,
-      0 0 0 1px oklch(0.42 0.08 200 / 0.05);
+      0 2px 12px oklch(0 0 0 / 0.15),
+      0 1px 0 oklch(1 0 0 / 0.1) inset;
   }
 
 /* Mobile: sigue a la derecha, pero más arriba. La fila legal del footer va
@@ -559,10 +557,10 @@
 @media (hover: hover) {
   .scroll-to-top.is-visible:hover {
     box-shadow:
-      0 2px 12px oklch(0 0 0 / 0.08),
-      0 1px 0 oklch(0.42 0.08 200 / 0.15) inset,
-      0 0 0 1px oklch(0.42 0.08 200 / 0.05),
-      0 12px 24px -12px oklch(0 0 0 / 0.25);
+      0 2px 12px oklch(0 0 0 / 0.2),
+      0 1px 0 oklch(1 0 0 / 0.16) inset,
+      0 0 0 1px oklch(1 0 0 / 0.08),
+      0 12px 24px -12px oklch(0 0 0 / 0.4);
   }
 }
 

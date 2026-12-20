@@ -10,6 +10,7 @@
   const mobileMenu = document.getElementById('mobileMenu');
   const navbar = document.querySelector('.navbar');
   const mobileLinks = mobileMenu.querySelectorAll('.mobile-link');
+  const mobileCloseBtn = mobileMenu.querySelector('[data-mobile-close]');
 
   /**
    * Scroll lock via position:fixed — avoids overflow:clip reflow
@@ -91,6 +92,10 @@
   // Hamburger button click handler
   hamburgerBtn.addEventListener('click', toggleMenu);
 
+  if (mobileCloseBtn) {
+    mobileCloseBtn.addEventListener('click', closeMenu);
+  }
+
   // Store link handlers for cleanup
   const linkClickHandlers = new WeakMap();
   const linkTouchStartHandlers = new WeakMap();
@@ -153,6 +158,10 @@
   function cleanup() {
     // Remove hamburger button listener
     hamburgerBtn.removeEventListener('click', toggleMenu);
+
+    if (mobileCloseBtn) {
+      mobileCloseBtn.removeEventListener('click', closeMenu);
+    }
 
     // Remove media query listener
     mq.removeEventListener('change', handleMediaQueryChange);

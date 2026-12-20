@@ -260,10 +260,6 @@
   pointer-events: auto;
   transform: translateY(0);
 }
-.navbar.is-menu-open .navbar-brand {
-  opacity: 0;
-  pointer-events: none;
-}
 .navbar-brand .logo-wrap {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.96);
@@ -282,6 +278,7 @@
   height: 74px;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  transition: opacity 0.15s linear;
 }
 .logo-progress-ring svg {
   width: 100%;
@@ -354,6 +351,26 @@
   pointer-events: all;
   /* Apertura (destino = abierto): ágil */
   transition: clip-path 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mobile-menu-close {
+  position: absolute;
+  top: calc(1.25rem + env(safe-area-inset-top, 0px));
+  right: 1.25rem;
+  z-index: 2;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--body);
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-menu-close:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
 }
 .mobile-menu a {
   font-family: var(--font-body);
@@ -1226,7 +1243,7 @@
 }
 .footer {
   border-top: 1px solid var(--border);
-  padding: 3.5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
+  padding: 5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
 }
 .footer-inner {
   max-width: 1200px;
