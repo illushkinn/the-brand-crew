@@ -75,5 +75,4 @@ Si falta una variable, el script falla y te lista cuáles faltan (no genera docu
 ## Datos del prestador
 
 Se editan en `templates/agency.json`:
-- Illya Grytsyk · CUIT 20-19.025.451-9 · Mar del Plata, Buenos Aires
-- **Completar el domicilio exacto** antes de firmar contratos.
+- Illya Grytsyk · CUIT 20-19.025.451-9 · Vieytes 454, Mar del Plata, Buenos Aires.

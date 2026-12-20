@@ -3,7 +3,7 @@
 // Renders the dictionary content with one shared markup pattern, no inline styles.
 import type { Lang } from '../i18n/ui';
 import { dictionaries } from '../i18n/ui';
-import { WHATSAPP_NUMBER, DOMAIN } from '../lib/constants';
+import { WHATSAPP_NUMBER, DOMAIN, LEGAL_NAME, CUIT, LEGAL_ADDRESS, CONTACT_EMAIL } from '../lib/constants';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 interface Props {
@@ -65,7 +65,7 @@ const c = kind === 'privacy' ? dict.privacy : dict.terms;
             {s.body && (
               <p class="legal-p">
                 {s.body}
-                {s.emailSuffix && <> <a href="mailto:project.thebrandcrew@gmail.com">project.thebrandcrew@gmail.com</a>.</>}
+                {s.emailSuffix && <> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
               </p>
             )}
             {s.list && (
@@ -75,13 +75,16 @@ const c = kind === 'privacy' ? dict.privacy : dict.terms;
             )}
             {s.contact && (
               <p class="legal-p legal-contact">
-                {c.email}: <a href="mailto:project.thebrandcrew@gmail.com">project.thebrandcrew@gmail.com</a><br />
+                {c.email}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
                 {c.whatsapp}: <a href={`https://wa.me/${WHATSAPP_NUMBER}`}>+54 9 11 2406-3009</a>
               </p>
             )}
           </section>
         ))
       }
+      <p class="legal-identification">
+        {LEGAL_NAME} · CUIT {CUIT} · {LEGAL_ADDRESS}
+      </p>
     </div>
   </div>
 </BaseLayout>

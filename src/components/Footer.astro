@@ -5,6 +5,7 @@ import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { getPrivacyLink, getTermsLink, getWebDesignLink, getPricingLink, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
+import { LEGAL_NAME, CUIT, LEGAL_ADDRESS, CONTACT_EMAIL } from '../lib/constants';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
@@ -48,5 +49,9 @@ const socialLinks = [
       <Logo size={96} ariaLabel="The Brand Crew" />
     </div>
     <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
+    <p class="footer-legal">
+      {LEGAL_NAME} · CUIT {CUIT} · {LEGAL_ADDRESS} ·
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
   </div>
 </footer>

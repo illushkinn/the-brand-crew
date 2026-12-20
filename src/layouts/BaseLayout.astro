@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { type Lang, localeMap, dictionaries, defaultLang, getTranslation } from '../i18n/ui';
-import { WHATSAPP_NUMBER, DOMAIN } from '../lib/constants';
+import { WHATSAPP_NUMBER, DOMAIN, CUIT, CONTACT_EMAIL, LEGAL_ADDRESS } from '../lib/constants';
 
 interface Props {
   lang?: Lang;
@@ -55,8 +55,11 @@ const businessSchema = {
     { "@type": "Country", "name": "Argentina" }
   ],
   "url": DOMAIN,
+  "email": CONTACT_EMAIL,
+  "taxID": CUIT,
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": LEGAL_ADDRESS.split(',')[0].trim(),
     "addressLocality": "Mar del Plata",
     "addressRegion": "Buenos Aires",
     "postalCode": "7600",
@@ -66,7 +69,7 @@ const businessSchema = {
     "@type": "ContactPoint",
     "telephone": `+${WHATSAPP_NUMBER}`,
     "contactType": "sales",
-    "availableLanguage": ["English", "Spanish"]
+    "availableLanguage": ["Spanish"]
   },
   "telephone": `+${WHATSAPP_NUMBER}`,
   "image": `${DOMAIN}/assets/THEBRANDCREW_model2.webp`,

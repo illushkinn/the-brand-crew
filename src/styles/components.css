@@ -1300,6 +1300,23 @@
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
+/* Identificación del prestador (aviso legal): nombre, CUIT y domicilio. */
+.footer-legal {
+  margin-top: 0.4rem;
+  max-width: 60ch;
+  margin-inline: auto;
+  color: var(--body-dim);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.footer-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 @media (hover: hover) {
   /* Instagram - rosa */
   .footer-social-link[data-social="instagram"]:hover {
@@ -1795,6 +1812,17 @@
 .legal-p { margin-bottom: 1.5rem; }
 .legal-p:last-child { margin-bottom: 0; }
 .legal-contact { margin-bottom: 0; }
+/* Identificación del prestador al pie de las páginas legales. */
+.legal-identification {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--body-dim);
+}
 .legal-list { margin-left: 1.5rem; margin-bottom: 1.5rem; margin-top: 0.5rem; }
 .legal-card a { color: var(--crimson); text-decoration: underline; }
 
