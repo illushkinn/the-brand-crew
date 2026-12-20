@@ -252,6 +252,9 @@
   .cta-final .footer {
     width: 100%;
   }
+  .cta-final .cta-btn {
+    font-size: 1.25rem;
+  }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
