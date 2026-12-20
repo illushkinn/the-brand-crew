@@ -31,8 +31,8 @@ test.describe('Pricing smoke', () => {
     for (const card of await cards.all()) {
       await expect(card.locator('.plan-features li')).toHaveCount(10);
     }
-    // Kit 01 (tier 1): 4 bloqueadas · Kit 02 (tier 2): 0
-    await expect(cards.nth(0).locator('.plan-features li.is-locked')).toHaveCount(4);
+    // Kit 01 (tier 1): 3 bloqueadas · Kit 02 (tier 2): 0
+    await expect(cards.nth(0).locator('.plan-features li.is-locked')).toHaveCount(3);
     await expect(cards.nth(1).locator('.plan-features li.is-locked')).toHaveCount(0);
   });
 
