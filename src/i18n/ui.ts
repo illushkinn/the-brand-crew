@@ -32,7 +32,7 @@ export const dictionaries = {
       headline3: 'que garpan',
       sub: 'Para negocios que laburan.',
       cta: 'Contacto',
-      tag: 'Desarrollo · Diseño · Branding'
+      tag: 'Diseño · Desarrollo · Branding'
     },
     caseStudies: {
       kicker: 'Casos',
