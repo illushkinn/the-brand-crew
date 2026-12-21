@@ -728,6 +728,13 @@
     height: 40px;
   }
 }
+/* Footer en monitores >15": el riel se ensancha apenas para aprovechar los
+   márgenes extremos (marca a la izquierda y links a la derecha más al borde). */
+@media (min-width: 1680px) {
+  .footer-inner {
+    max-width: 1320px;
+  }
+}
 
 /* iPad Mini (768–1024): el auto-fit de .hero-split no arma dos pistas en
    portrait (~744px), así que el texto queda centrado solo y la imagen debajo
