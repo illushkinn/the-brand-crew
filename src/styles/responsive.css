@@ -234,12 +234,14 @@
   .marquee-item::after {
     margin-left: 1rem;
   }
-  /* En mobile las dos columnas se apilan: marca arriba, URLs abajo. */
+  /* En mobile las tres columnas se apilan: marca, links y legal. */
   .footer-cols {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    grid-template-areas: "brand" "nav" "legal";
     gap: 2rem;
   }
   .footer-nav {
+    justify-self: start;
     align-items: flex-start;
   }
 
