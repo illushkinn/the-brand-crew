@@ -16,7 +16,7 @@
   .faq-answer, .faq-question svg,
   .reveal, .reveal-stagger, .reveal-stagger .rv,
   .founder-skills li,
-  .hero-logo, .hero-anim, .hero-anim-logo {
+  .hero-anim {
     transition: none !important;
     animation: none !important;
     opacity: 1 !important;

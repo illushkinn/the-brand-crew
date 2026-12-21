@@ -226,16 +226,13 @@
     /* Aire para los controles flotantes (WhatsApp + scroll-to-top). */
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
-  /* En mobile las redes no pueden ir absolutas: se apilan a la izquierda
-     (el copyright sigue centrado por text-align del footer-inner). */
-  .footer-bottom {
+  /* En mobile las dos columnas se apilan: marca arriba, URLs abajo. */
+  .footer-cols {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+    gap: 2rem;
   }
-  .footer-social {
-    position: static;
-    translate: none;
+  .footer-nav {
+    align-items: flex-start;
   }
 
   .cta-final {
@@ -648,17 +645,21 @@
    La imagen del sello ya está centrada en su mitad derecha (`.hero-logo`
    justify-content + `.hero-logo-ring` min(100%,330px)). Acá sólo se la
    empuja hacia la derecha, sin reordenar la grilla.
-   `translate`, no `transform`: `.hero-anim-logo` anima transform con
-   fill forwards (hero-logo-in → translateY(0) scale(1)). */
+   Se usa `translate` (no `transform`) para no chocar con el `scale`
+   del anillo ni con el layout. */
 @media (min-width: 1440px) {
   .hero-split .hero-logo {
     justify-self: center;
-    /* Sello corrido hacia la derecha en pantallas anchas (notebooks 14-15"+). */
-    translate: clamp(2rem, 3vw, 3.5rem) 0;
+    /* Sello centrado bajo el item "Precios" del navbar (21-dic-2026).
+       El navbar vive pegado al borde derecho y el hero-split está anclado
+       a la izquierda (align-self: flex-start), así que la posición del
+       sello se calcula contra el viewport: centro de Precios ≈ 100vw-274px,
+       centro base del sello ≈ 1004px → translate = 100vw - 1278px. */
+    translate: calc(100vw - 1278px) 0;
   }
   /* Achicar ligeramente el sello en pantallas anchas (notebooks >15",
-     ~Pavilion 15" 1920). `scale`, no `transform`: no choca con la
-     animación hero-logo-in, el `translate` ni el @container seal. */
+     ~Pavilion 15" 1920). `scale`, no `transform`: no choca con el
+     `translate` ni con el @container seal. */
   .hero-split .hero-logo .hero-logo-ring {
     scale: 0.82;
   }
@@ -759,11 +760,5 @@
 }
 
 /* Monitores de más de 15" (aproximado por ancho CSS: 16" MacBook 1728,
-   24" FHD 1920…): el sello del hero se acerca un poco más al borde derecho,
-   hacia donde vive el FAB de WhatsApp. Solo `translate`, sin tocar la escala
-   ni la animación hero-logo-in. */
-@media (min-width: 1680px) {
-  .hero-split .hero-logo {
-    translate: clamp(3rem, 4vw, 4.5rem) 0;
-  }
-}
+   24" FHD 1920…): el sello ya sigue al item "Precios" del navbar con la
+   fórmula de 100vw - 1278px del bloque ≥1440. No hace falta otro override. */

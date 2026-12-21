@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { getPrivacyLink, getTermsLink, getWebDesignLink, getPricingLink, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
+import { getPrivacyLink, getTermsLink, getWebDesignLink, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
 import { LEGAL_NAME, CUIT, LEGAL_ADDRESS, CONTACT_EMAIL } from '../lib/constants';
 
 interface Props { lang?: Lang }
@@ -24,32 +24,32 @@ const socialLinks = [
 
 <footer class="footer" role="contentinfo">
   <div class="footer-inner">
-    <nav class="footer-nav" aria-label={lang === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
-      <a href={getWebDesignLink(lang)} class="footer-link">{t('footer.services')}</a>
-      <a href={getPricingLink(lang)} class="footer-link">{t('footer.pricing')}</a>
-      {lang === 'es' && (
-        <>
-          <a href={PRICE_GUIDE_PATH} class="footer-link">{t('footer.guide')}</a>
-          <a href={LOCAL_LANDING_PATH} class="footer-link">{t('footer.local')}</a>
-        </>
-      )}
-      <a href={getPrivacyLink(lang)} class="footer-link">{t('footer.privacy')}</a>
-      <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
-    </nav>
-
-    <div class="footer-signature">
-      <Logo size={96} ariaLabel="The Brand Crew" />
-    </div>
-
-    <div class="footer-bottom">
-      <div class="footer-social">
-        {socialLinks.map((link) => (
-          <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>
-            <Icon name={link.icon} size={18} strokeWidth={2} />
-          </a>
-        ))}
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <div class="footer-signature">
+          <Logo size={96} ariaLabel="The Brand Crew" />
+        </div>
+        <div class="footer-social">
+          {socialLinks.map((link) => (
+            <a href={link.url} data-social={link.icon} target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label={link.name}>
+              <Icon name={link.icon} size={18} strokeWidth={2} />
+            </a>
+          ))}
+        </div>
+        <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
       </div>
-      <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
+
+      <nav class="footer-nav" aria-label={lang === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
+        <a href={getWebDesignLink(lang)} class="footer-link">{t('footer.services')}</a>
+        {lang === 'es' && (
+          <>
+            <a href={PRICE_GUIDE_PATH} class="footer-link">{t('footer.guide')}</a>
+            <a href={LOCAL_LANDING_PATH} class="footer-link">{t('footer.local')}</a>
+          </>
+        )}
+        <a href={getPrivacyLink(lang)} class="footer-link">{t('footer.privacy')}</a>
+        <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
+      </nav>
     </div>
 
     <p class="footer-legal">

@@ -277,15 +277,6 @@ const breadcrumbSchema =
   <script src="../scripts/navigation.js"></script>
   <script src="../scripts/scroll.js"></script>
   <script src="../scripts/reveal.js"></script>
-  <!-- Lazy-load cursor.js: solo en desktop (pointer: fine) -->
-  <script is:inline>
-    if (window.matchMedia('(pointer: fine)').matches) {
-      const s = document.createElement('script');
-      s.src = '/scripts/cursor.js';
-      s.defer = true;
-      document.body.appendChild(s);
-    }
-  </script>
   <CookieBanner lang={lang} />
 </body>
 </html>
