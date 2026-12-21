@@ -650,13 +650,12 @@
 @media (min-width: 1440px) {
   .hero-split .hero-logo {
     justify-self: center;
-    /* Sello alineado con el borde derecho del menú del navbar (21-dic-2026).
-       Antes quedaba centrado bajo "Precios", demasiado pegado al scrollbar.
-       El navbar vive pegado al borde derecho y el hero-split está anclado
-       a la izquierda (align-self: flex-start), así que se calcula contra el
-       viewport: borde derecho de los links ≈ 100vw-98px, borde derecho del
-       sello ≈ (1004+234)+T → translate = 100vw - 1336px. */
-    translate: calc(100vw - 1336px) 0;
+    /* Sello alineado con el borde derecho del menú del navbar y corrido
+       2rem más a la izquierda (21-dic-2026): el dueño lo sintió pegado al
+       scrollbar. El navbar vive pegado al borde derecho y el hero-split
+       está anclado a la izquierda (align-self: flex-start), así que se
+       calcula contra el viewport: translate = 100vw - 1368px. */
+    translate: calc(100vw - 1368px) 0;
   }
   /* Achicar ligeramente el sello en pantallas anchas (notebooks >15",
      ~Pavilion 15" 1920). `scale`, no `transform`: no choca con el

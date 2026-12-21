@@ -1240,8 +1240,17 @@
   margin-bottom: var(--space-md);
 }
 .footer {
-  border-top: 1px solid var(--border);
+  position: relative;
   padding: 5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
+}
+/* Separador degradado: la línea se difumina hacia los extremos. */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 18%, var(--border) 82%, transparent);
+  pointer-events: none;
 }
 .footer-inner {
   max-width: 1200px;
