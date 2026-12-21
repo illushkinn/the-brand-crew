@@ -221,7 +221,10 @@
   .nav-links a:hover {
     color: var(--crimson);  /* Terracota/Crimson coherente con CTAs */
   }
-  .hamburger {
+  /* Oculto en desktop. Se usa .navbar .hamburger (mayor especificidad) porque
+     la regla base .hamburger define display: inline-grid para el apilado de
+     etiquetas y, al venir después en el archivo, pisaría un simple .hamburger. */
+  .navbar .hamburger {
     display: none;
   }
   /* El hamburguesa se oculta acá y el switcher ya no vive en la navbar:
