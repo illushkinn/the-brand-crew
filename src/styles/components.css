@@ -315,15 +315,22 @@
   padding: 0.25rem 0;
   cursor: pointer;
   touch-action: manipulation;
+  /* Ambas etiquetas viven en la MISMA celda: el ancho queda fijo en el de
+     "Cerrar" y el botón no se corre al abrir/cerrar el menú. */
+  display: inline-grid;
+}
+.hamburger-label {
+  grid-area: 1 / 1;
+  justify-self: end;
 }
 .hamburger-label-close {
-  display: none;
+  visibility: hidden;
 }
 .hamburger[aria-expanded="true"] .hamburger-label-menu {
-  display: none;
+  visibility: hidden;
 }
 .hamburger[aria-expanded="true"] .hamburger-label-close {
-  display: inline;
+  visibility: visible;
 }
 
 .mobile-menu {
@@ -355,8 +362,10 @@
 }
 .mobile-menu-close {
   position: absolute;
-  top: calc(1.25rem + env(safe-area-inset-top, 0px));
-  right: 1.25rem;
+  /* Exactamente sobre el botón Menú del navbar: mismo centro vertical
+     (el navbar mide ~120px y el botón ~29px) y mismo margen derecho. */
+  top: calc(0.85rem + 30px + env(safe-area-inset-top, 0px));
+  right: clamp(1.25rem, 5vw, 4rem);
   z-index: 2;
   font-family: var(--font-body);
   font-size: 1rem;
