@@ -232,6 +232,10 @@ export const dictionaries = {
       guide: 'Cuánto cuesta una web',
       local: 'Diseño web en Mar del Plata',
     },
+    tech: {
+      eyebrow: 'Aceleramos con IA · Decidimos nosotros',
+      label: 'Método y herramientas de The Brand Crew',
+    },
     scrollToTop: {
       label: 'Volver arriba',
     },

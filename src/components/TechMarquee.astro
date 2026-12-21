@@ -1,0 +1,26 @@
+---
+// TechMarquee.astro - cinta de método y herramientas (marquee CSS puro).
+// El track se duplica: la segunda copia queda aria-hidden para lectores.
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/ui';
+import { techStack } from '../data/techStack';
+
+interface Props { lang?: Lang }
+const { lang = 'es' } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="tech-strip">
+  <p class="tech-strip-eyebrow">{t('tech.eyebrow')}</p>
+  <div class="marquee" role="list" aria-label={t('tech.label')}>
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <div class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {techStack.map((item) => (
+            <span class="marquee-item" role="listitem">{item}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

@@ -226,6 +226,14 @@
     /* Aire para los controles flotantes (WhatsApp + scroll-to-top). */
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
+  /* Cinta más compacta en mobile. */
+  .marquee-group {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .marquee-item::after {
+    margin-left: 1rem;
+  }
   /* En mobile las dos columnas se apilan: marca arriba, URLs abajo. */
   .footer-cols {
     flex-direction: column;

@@ -40,6 +40,13 @@ body::before {
       transparent 100px
     );
 }
+/* En desktop el grid se ancla al riel de contenido (1200px): las líneas
+   caen sobre los márgenes del layout, no sobre el borde del documento. */
+@media (min-width: 1200px) {
+  body::before {
+    background-position: calc(50% - 600px) 0;
+  }
+}
 
 /* Viñeta fija al viewport. 100lvh: no cambia de tamaño (ni "salta")
    cuando la barra del navegador móvil aparece o se esconde. */
