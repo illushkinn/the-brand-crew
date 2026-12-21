@@ -1250,9 +1250,6 @@
 }
 .footer {
   position: relative;
-  z-index: 2;
-  /* El grid del fondo no entra al footer: placa limpia con un fade corto. */
-  background: linear-gradient(to bottom, transparent 0, var(--bg) 3rem);
   padding: 5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
 }
 /* Separador degradado: la línea se difumina hacia los extremos. */
