@@ -1,4 +1,4 @@
-# CONTRATO DE PRESTACIÓN DE SERVICIOS DIGITALES · v2.0
+# CONTRATO DE PRESTACIÓN DE SERVICIOS DIGITALES · v2.1
 
 **The Brand Crew** · Contrato N° {{NUMERO_CONTRATO}} · Fecha: {{FECHA}}
 
@@ -12,6 +12,26 @@
 
 Las partes acuerdan celebrar el presente contrato de prestación de servicios digitales, que se regirá por las siguientes cláusulas.
 
+## RESUMEN COMERCIAL
+
+| | |
+|---|---|
+| Servicios | Según los módulos incluidos (cláusula 1) |
+| Plazo estimado | {{PLAZO_ENTREGA}} |
+| Precio total | {{MONEDA}} {{MONTO_TOTAL}} |
+| Seña | {{MONEDA}} {{MONTO_SENA}} |
+| Saldo | {{MONEDA}} {{MONTO_SALDO}} |
+| Soporte | {{SOPORTE_MESES}} meses |
+| Contrato N° | {{NUMERO_CONTRATO}} · {{FECHA}} |
+
+## DEFINICIONES
+
+- **Entregable:** cada pieza comprometida en los módulos (sitio, identidad, documento, etc.).
+- **Defecto:** el entregable no cumple lo pactado en el módulo correspondiente; se corrige sin cargo.
+- **Cambio:** funcionalidad, contenido o dirección nueva solicitada por el Cliente; se cotiza aparte.
+- **Materiales:** textos, fotos, logos, accesos y datos que aporta el Cliente.
+- **Producción:** publicación en el entorno definitivo del Cliente.
+
 ---
 
 ## 1. OBJETO Y ALCANCE
@@ -21,6 +41,14 @@ The Brand Crew prestará al Cliente los servicios detallados en los módulos inc
 {{MODULOS}}
 
 Todo trabajo que no esté expresamente detallado en los módulos se considera fuera de alcance y deberá acordarse por escrito (nuevo presupuesto o adenda).
+
+### Obligaciones del Cliente
+
+- Entregar los Materiales completos, en formatos utilizables y con derechos suficientes para su uso.
+- Designar un único interlocutor con capacidad de aprobación.
+- Responder los pedidos de feedback dentro de los plazos acordados.
+- Proveer accesos a cuentas y servicios necesarios (dominio, hosting, analítica).
+- Garantizar la veracidad de los datos comerciales (precios, stock, promociones) que se publiquen.
 
 ## 2. PLAZO Y ENTREGAS
 
@@ -51,7 +79,7 @@ Todo trabajo que no esté expresamente detallado en los módulos se considera fu
 
 ## 5. GARANTÍA Y SOPORTE POST-LANZAMIENTO
 
-- Incluye **{{SOPORTE_MESES}} meses de soporte** para correcciones de defectos y ajustes menores.
+- Incluye **{{SOPORTE_MESES}} meses de soporte** para correcciones de defectos y ajustes menores. El plazo de respuesta a pedidos de soporte es de hasta 3 días hábiles.
 - Las actualizaciones gratuitas de contenido o precios quedan limitadas a ese período de soporte. Pasado el plazo, las actualizaciones se realizan por el plan de retainer o por presupuesto puntual, o bien el Cliente las gestiona por su cuenta (CMS / Google Sheets, si fue entregado).
 - El soporte no cubre cambios de alcance, rediseños, migraciones de plataforma ni fallas originadas en servicios de terceros.
 
@@ -109,7 +137,7 @@ Las notificaciones válidas se envían a los emails indicados en la PARTES y se 
 - **Divisibilidad:** si una cláusula resulta inválida, el resto conserva su validez.
 - **Fuerza mayor:** ninguna parte responde por incumplimientos derivados de casos fortuitos o fuerza mayor.
 - **Cesión:** el Cliente no puede ceder este contrato sin consentimiento escrito del Prestador.
-- **Versión:** este es el Contrato v2.0 de The Brand Crew y reemplaza las plantillas anteriores.
+- **Versión:** este es el Contrato v2.1 de The Brand Crew y reemplaza las plantillas anteriores.
 
 ## 15. JURISDICCIÓN Y LEY APLICABLE
 
