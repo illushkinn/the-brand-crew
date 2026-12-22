@@ -4,6 +4,7 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
+import { getWhatsAppLink } from '../lib/whatsapp';
 
 interface Props {
   lang?: Lang;
@@ -38,6 +39,24 @@ const growthFeatures = [1, 2, 3, 4].map((i) => t(`pricing.growthF${i}`));
            ))
          }
        </ul>
+     </article>
+
+     <!-- Sistemas · próximamente (enero 2027) -->
+     <article class="glass-card pricing-card-v2 systems-card">
+       <span class="pricing-card-badge mono">{t('pricing.systemsBadge')}</span>
+       <h3 class="pricing-card-title">{t('pricing.systemsTitle')}</h3>
+       <p class="pricing-card-sub">{t('pricing.systemsSub')}</p>
+       <ul class="pricing-card-features">
+         {[1, 2, 3].map((i) => (
+           <li>
+             <Icon name="check" size={16} strokeWidth={2.5} />
+             {t(`pricing.systemsF${i}`)}
+           </li>
+         ))}
+       </ul>
+       <a href={getWhatsAppLink(lang, t('pricing.systemsWaMessage'))} class="btn btn-outline" target="_blank" rel="noopener">
+         {t('pricing.systemsCta')}
+       </a>
      </article>
   </div>
 </div>
