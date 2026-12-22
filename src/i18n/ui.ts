@@ -90,6 +90,7 @@ export const dictionaries = {
       builtTitle: 'Qué construimos',
       resultsTitle: 'Señales del proyecto',
       visitSite: 'Visitar sitio',
+      viewMap: 'Ver ubicación',
       nextProject: 'Siguiente proyecto',
       backToCases: 'Volver a casos',
       luisitoSummary: 'Rotisería de Playa Grande que necesitaba vender más allá del salón: menú digital claro y pedidos online desde el celular.',

@@ -37,6 +37,8 @@ export interface CaseStudy {
   slug: string;
   name: string;
   url?: string;
+  /** Google Maps del negocio (opcional). */
+  mapsUrl?: string;
   logo: CaseStudyLogo;
   screenshot?: string;
   /** How the cover screenshot fits its frame. Default 'cover'. Wide captures use 'contain' to avoid zoom-cropping. */
@@ -145,6 +147,7 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       build: [t('caseStudies.mtBuild1'), t('caseStudies.mtBuild2'), t('caseStudies.mtBuild3')],
       name: 'MT Proyecto Tecnológico',
       url: 'https://mt-proyecto-tecnologico.vercel.app/',
+      mapsUrl: 'https://www.google.com/maps/place/MT+Proyecto+Tecnologico/@-38.0259092,-57.571874,17z/data=!3m1!4b1!4m6!3m5!1s0x9584df91d796371d:0x20850d7c2fc45938!8m2!3d-38.0259135!4d-57.5692991!16s%2Fg%2F11zxs7py5d?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
       logo: { kind: 'img', src: '/assets/mt/logo-mt.png', alt: 'Logotipo de MT Proyecto Tecnológico' },
       screenshot: '/assets/mt-proyecto.webp',
       shotFit: 'contain',

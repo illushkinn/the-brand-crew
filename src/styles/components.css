@@ -1552,6 +1552,12 @@
 .pricing-back-link:hover {
   color: var(--verde);
 }
+/* Acciones del hero de la ficha de caso (visitar sitio + ubicación). */
+.case-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 .pricing-grid {
   display: grid;
   grid-template-columns: 1fr;
