@@ -27,7 +27,7 @@ const viewSheet = t('caseStudies.viewSheet');
         const detailHref = getCaseLink(lang, c.slug);
         return (
           <article
-            class="glass-card resultado-card"
+            class:list={['glass-card', 'resultado-card', `case-${c.key}`]}
             style={`--case-accent:${c.accent}`}
           >
             <div class="resultado-accent" aria-hidden="true" />

@@ -705,6 +705,23 @@
   min-width: 0;
   padding: 1.5rem;
   margin-bottom: 0;
+  /* Sin glassmorfismo: fondo sólido en las cards de casos. */
+  background: var(--bg-card);
+}
+/* Caso Luisito: fondo blanco y texto negro. */
+.resultado-card.case-luisito {
+  background: var(--white);
+  color: #000;
+}
+.resultado-card.case-luisito .resultado-tag,
+.resultado-card.case-luisito .resultado-nombre,
+.resultado-card.case-luisito .resultado-nombre a,
+.resultado-card.case-luisito .resultado-summary,
+.resultado-card.case-luisito .resultado-sheet-link,
+.resultado-card.case-luisito .resultado-link,
+.resultado-card.case-luisito .resultado-metrica-valor,
+.resultado-card.case-luisito .resultado-metrica-label {
+  color: #000;
 }
 /* Bento mosaic: tiles anchos en las puntas, medianos en el medio.
    Orden fijo de casos (casestudies.ts): 1-2 y 6-7 = span 3, 3-4-5 = span 2.
