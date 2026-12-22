@@ -3,6 +3,7 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import PlanCards from './PlanCards.astro';
+import SystemsCard from './SystemsCard.astro';
 import { getHomeLink } from '../lib/routing';
 
 interface Props {
@@ -27,6 +28,10 @@ const homeLink = getHomeLink(lang);
 
   <div class="rv pricing-kit">
     <PlanCards lang={lang} showBadge={true} badge={t('socios.badge')} titleHeading={titleHeading === 'h1' ? 'h2' : 'h3'} />
+  </div>
+
+  <div class="rv pricing-systems">
+    <SystemsCard lang={lang} />
   </div>
 
   {lang === 'es' && (
