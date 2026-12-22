@@ -3,7 +3,7 @@ import { CALENDLY_URL, DOMAIN, WHATSAPP_NUMBER } from './constants';
 
 describe('constants', () => {
   it('pins the production WhatsApp number', () => {
-    expect(WHATSAPP_NUMBER).toBe('5491124063009');
+    expect(WHATSAPP_NUMBER).toBe('5492236682452');
   });
 
   it('keeps the WhatsApp number as 13 digits with no "+" or separators', () => {
