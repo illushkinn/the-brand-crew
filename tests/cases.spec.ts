@@ -51,7 +51,7 @@ test.describe('Cases bento gallery', () => {
     expect(Math.abs(boxes[6].top - boxes[5].top)).toBeLessThanOrEqual(1);
   });
 
-  test('each card links to its internal case sheet; five keep an external live link', async ({ page }) => {
+  test('each card links to its internal case sheet; six keep an external live link', async ({ page }) => {
     // Each card links to its sheet twice (title + screenshot/viewSheet), so
     // assert on the explicit sheet link: exactly one per card.
     const detailLinks = page.locator('.resultado-card a.resultado-sheet-link[href^="/casos/"]');
@@ -64,7 +64,13 @@ test.describe('Cases bento gallery', () => {
     );
 
     const linked = page.locator('.resultado-card').filter({ has: page.locator('a.resultado-link') });
-    expect(await linked.count()).toBe(5);
+    expect(await linked.count()).toBe(6);
+
+    const ecopanda = page.locator('.resultado-card', { hasText: 'Ecopanda' });
+    await expect(ecopanda.locator('a.resultado-link')).toHaveAttribute(
+      'href',
+      'https://ecopanda-productos-sustentables.vercel.app'
+    );
 
     // Escolta keeps its internal case sheet but no longer exposes a live-site link.
     const escolta = page.locator('.resultado-card', { hasText: 'Escolta Miami' });
