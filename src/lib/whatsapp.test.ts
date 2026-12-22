@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { WHATSAPP_NUMBER } from './constants';
 import { getWhatsAppLink } from './whatsapp';
 
-const ES_DEFAULT = 'Hola 👋, vi tu web y quiero saber más.';
+const ES_DEFAULT = 'Hola, vi su sitio y quiero saber más sobre sus servicios.';
 const BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 function textOf(link: string): string | null {
