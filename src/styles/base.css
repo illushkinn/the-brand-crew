@@ -38,7 +38,10 @@ body::before {
       var(--grid-line) 1px,
       transparent 1px,
       transparent 100px
-    );
+    ),
+    /* Papel arrugado: tile pre-renderizado de 512px, opacidad muy baja
+       (generado una vez; el navegador solo lo repite). */ url('/assets/paper.webp');
+  background-size: auto, auto, 512px 512px;
 }
 
 /* Viñeta fija al viewport. 100lvh: no cambia de tamaño (ni "salta")

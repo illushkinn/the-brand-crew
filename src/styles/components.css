@@ -1268,12 +1268,14 @@
   max-width: 1200px;
   margin: 0 auto;
 }
-/* Una sola banda de tres columnas: marca | legal | links. */
+/* Una sola banda de tres columnas: marca | legal | links.
+   align-items: end → la identificación legal queda a la altura de la base
+   de los bloques izquierdo y derecho. */
 .footer-cols {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   grid-template-areas: "brand legal nav";
-  align-items: center;
+  align-items: end;
   gap: 2rem;
 }
 .footer-brand {
