@@ -728,6 +728,8 @@
   font-size: 0.95rem;
   line-height: 1.55;
   margin-bottom: 1.25rem;
+  /* Respeta los saltos de línea del texto (ej. summary de MT). */
+  white-space: pre-line;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -992,6 +994,7 @@
   line-height: 1.7;
   color: var(--body);
   margin-bottom: 1.5rem;
+  white-space: pre-line;
 }
 .case-visit { margin-bottom: 0.5rem; }
 .case-signals {

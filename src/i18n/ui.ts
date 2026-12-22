@@ -112,7 +112,7 @@ export const dictionaries = {
       pragmaBuild1: 'Arquitectura on-premise',
       pragmaBuild2: 'Flujos pensados para privacidad de datos',
       pragmaBuild3: 'Interfaz sobria para uso profesional',
-      mtSummary: 'Tienda de tecnología de Mar del Plata: iPhones con garantía, cuotas sin interés y envíos a todo el país.',
+      mtSummary: 'Tienda de tecnología de Mar del Plata:\niPhones con garantía, cuotas sin interés y envíos a todo el país.',
       mtBuild1: 'Sitio corporativo orientado a ventas',
       mtBuild2: 'Modelos, cuotas y envíos visibles',
       mtBuild3: 'Contacto directo por WhatsApp',
