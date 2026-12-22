@@ -2,7 +2,6 @@
 // Pricing.astro - Pricing section: plan cards (web + marca + contenido) + link to Growth Partner
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
-import { DOMAIN } from '../lib/constants';
 import PlanCards from './PlanCards.astro';
 import { getHomeLink } from '../lib/routing';
 
@@ -15,7 +14,7 @@ const { lang = 'es', showBackLink = false, heading = 'h2' } = Astro.props;
 const t = useTranslations(lang);
 const titleHeading = heading;
 
-const homeLink = `${DOMAIN}${getHomeLink(lang)}`;
+const homeLink = getHomeLink(lang);
 ---
 
 <section class="section pricing reveal-stagger" id="precios" aria-label="Pricing">

@@ -759,6 +759,14 @@
   }
 }
 
+/* Pricing en mobile: despejar la navbar fija (+ safe area del notch) para que
+   el link "Volver al inicio" no quede debajo y reciba el tap. */
+@media (max-width: 899.98px) {
+  .pricing-page-content .section {
+    padding-top: calc(120px + env(safe-area-inset-top, 0px) + 1rem);
+  }
+}
+
 /* Pricing en notebooks 14"+: junto con la compactación de las plan cards
    (PlanCards.astro @media 1440), el aire superior se ajusta para que las
    dos cards de planes entren en una sola pantalla (900–1080px de alto).
