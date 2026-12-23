@@ -238,7 +238,6 @@ export const dictionaries = {
       terms: 'Términos y condiciones',
     },
     tech: {
-      eyebrow: 'Aceleramos con IA · Decidimos nosotros',
       label: 'Método y herramientas de The Brand Crew',
     },
     scrollToTop: {
