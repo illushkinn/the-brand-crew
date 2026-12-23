@@ -706,6 +706,8 @@
   min-width: 0;
   padding: 1.5rem;
   margin-bottom: 0;
+  /* Interior blanco en todas las cards de casos. */
+  background: var(--white);
 }
 /* Caso Luisito: fondo blanco y texto negro. */
 .resultado-card.case-luisito {
