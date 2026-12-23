@@ -77,21 +77,6 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       ],
     },
     {
-      key: 'apolonia',
-      slug: 'apolonia',
-      accent: 'oklch(0.55 0.15 150)',
-      summary: t('caseStudies.apoloniaSummary'),
-      build: [t('caseStudies.apoloniaBuild1'), t('caseStudies.apoloniaBuild2'), t('caseStudies.apoloniaBuild3')],
-      name: 'Apolonia',
-      url: 'https://verduleria-apolonia-mar-del-plata.vercel.app',
-      logo: { kind: 'img', src: '/assets/logos/apolonia.svg', alt: 'Logotipo de Apolonia' },
-      screenshot: '/assets/Apolonia.webp',
-      metrics: [
-        { value: t('caseStudies.apoloniaMetric1Value'), label: t('caseStudies.apoloniaMetric1Label') },
-        { value: t('caseStudies.apoloniaMetric2Value'), label: t('caseStudies.apoloniaMetric2Label') },
-      ],
-    },
-    {
       key: 'hoco',
       slug: 'hoco',
       accent: 'oklch(0.52 0.14 285)',

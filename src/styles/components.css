@@ -709,6 +709,11 @@
   /* Interior blanco en todas las cards de casos. */
   background: var(--white);
 }
+/* Con 4 casos, la segunda fila queda pareja (2x2). */
+.resultado-card:nth-child(3):nth-last-child(2),
+.resultado-card:nth-child(4):nth-last-child(1) {
+  grid-column: span 3;
+}
 /* Caso Luisito: fondo blanco y texto negro. */
 .resultado-card.case-luisito {
   background: var(--white);
