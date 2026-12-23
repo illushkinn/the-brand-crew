@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { getPrivacyLink, getTermsLink, getWebDesignLink, PRICE_GUIDE_PATH, LOCAL_LANDING_PATH } from '../lib/routing';
+import { getPrivacyLink, getTermsLink } from '../lib/routing';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
@@ -18,7 +18,7 @@ const socialLinks = [
   { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61594039034101', icon: 'facebook' as const },
   { name: 'X', url: 'https://x.com/thebrandcrew_', icon: 'x' as const },
   { name: 'Substack', url: 'https://substack.com/@thebrandcrew', icon: 'substack' as const },
-  { name: 'GitHub', url: 'https://github.com/illushkinn', icon: 'github' as const },
+  { name: 'GitHub', url: 'https://github.com/illushkinn/the-brand-crew', icon: 'github' as const },
 ];
 ---
 
@@ -40,13 +40,6 @@ const socialLinks = [
       </div>
 
       <nav class="footer-nav" aria-label={lang === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
-        <a href={getWebDesignLink(lang)} class="footer-link">{t('footer.services')}</a>
-        {lang === 'es' && (
-          <>
-            <a href={PRICE_GUIDE_PATH} class="footer-link">{t('footer.guide')}</a>
-            <a href={LOCAL_LANDING_PATH} class="footer-link">{t('footer.local')}</a>
-          </>
-        )}
         <a href={getPrivacyLink(lang)} class="footer-link">{t('footer.privacy')}</a>
         <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
       </nav>

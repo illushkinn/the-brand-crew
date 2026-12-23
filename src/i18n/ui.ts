@@ -236,10 +236,6 @@ export const dictionaries = {
     footer: {
       privacy: 'Política de privacidad',
       terms: 'Términos y condiciones',
-      services: 'Diseño web',
-      pricing: 'Precios',
-      guide: 'Cuánto cuesta una web',
-      local: 'Diseño web en Mar del Plata',
     },
     tech: {
       eyebrow: 'Aceleramos con IA · Decidimos nosotros',

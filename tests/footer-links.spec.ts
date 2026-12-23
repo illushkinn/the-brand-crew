@@ -19,7 +19,7 @@ test.describe('Footer links', () => {
 
   test('renders all footer links without dot separators', async ({ page }) => {
     const links = page.locator('.footer-nav .footer-link');
-    await expect(links).toHaveCount(5);
+    await expect(links).toHaveCount(2);
 
     // El rediseño del footer eliminó los puntitos separadores: ::before vacío.
     const content = await links.nth(1).evaluate((el) => getComputedStyle(el, '::before').content);
