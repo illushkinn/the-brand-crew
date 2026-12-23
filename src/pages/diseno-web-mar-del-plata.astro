@@ -8,7 +8,7 @@ import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import WhatsAppFloating from '../components/WhatsAppFloating.astro';
-import { DOMAIN, CALENDLY_URL } from '../lib/constants';
+import { DOMAIN } from '../lib/constants';
 import { LOCAL_LANDING_PATH, getPricingLink } from '../lib/routing';
 import { getWhatsAppLink } from '../lib/whatsapp';
 import { dictionaries, getTranslation } from '../i18n/ui';
@@ -25,7 +25,7 @@ const packs = [
   { name: p.proTitle, price: p.proPrice, desc: 'Web completa + marca' },
 ];
 
-const waLink = getWhatsAppLink('es', 'Hola 👋, tengo un negocio en Mar del Plata y quiero una web.');
+const waLink = getWhatsAppLink('es', 'Hola, tengo un negocio en Mar del Plata y quiero una web.');
 const pricingLink = getPricingLink('es');
 
 const breadcrumb = [
@@ -61,8 +61,7 @@ const schemas = [
     <h1 class="legal-title">Diseño web en Mar del Plata</h1>
     <p class="mdp-sub">Webs a medida para negocios de la ciudad. Online en 7 días, desde ${p.starterPrice}.</p>
     <div class="mdp-actions">
-      <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn-premium" data-calendly-url={CALENDLY_URL}>Agendar una llamada</a>
-      <a href={waLink} target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+      <a href={waLink} target="_blank" rel="noopener" class="btn btn-premium">WhatsApp</a>
     </div>
   </section>
 

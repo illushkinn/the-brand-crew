@@ -1,60 +1,19 @@
 ---
-// CTA.astro - Final call-to-action
+// CTA.astro - Final call-to-action (WhatsApp; Calendly pausado hasta tener link válido)
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
-import { CALENDLY_URL } from '../lib/constants';
+import { getWhatsAppLink } from '../lib/whatsapp';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
+const waLink = getWhatsAppLink(lang);
 ---
 
 <section class="cta-final" id="contacto" aria-label="Contact">
   <div class="cta-content">
-    <a href={CALENDLY_URL} target="_blank" rel="noopener" class="btn btn-lg btn-premium cta-btn" data-calendly-url={CALENDLY_URL}>
+    <a href={waLink} target="_blank" rel="noopener" class="btn btn-lg btn-premium cta-btn">
       {t('cta.schedule')}
     </a>
   </div>
 </section>
-
-<script>
-  // Calendly popup trigger — event delegation (sobrevive view transitions).
-  // Guard: con View Transitions el document persiste, así que el listener
-  // solo se registra una vez por sesión.
-  if (!window.__calendlyBound) {
-    window.__calendlyBound = true;
-    document.addEventListener('click', function (e) {
-      const trigger = (e.target as HTMLElement).closest('[data-calendly-url]') as HTMLElement | null;
-      if (!trigger) return;
-      const url = trigger.dataset.calendlyUrl;
-      if (!url) return;
-      // Ctrl/Cmd-click o botón del medio: dejar que el link abra en pestaña nueva.
-      const me = e as MouseEvent;
-      if (me.metaKey || me.ctrlKey || me.shiftKey || me.button === 1) return;
-      e.preventDefault();
-      const fallback = () => window.open(url, '_blank', 'noopener');
-      if (window.Calendly) {
-        window.Calendly.initPopupWidget({ url });
-        return;
-      }
-      // Lazy-load del widget (CSS + JS) la primera vez que se clickea.
-      // Si el script no carga (bloqueador, red), abre Calendly en pestaña nueva.
-      if (!document.querySelector('link[data-calendly-css]')) {
-        const css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = 'https://assets.calendly.com/assets/external/widget.css';
-        css.dataset.calendlyCss = '';
-        document.head.appendChild(css);
-      }
-      const s = document.createElement('script');
-      s.src = 'https://assets.calendly.com/assets/external/widget.js';
-      s.async = true;
-      s.onload = function () {
-        if (window.Calendly) window.Calendly.initPopupWidget({ url });
-        else fallback();
-      };
-      s.onerror = fallback;
-      document.body.appendChild(s);
-    });
-  }
-</script>
