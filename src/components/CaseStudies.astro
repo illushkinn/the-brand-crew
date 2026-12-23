@@ -28,9 +28,7 @@ const viewSheet = t('caseStudies.viewSheet');
         return (
           <article
             class:list={['glass-card', 'resultado-card', `case-${c.key}`]}
-            style={`--case-accent:${c.accent}`}
           >
-            <div class="resultado-accent" aria-hidden="true" />
             <div class="resultado-header">
               <div class={`resultado-avatar${c.logo.kind === 'letter' ? ' letter-avatar' : c.logo.class ? ` ${c.logo.class}` : ''}`}>
                 {c.logo.kind === 'letter' ? (

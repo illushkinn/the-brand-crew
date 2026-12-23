@@ -733,14 +733,6 @@
 .resultado-card:nth-child(7) {
   grid-column: span 3;
 }
-.resultado-accent {
-  height: 4px;
-  border-radius: var(--radius-full);
-  /* Terracota del CTA de contacto (decisión 19-dic-2026): el acento de las
-     cards se unifica con el color del botón principal del sitio. */
-  background: var(--terracota);
-  margin-bottom: 1rem;
-}
 .resultado-summary {
   color: var(--body-dim);
   font-size: 0.95rem;
