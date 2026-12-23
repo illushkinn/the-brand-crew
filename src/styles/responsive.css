@@ -237,7 +237,7 @@
   /* En mobile las tres columnas se apilan: marca, links y legal. */
   .footer-cols {
     grid-template-columns: 1fr;
-    grid-template-areas: "brand" "nav" "legal";
+    grid-template-areas: "brand" "nav";
     gap: 2rem;
   }
   .footer-nav {
