@@ -1774,6 +1774,26 @@
   padding: 0.2rem 0.7rem;
   transition: border-color 0.3s ease, color 0.3s ease;
 }
+/* Links profesionales del founder (LinkedIn, Linktree, ...). */
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+.founder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--body-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.founder-link:hover {
+  color: var(--crimson);
+}
 
 /* ========================================
    NAV + CTA bits

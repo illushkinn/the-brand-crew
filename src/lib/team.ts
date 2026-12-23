@@ -5,12 +5,19 @@
 
 type TeamMemberId = 'illya' | 'carlos';
 
+export interface TeamLink {
+  label: string;
+  url: string;
+  icon: 'linkedin' | 'link';
+}
+
 export interface TeamMember {
   id: TeamMemberId;
   name: string;
   photo: string;
   index: string;
   i18nKeyPrefix: string;
+  links?: TeamLink[];
 }
 
 export const teamMembers: TeamMember[] = [
@@ -20,6 +27,9 @@ export const teamMembers: TeamMember[] = [
     photo: '/assets/profile-illya.webp',
     index: '01',
     i18nKeyPrefix: 'team.illya',
+    links: [
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/illya-grytsyk/', icon: 'linkedin' },
+    ],
   },
   {
     id: 'carlos',
@@ -27,5 +37,8 @@ export const teamMembers: TeamMember[] = [
     photo: '/assets/profile-carlos.webp',
     index: '02',
     i18nKeyPrefix: 'team.carlos',
+    links: [
+      { label: 'Linktree', url: 'https://linktr.ee/CarlosGonzalezSegovia', icon: 'link' },
+    ],
   },
 ];

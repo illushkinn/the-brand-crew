@@ -108,38 +108,6 @@ export function getCaseStudies(lang: Lang): CaseStudy[] {
       ],
     },
     {
-      key: 'escolta',
-      slug: 'escolta-miami',
-      accent: 'oklch(0.45 0.08 240)',
-      summary: t('caseStudies.escoltaSummary'),
-      build: [t('caseStudies.escoltaBuild1'), t('caseStudies.escoltaBuild2'), t('caseStudies.escoltaBuild3')],
-      name: 'Escolta Miami',
-      // Sin link público al sitio del cliente: la ficha interna se mantiene.
-      logo: { kind: 'img', src: '/assets/logos/escolta-miami.png', alt: 'Logotipo de Escolta Miami', class: 'dark-bg' },
-      screenshot: '/assets/Escolta.jpg',
-      metrics: [
-        { value: t('caseStudies.escoltaMetric1Value'), label: t('caseStudies.escoltaMetric1Label') },
-        { value: t('caseStudies.escoltaMetric2Value'), label: t('caseStudies.escoltaMetric2Label') },
-      ],
-    },
-    {
-      key: 'pragma',
-      slug: 'pragma',
-      accent: 'oklch(0.52 0.10 190)',
-      summary: t('caseStudies.pragmaSummary'),
-      build: [t('caseStudies.pragmaBuild1'), t('caseStudies.pragmaBuild2'), t('caseStudies.pragmaBuild3')],
-      name: 'Pragma',
-      // El dominio histórico (pragma.com.ar) ya no resuelve (NXDOMAIN); el
-      // sitio vive en el deployment de Vercel.
-      url: 'https://pragma-gules.vercel.app',
-      logo: { kind: 'img', src: '/assets/logos/pragma.webp', alt: 'Logotipo de Pragma', class: 'dark-bg' },
-      screenshot: '/assets/Pragma.webp',
-      metrics: [
-        { value: t('caseStudies.pragmaMetric1Value'), label: t('caseStudies.pragmaMetric1Label') },
-        { value: t('caseStudies.pragmaMetric2Value'), label: t('caseStudies.pragmaMetric2Label') },
-      ],
-    },
-    {
       key: 'mt-proyecto',
       slug: 'mt-proyecto-tecnologico',
       accent: 'oklch(0.58 0.13 220)',

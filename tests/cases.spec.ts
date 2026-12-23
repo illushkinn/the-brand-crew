@@ -17,14 +17,14 @@ test.describe('Cases bento gallery', () => {
     await page.waitForTimeout(300);
   });
 
-  test('renders seven bento cards with no carousel arrows or JS scroller', async ({ page }) => {
+  test('renders five bento cards with no carousel arrows or JS scroller', async ({ page }) => {
     const cards = page.locator('.resultado-card');
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(5);
     await expect(page.locator('#resultadosPrev')).toHaveCount(0);
     await expect(page.locator('#resultadosNext')).toHaveCount(0);
     await expect(page.locator('.resultados-bento')).toHaveCSS('display', 'grid');
     await expect(page.locator('#casos')).not.toContainText('Talcahuano');
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 5; i++) {
       await expect(cards.nth(i).locator('.resultado-avatar')).toBeVisible();
       await expect(cards.nth(i).locator('.resultado-nombre')).toBeVisible();
     }
@@ -37,25 +37,24 @@ test.describe('Cases bento gallery', () => {
         return { w: r.width, h: r.height, top: r.top };
       })
     );
-    expect(boxes).toHaveLength(7);
+    expect(boxes).toHaveLength(5);
     const wide = boxes[0].w;
     const medium = boxes[2].w;
     expect(wide).toBeGreaterThan(medium);
-    // Puntas anchas (1-2 y 6-7), centro medio (3-4-5).
-    for (const i of [0, 1, 5, 6]) expect(Math.abs(boxes[i].w - wide)).toBeLessThanOrEqual(1);
+    // Fila 1 ancha (1-2), fila 2 media (3-4-5).
+    for (const i of [0, 1]) expect(Math.abs(boxes[i].w - wide)).toBeLessThanOrEqual(1);
     for (const i of [2, 3, 4]) expect(Math.abs(boxes[i].w - medium)).toBeLessThanOrEqual(1);
-    // Cada fila comparte el borde superior: 1-2 · 3-4-5 · 6-7.
+    // Cada fila comparte el borde superior: 1-2 · 3-4-5.
     expect(Math.abs(boxes[1].top - boxes[0].top)).toBeLessThanOrEqual(1);
     expect(Math.abs(boxes[3].top - boxes[2].top)).toBeLessThanOrEqual(1);
     expect(Math.abs(boxes[4].top - boxes[2].top)).toBeLessThanOrEqual(1);
-    expect(Math.abs(boxes[6].top - boxes[5].top)).toBeLessThanOrEqual(1);
   });
 
-  test('each card links to its internal case sheet; six keep an external live link', async ({ page }) => {
+  test('each card links to its internal case sheet; five keep an external live link', async ({ page }) => {
     // Each card links to its sheet twice (title + screenshot/viewSheet), so
     // assert on the explicit sheet link: exactly one per card.
     const detailLinks = page.locator('.resultado-card a.resultado-sheet-link[href^="/casos/"]');
-    await expect(detailLinks).toHaveCount(7);
+    await expect(detailLinks).toHaveCount(5);
 
     const luisito = page.locator('.resultado-card', { hasText: 'Luisito Playa Grande' });
     await expect(luisito.locator('a.resultado-link')).toHaveAttribute(
@@ -64,7 +63,7 @@ test.describe('Cases bento gallery', () => {
     );
 
     const linked = page.locator('.resultado-card').filter({ has: page.locator('a.resultado-link') });
-    expect(await linked.count()).toBe(6);
+    expect(await linked.count()).toBe(5);
 
     const ecopanda = page.locator('.resultado-card', { hasText: 'Ecopanda' });
     await expect(ecopanda.locator('a.resultado-link')).toHaveAttribute(
@@ -72,16 +71,6 @@ test.describe('Cases bento gallery', () => {
       'https://ecopanda-productos-sustentables.vercel.app'
     );
 
-    // Escolta keeps its internal case sheet but no longer exposes a live-site link.
-    const escolta = page.locator('.resultado-card', { hasText: 'Escolta Miami' });
-    await expect(escolta.locator('a.resultado-link')).toHaveCount(0);
-    await expect(escolta.locator('a.resultado-sheet-link')).toHaveAttribute('href', '/casos/escolta-miami');
-
-    const pragma = page.locator('.resultado-card', { hasText: 'Pragma' });
-    await expect(pragma.locator('a.resultado-link')).toHaveAttribute('href', 'https://pragma-gules.vercel.app');
-
-    await page.goto('/casos/pragma');
-    await expect(page.locator('.case-visit')).toHaveAttribute('href', 'https://pragma-gules.vercel.app');
   });
 
   test('Apolonia card and sheet use the refreshed 600x280 screenshot', async ({ page }) => {
@@ -149,9 +138,9 @@ test.describe('Cases bento gallery', () => {
     const snapType = await bento.evaluate((el) => getComputedStyle(el).scrollSnapType);
     expect(snapType).toContain('x');
 
-    await expect(page.locator('.resultado-card')).toHaveCount(7);
+    await expect(page.locator('.resultado-card')).toHaveCount(5);
     const dots = page.locator('.casos-dot');
-    await expect(dots).toHaveCount(7);
+    await expect(dots).toHaveCount(5);
 
     // El primer dot arranca activo.
     await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
@@ -162,7 +151,7 @@ test.describe('Cases bento gallery', () => {
       .toBe(true);
 
     // Click en el último dot → el carrusel se desplaza.
-    await dots.nth(6).click();
+    await dots.nth(4).click();
     await expect
       .poll(() => bento.evaluate((el) => el.scrollLeft), { timeout: 3000 })
       .toBeGreaterThan(0);

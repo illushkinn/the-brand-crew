@@ -3,6 +3,7 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations, dictionaries } from '../i18n/ui';
 import { teamMembers } from '../lib/team';
+import Icon from './Icon.astro';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
@@ -27,6 +28,18 @@ const skills = dictionaries[lang].team;
           <ul class="founder-skills">
             {skills[`${member.id}Skills`].map((skill: string) => <li>{skill}</li>)}
           </ul>
+          {member.links && (
+            <ul class="founder-links">
+              {member.links.map((link) => (
+                <li>
+                  <a class="founder-link" href={link.url} target="_blank" rel="noopener" aria-label={`${member.name} en ${link.label}`}>
+                    <Icon name={link.icon} size={14} strokeWidth={2} />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </article>
     ))}
