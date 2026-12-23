@@ -736,6 +736,16 @@
   .footer-inner {
     max-width: 1320px;
   }
+  /* La marca se pega al borde izquierdo: se compensa el centrado del riel.
+     El lado derecho (links) no se corre porque ahí vive el botón "volver arriba". */
+  .footer-brand {
+    margin-left: calc(-1 * max(0px, (100vw - 138px - 1320px) / 2));
+  }
+}
+@media (min-width: 900px) and (max-width: 1679.98px) {
+  .footer-brand {
+    margin-left: calc(-1 * max(0px, (100vw - 138px - 1200px) / 2));
+  }
 }
 
 /* iPad Mini (768–1024): el auto-fit de .hero-split no arma dos pistas en
