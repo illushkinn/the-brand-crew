@@ -1,134 +1,155 @@
 # The Brand Crew
 
-> Websites that actually work. For businesses that mean business.
+> Páginas web que garpan. Para negocios que laburan.
 
-Modern web design and development for businesses in Argentina.
+Sitio oficial de **The Brand Crew**, estudio de diseño y desarrollo web en Mar del Plata, Argentina. Sitio estático en Astro 5, solo en español, con precios publicados y foco en rendimiento, accesibilidad y SEO.
 
-[**Live Site →**](https://thebrandcrew.lat)
-
----
-
-## Tech Stack
-
-- **Framework:** Astro 5 (static, i18n ES/EN)
-- **Animations:** GSAP (hero typewriter + landing cascade)
-- **Styling:** Vanilla CSS — [Atomic Design](https://atomicdesign.bradfrost.com/) methodology
-- **Color:** OKLCH 3-Layer Design Tokens
-- **Testing:** Playwright + Vitest
-- **Deploy:** Vercel (auto-deploy on `master` push)
-- **Analytics:** Vercel Analytics + Speed Insights
+[**Sitio en producción →**](https://thebrandcrew.lat)
 
 ---
 
-## Architecture
+## Stack
 
-### Atomic Design CSS
+- **Framework:** Astro 5 estático (`output: 'static'`) con adaptador `@astrojs/vercel`
+- **Estilos:** CSS vanilla con metodología [Atomic Design](https://atomicdesign.bradfrost.com/) y tokens OKLCH en 3 capas
+- **Interactividad:** JavaScript vanilla en `src/scripts/` (FAQ, navegación, scroll, reveal)
+- **Tests:** Vitest (lógica) + Playwright (E2E)
+- **Deploy:** Vercel (auto-deploy al pushear a `master`)
+- **Analítica:** Vercel Analytics + Speed Insights
 
-CSS organized in 5 progressive layers (Brad Frost methodology):
+## Requisitos
 
-| Layer | Files | Contents |
-|-------|-------|----------|
-| Atoms | `tokens.css`, `base.css` | OKLCH primitives, semantic tokens, reset, typography |
-| Molecules | `components.css` | `.btn`, `.glass-card`, `.tag`, `.pricing-card`, `.faq-item` |
-| Organisms | `components.css` | `.navbar`, `.hero`, `.pricing`, `.mobile-menu` |
-| Templates | `responsive.css` | Breakpoints, grid, container constraints |
-| Pages | `responsive.css` | Instance-specific overrides |
+- Node 20 o superior (`.nvmrc` fija la versión 22, que coincide con el runtime de Vercel Functions)
+- pnpm
 
-### 3-Layer OKLCH Tokens
+## Inicio rápido
 
-```
-Layer 1: OKLCH primitives  →  --oklch-terracota: oklch(0.58 0.18 32)
-Layer 2: Semantic tokens    →  --accent: var(--oklch-terracota)
-Layer 3: Components         →  --radius-lg: 16px; --space-lg: 2rem
-```
-
-### Key Principles
-
-- **Mobile first** — `100dvh` with fallback, `safe-area-inset-*`, no sticky hover on touch (`@media (hover: hover)`)
-- **Performance** — CSS transitions for isolated states, GSAP only for coordinated sequences
-- **Accessibility** — `prefers-reduced-motion` support, focus-visible, aria labels, skip link
-- **Typography** — `clamp()` fluid type, `text-wrap: pretty`
-
----
-
-## Quick Start
-
-```fish
+```bash
 pnpm install
-pnpm dev        # http://localhost:4321
-pnpm build      # production build
-pnpm preview    # preview production
+pnpm dev       # http://localhost:4321
+pnpm build     # build de producción
+pnpm preview   # previsualizar el build
+pnpm check     # tipos y diagnósticos de Astro
 ```
 
-### Testing
+## Scripts
 
-```fish
-pnpm test          # headless (Playwright)
-pnpm test:headed   # with browser UI
-```
+| Script | Comando | Qué hace |
+|---|---|---|
+| `pnpm dev` | `astro dev` | Servidor de desarrollo en `http://localhost:4321` |
+| `pnpm build` | `astro build` | Genera el sitio estático en `dist/` |
+| `pnpm preview` | `astro preview` | Sirve el build localmente |
+| `pnpm check` | `astro check` | Chequeo de tipos y diagnósticos |
+| `pnpm test` | `playwright test` | Tests E2E headless |
+| `pnpm test:headed` | `playwright test --headed` | Tests E2E con navegador visible |
+| `pnpm test:unit` | `vitest run` | Tests unitarios |
+| `pnpm test:watch` | `vitest` | Tests unitarios en modo watch |
 
----
+## Estructura del proyecto
 
-## Project Structure
-
-```
+```text
 src/
-├── components/       # Astro components (organisms + molecules)
-│   ├── Hero.astro        # GSAP typewriter + landing cascade
-│   ├── Navbar.astro      # Desktop nav + lang switcher
-│   ├── MobileMenu.astro  # Hamburger menu (clip-path anim)
-│   ├── Pricing.astro     # Kit 1 pricing section
-│   ├── PricingKit1.astro # Web design cards
-│   ├── PricingKit2.astro # Growth partner cards
-│   ├── Logo.astro        # CorelDRAW SVG export
-│   └── ...               # FAQ, CTA, Footer, CaseStudies, etc.
-├── layouts/
-│   └── BaseLayout.astro  # SEO, OG tags, JSON-LD schema
-├── pages/
-│   ├── index.astro       # Home (ES)
-│   ├── pricing.astro     # Kit 1 (ES)
-│   ├── pricing/growth-partner.astro  # Kit 2 (ES)
-│   ├── privacy.astro / terms.astro / 404.astro
-│   └── en/               # Full English mirror
+├── components/           # Componentes Astro; los *Page.astro componen páginas
+├── data/                 # techStack.ts
 ├── i18n/
-│   └── ui.ts             # ES/EN dictionaries (243 keys each)
-├── lib/
-│   └── constants.ts      # DOMAIN, WHATSAPP_NUMBER
-├── scripts/              # Vanilla client-side JS
-└── styles/               # Atomic Design CSS (6 files)
+│   ├── ui.ts             # Único diccionario en español (dictionaries.es)
+│   └── ui.test.ts        # Valida hojas string y allowlist INTENTIONAL_BLANK_KEYS
+├── layouts/
+│   └── BaseLayout.astro  # SEO, Open Graph, JSON-LD, script de analítica
+├── lib/                  # Datos y lógica tipada con tests de Vitest al lado
+│   ├── constants.ts      # Dominio, WhatsApp, email, datos legales
+│   ├── routing.ts        # Helpers de rutas (siempre ES)
+│   ├── casestudies.ts    # Casos de estudio
+│   ├── plans.ts          # Tiers de features por plan
+│   ├── pricing.ts        # Cálculo del split de pagos
+│   ├── team.ts           # Equipo fundador
+│   ├── whatsapp.ts       # Link de contacto único
+│   ├── calendly.ts       # Firma y mapeo del webhook de Calendly
+│   └── odoo.ts           # Cliente JSON-RPC para crear leads en Odoo
+├── pages/                # Rutas en español (ver abajo)
+├── scripts/              # JS vanilla en IIFE: faq, navigation, reveal, scroll
+└── styles/               # CSS Atomic Design (7 archivos)
+tests/                    # Specs E2E de Playwright
+templates/                # Plantillas de contrato y NDA + datos de ejemplo
+scripts/
+└── new-contract.mjs      # Generador de contratos sin dependencias (Node 20+)
+public/                   # favicon, fuentes, assets, robots.txt, sitemap.xml, llms.txt
+brand-guidelines.html     # Guía de marca
 ```
 
----
+### Rutas
+
+| Ruta | Página |
+|---|---|
+| `/` | Inicio |
+| `/pricing` | Precios (proyectos) |
+| `/pricing/growth-partner` | Plan mensual Growth Partner |
+| `/casos/[slug]` | Ficha de cada caso de estudio |
+| `/servicios/diseno-web` | Servicio de diseño web |
+| `/diseno-web-mar-del-plata` | Landing local para Mar del Plata |
+| `/guias/cuanto-cuesta-una-pagina-web-en-argentina` | Guía de precios (SEO) |
+| `/socios` | Kit de socios estratégicos |
+| `/privacy`, `/terms` | Legales |
+| `/404` | Página no encontrada |
+| `/api/calendly-webhook` | Endpoint que valida la firma de Calendly y crea el lead en Odoo |
 
 ## i18n
 
-- Home page + pricing in **ES** (`/`) and **EN** (`/en/`)
-- Language switcher in navbar (ES | EN)
-- Both dictionaries must stay in sync (243 leaf keys each)
+El sitio es **solo en español**: no hay rutas ni diccionario en inglés. `src/i18n/ui.ts` expone `Lang = 'es'`, `defaultLang = 'es'` y un único diccionario `dictionaries.es`; los helpers de `src/lib/routing.ts` devuelven siempre la ruta en español y aceptan `lang` por compatibilidad de las firmas. Las claves vacías intencionales están permitidas explícitamente en `INTENTIONAL_BLANK_KEYS` dentro de `src/i18n/ui.test.ts` (hoy solo `cta.title2`).
 
----
+## Estilos y tokens
 
-## Deployment
+CSS organizado en capas de Atomic Design:
 
-Push to `master` → auto-deploys to Vercel:
+| Capa | Archivos | Contenido |
+|---|---|---|
+| Átomos | `tokens.css`, `base.css` | Primitivos y tokens semánticos OKLCH, reset, tipografía |
+| Moléculas y organismos | `components.css` | Botones, cards, navbar, hero, pricing, FAQ, menú mobile |
+| Plantillas y páginas | `responsive.css` | Breakpoints, grillas, contenedores, overrides por página |
+| Soporte | `animations.css`, `fonts.css`, `global.css` | Keyframes, fuentes self-hosted, estilos globales |
 
-```fish
-git add .
-git commit -m "feat: description"
-git push origin master
+- Tokens en 3 capas: primitivos OKLCH → tokens semánticos → tokens de componente.
+- Tema claro de marca fijo (`color-scheme: only light`).
+- Mobile-first, `clamp()` para tipografía y espaciado, `100dvh` con fallback y `env(safe-area-inset-*)`.
+- Animaciones con propiedades amigables para el compositor y respeto por `prefers-reduced-motion`.
+
+## Tests
+
+- **Unitarios (Vitest):** lógica pura en `src/lib/*.test.ts` e i18n en `src/i18n/ui.test.ts`.
+- **E2E (Playwright):** specs en `tests/` para accesibilidad, casos, FAQ, footer, consentimiento GTM, guía de precios, hero, navegación, orientación, pricing, scroll-to-top, marquee, theme lock y WhatsApp flotante.
+
+```bash
+pnpm test:unit
+pnpm test
 ```
 
----
+## Contratos y NDA
 
-## License
+`templates/` contiene plantillas modulares en Markdown y `scripts/new-contract.mjs` las completa con los datos de cada cliente. Los documentos generados van a `business/contratos/` (ignorado por git).
 
-Proprietary — © 2026 The Brand Crew. All rights reserved.
+```bash
+node scripts/new-contract.mjs --data templates/ejemplo-cliente.json
+```
 
----
+Más detalle en [`templates/README.md`](templates/README.md). Son borradores profesionales, no asesoría legal.
 
-## Contact
+## Despliegue
 
-- [thebrandcrew.lat](https://thebrandcrew.lat)
-- hello@thebrandcrew.lat
-- WhatsApp: +54 9 11 6908-0533
+Cada push a `master` se despliega automáticamente en Vercel. `vercel.json` define redirecciones permanentes, headers de caché, CSP, HSTS y headers de seguridad. `public/` incluye `robots.txt`, `sitemap.xml` y `llms.txt`.
+
+## Documentación para agentes
+
+- [`AGENTS.md`](AGENTS.md) — estándares del proyecto para agentes de código (y reglas que usa GGA).
+- `.gga` — configuración de Gentleman Guardian Angel: revisión con OpenCode antes de cada commit.
+- `.atl/skill-registry.md` — índice de skills disponibles para el proyecto.
+
+## Licencia
+
+MIT — ver [`LICENSE`](LICENSE).
+
+## Contacto
+
+- Web: [thebrandcrew.lat](https://thebrandcrew.lat)
+- Email: [project.thebrandcrew@gmail.com](mailto:project.thebrandcrew@gmail.com)
+- WhatsApp: [+54 9 223 668-2452](https://wa.me/5492236682452)
 - Dev: [Illya Grytsyk](https://illushkinn.github.io)
