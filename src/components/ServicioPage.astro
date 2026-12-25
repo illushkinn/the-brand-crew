@@ -6,6 +6,7 @@ import { dictionaries } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CTA from './CTA.astro';
 import Footer from './Footer.astro';
+import BrandSignoff from './BrandSignoff.astro';
 import ScrollToTop from './ScrollToTop.astro';
 import WhatsAppFloating from './WhatsAppFloating.astro';
 import { getWhatsAppLink } from '../lib/whatsapp';
@@ -128,6 +129,7 @@ const steps: ReadonlyArray<{ title: string; text: string }> = s.steps;
   </div>
 
   <CTA lang={lang} />
+  <BrandSignoff />
   <Footer lang={lang} />
   <ScrollToTop lang={lang} />
   <WhatsAppFloating lang={lang} />

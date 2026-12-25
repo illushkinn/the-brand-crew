@@ -717,7 +717,7 @@
 /* Caso Luisito: fondo blanco y texto negro. */
 .resultado-card.case-luisito {
   background: var(--white);
-  color: #000;
+  color: var(--ink);
 }
 .resultado-card.case-luisito .resultado-tag,
 .resultado-card.case-luisito .resultado-nombre,
@@ -727,7 +727,7 @@
 .resultado-card.case-luisito .resultado-link,
 .resultado-card.case-luisito .resultado-metrica-valor,
 .resultado-card.case-luisito .resultado-metrica-label {
-  color: #000;
+  color: var(--ink);
 }
 /* Bento mosaic: tiles anchos en las puntas, medianos en el medio.
    Orden fijo de casos (casestudies.ts): 1-2 y 6-7 = span 3, 3-4-5 = span 2.
@@ -793,9 +793,15 @@
   border-top: 1px solid var(--border);
 }
 .casos-dots { display: none; }
+.casos-editorial-meta,
+.caso-index { display: none; }
 @media (max-width: 900px) {
   .resultados-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .resultado-card:nth-child(n) { grid-column: span 1; }
+  /* Specificity must tie the desktop mosaic rules (0,3,0) so this later
+     override wins: without it, :nth-child(3):nth-last-child(2) made the
+     3rd and 4th cards span the full width on tablet instead of the
+     intended 2x2 grid. */
+  .resultados-bento .resultado-card:nth-child(n) { grid-column: span 1; }
 }
 @media (max-width: 560px) {
   /* Carrusel snap con peek: el bento pasa a fila deslizable horizontal.
@@ -844,6 +850,187 @@
     outline-offset: 2px;
   }
 }
+
+/* Desktop web only: Lenis-driven editorial gallery. Mobile/tablet keeps the
+   existing bento grid and snap carousel above. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .resultados.is-editorial {
+    padding: 0;
+    position: relative;
+  }
+  .resultados.is-editorial .casos-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    /* The overflowing track must NOT create a scrollable box: browsers can
+       programmatically scroll overflow:hidden ancestors (scrollIntoView on
+       focus/click), which would desync the visual track from the transform.
+       overflow:clip creates no scrolling box; hidden stays as fallback. */
+    overflow: hidden;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(1rem, 2.2vh, 1.75rem);
+    padding: 4.75rem 0 3.25rem;
+  }
+  .resultados.is-editorial .casos-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+  .resultados.is-editorial .casos-head .section-label { margin-bottom: 0.45rem; }
+  .resultados.is-editorial .casos-head .section-title {
+    margin: 0;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.05;
+  }
+  .resultados.is-editorial .casos-editorial-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding-bottom: 0.3rem;
+  }
+  .resultados.is-editorial .casos-counter {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--body-dim);
+  }
+  .resultados.is-editorial .casos-counter [data-casos-current] {
+    color: var(--crimson);
+    font-weight: 500;
+  }
+  .resultados.is-editorial .casos-progress {
+    width: clamp(140px, 18vw, 240px);
+    height: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .resultados.is-editorial .casos-progress-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--terracota);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  .resultados.is-editorial .resultados-bento.rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .resultados.is-editorial .resultados-bento {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: max-content;
+    gap: 2rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+    will-change: transform;
+  }
+  .resultados.is-editorial .resultado-card {
+    position: relative;
+    flex: 0 0 clamp(620px, 64vw, 920px);
+    height: clamp(340px, 56svh, 520px);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.75rem 1.75rem;
+    align-items: start;
+    margin-bottom: 0;
+  }
+  .resultados.is-editorial .resultado-card .resultado-header {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 0;
+    padding-right: 2.25rem;
+  }
+  .resultados.is-editorial .resultado-card .resultado-shot-link {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    margin-bottom: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-card);
+  }
+  .resultados.is-editorial .resultado-card .resultado-screenshot {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin-bottom: 0;
+    background: var(--bg-card);
+  }
+  .resultados.is-editorial .resultado-card .resultado-screenshot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .resultados.is-editorial .resultado-card .resultado-summary {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 0;
+    -webkit-line-clamp: 4;
+  }
+  .resultados.is-editorial .resultado-card .resultado-metricas {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .resultados.is-editorial .resultado-card .resultado-actions {
+    grid-column: 2;
+    grid-row: 4;
+    margin-top: 0;
+    padding-top: 0.75rem;
+  }
+  .resultados.is-editorial .caso-index {
+    display: block;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--terracota);
+  }
+  .resultados.is-editorial .casos-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 0;
+    position: absolute;
+    left: 50%;
+    bottom: 1.35rem;
+    transform: translateX(-50%);
+  }
+  .resultados.is-editorial .casos-dot {
+    width: 24px;
+    height: 3px;
+    border-radius: 0;
+    background: var(--border);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .resultados.is-editorial .casos-dot.is-active {
+    background: var(--terracota);
+  }
+  .resultados.is-editorial .casos-dot:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 3px;
+  }
+}
 .resultado-header {
   display: flex;
   align-items: center;
@@ -871,7 +1058,7 @@
 }
 .resultado-avatar.letter-avatar {
   background: var(--white);
-  color: #000000;
+  color: var(--ink);
   font-size: 1.8rem;
   font-family: var(--font-display);
   display: flex;
@@ -1269,6 +1456,36 @@
 .cta-final h2 {
   margin-bottom: var(--space-md);
 }
+/* Desktop web only: CTA final removed; brutalist brand signoff takes its place. */
+.brand-signoff { display: none; }
+@media (min-width: 901px) {
+  .cta-final { display: none; }
+  .brand-signoff {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: clamp(220px, 36vh, 420px);
+    padding: 0 clamp(1.25rem, 4vw, 4rem);
+    background: var(--charcoal);
+    color: var(--bg);
+    overflow: hidden;
+  }
+  .brand-signoff-word {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    /* Onest: "THE BRAND CREW" ≈ 8.34× the font size (incl. -0.055em tracking).
+       Content width is 92vw (100vw − 2×4vw padding), so 10.6vw keeps the word
+       inside the strip with room for the offset text-shadow. */
+    font-size: 10.6vw;
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0.055em 0.055em 0 var(--terracota);
+  }
+}
 .footer {
   position: relative;
   padding: 5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
@@ -1359,8 +1576,8 @@
 .marquee {
   display: flex;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--ink) 7%, var(--ink) 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, var(--ink) 7%, var(--ink) 93%, transparent 100%);
 }
 .marquee-track {
   display: flex;

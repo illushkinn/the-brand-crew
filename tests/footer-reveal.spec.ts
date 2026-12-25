@@ -52,4 +52,9 @@ test.describe('Footer stability', () => {
     expect(await cta.evaluate((el) => el.classList.contains('reveal'))).toBe(false);
     expect(await cta.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   });
+
+  test('mobile: the brand signoff strip is hidden (web-only iteration)', async ({ page }) => {
+    const signoff = page.locator('.brand-signoff');
+    await expect(signoff).toBeHidden();
+  });
 });

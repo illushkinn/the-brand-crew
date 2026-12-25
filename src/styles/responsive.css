@@ -730,6 +730,15 @@
     height: 40px;
   }
 }
+/* Móviles angostos (≤360px): el riel de redes a 1rem de gap llega hasta x=260
+   y el botón scroll-to-top (columna flotante derecha) arranca en x=244, lo que
+   tapaba la esquina del ícono de GitHub al fondo. Con 0.5rem el riel termina
+   en x=228 y queda despejado. */
+@media (max-width: 360px) {
+  .footer-social {
+    gap: 0.5rem;
+  }
+}
 /* Footer en monitores >15": el riel se ensancha apenas para aprovechar los
    márgenes extremos (marca a la izquierda y links a la derecha más al borde). */
 @media (min-width: 1680px) {

@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseStudies from '../components/CaseStudies.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
+import BrandSignoff from '../components/BrandSignoff.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import WhatsAppFloating from '../components/WhatsAppFloating.astro';
 import { DOMAIN } from '../lib/constants';
@@ -53,8 +54,7 @@ const schemas = [
 ];
 ---
 
-<BaseLayout lang="es" title={title} description={description} canonicalURL={canonicalURL} breadcrumb={breadcrumb}>
-  {schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)}></script>)}
+<BaseLayout lang="es" title={title} description={description} canonicalURL={canonicalURL} breadcrumb={breadcrumb} schemas={schemas}>
 
   <section class="legal-main mdp-hero">
     <span class="section-label mono text-terracota">Mar del Plata</span>
@@ -82,6 +82,7 @@ const schemas = [
   </section>
 
   <CTA lang="es" />
+  <BrandSignoff />
   <Footer lang="es" />
   <ScrollToTop lang="es" />
   <WhatsAppFloating lang="es" />

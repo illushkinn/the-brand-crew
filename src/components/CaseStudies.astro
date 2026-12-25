@@ -16,11 +16,18 @@ const viewSheet = t('caseStudies.viewSheet');
 ---
 
 <section class="section resultados reveal-stagger" id="casos" aria-label="Case Studies">
-  <span class="section-label mono text-terracota">{t('caseStudies.kicker')}</span>
-  <h2 class="section-title">{t('caseStudies.title1')} {t('caseStudies.title2')}.</h2>
-  <div class="resultados-bento rv">
+  <div class="casos-stage">
+    <div class="casos-head">
+      <span class="section-label mono text-terracota">{t('caseStudies.kicker')}</span>
+      <h2 class="section-title">{t('caseStudies.title1')} {t('caseStudies.title2')}.</h2>
+      <div class="casos-editorial-meta" aria-hidden="true">
+        <span class="casos-counter"><span data-casos-current>01</span> / {String(cases.length).padStart(2, '0')}</span>
+        <span class="casos-progress"><span class="casos-progress-bar" data-casos-progress></span></span>
+      </div>
+    </div>
+    <div class="resultados-bento rv">
     {
-      cases.map((c) => {
+      cases.map((c, i) => {
         const name = c.name;
         const tag = t(`caseStudies.${c.key}Tag`);
         const seeCase = t('caseStudies.seeCase');
@@ -29,6 +36,7 @@ const viewSheet = t('caseStudies.viewSheet');
           <article
             class:list={['glass-card', 'resultado-card', `case-${c.key}`]}
           >
+            <span class="caso-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <div class="resultado-header">
               <div class={`resultado-avatar${c.logo.kind === 'letter' ? ' letter-avatar' : c.logo.class ? ` ${c.logo.class}` : ''}`}>
                 {c.logo.kind === 'letter' ? (
@@ -92,49 +100,119 @@ const viewSheet = t('caseStudies.viewSheet');
         );
       })
     }
-  </div>
-  <div class="casos-dots" role="group" aria-label={lang === 'es' ? 'Seleccionar caso' : 'Select case'}>
-    {cases.map((_, i) => (
-      <button
-        class="casos-dot"
-        type="button"
-        aria-label={lang === 'es' ? `Ir al caso ${i + 1} de ${cases.length}` : `Go to case ${i + 1} of ${cases.length}`}
-        data-index={i}
-      ></button>
-    ))}
+    </div>
+    <div class="casos-dots" role="group" aria-label={lang === 'es' ? 'Seleccionar caso' : 'Select case'}>
+      {cases.map((_, i) => (
+        <button
+          class="casos-dot"
+          type="button"
+          aria-label={lang === 'es' ? `Ir al caso ${i + 1} de ${cases.length}` : `Go to case ${i + 1} of ${cases.length}`}
+          data-index={i}
+        ></button>
+      ))}
+    </div>
   </div>
 </section>
 
 <script is:inline>
   (() => {
-    const root = document.querySelector('.resultados-bento');
-    const dots = Array.from(document.querySelectorAll('.casos-dot'));
-    if (!root || !dots.length) return;
+    const section = document.getElementById('casos');
+    if (!section) return;
+    const stage = section.querySelector('.casos-stage');
+    const root = section.querySelector('.resultados-bento');
+    const dots = Array.from(section.querySelectorAll('.casos-dot'));
+    if (!stage || !root || !dots.length) return;
     const cards = Array.from(root.querySelectorAll('.resultado-card'));
+    const counter = section.querySelector('[data-casos-current]');
+    const progressBar = section.querySelector('[data-casos-progress]');
+    const desktopMq = window.matchMedia('(min-width: 901px)');
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const setActive = (i) => {
+    let editorial = null;
+    let maxTranslate = 0;
+    let activeDot = -1;
+    let mobileTicking = false;
+    let editorialTicking = false;
+    let resizeObserver = null;
+
+    const markDot = (i) => {
+      if (i === activeDot) return;
+      activeDot = i;
       dots.forEach((d, di) => {
         const on = di === i;
         d.classList.toggle('is-active', on);
         if (on) d.setAttribute('aria-current', 'true');
         else d.removeAttribute('aria-current');
       });
+      if (counter) counter.textContent = String(i + 1).padStart(2, '0');
     };
 
-    const clear = () => dots.forEach((d) => {
-      d.classList.remove('is-active');
-      d.removeAttribute('aria-current');
-    });
+    const clearDots = () => {
+      activeDot = -1;
+      dots.forEach((d) => {
+        d.classList.remove('is-active');
+        d.removeAttribute('aria-current');
+      });
+    };
 
-    let ticking = false;
-    const sync = () => {
-      if (ticking) return;
-      ticking = true;
+    // --- Editorial walkthrough (desktop web): vertical scroll drives the track ---
+    const updateEditorial = () => {
+      if (!editorial) return;
+      const rect = section.getBoundingClientRect();
+      const scrolled = Math.min(Math.max(-rect.top, 0), maxTranslate);
+      const progress = maxTranslate > 0 ? scrolled / maxTranslate : 0;
+      root.style.transform = `translate3d(${-scrolled}px, 0, 0)`;
+      if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+
+      const stageBox = stage.getBoundingClientRect();
+      const stageCenter = stageBox.left + stageBox.width / 2;
+      let idx = 0;
+      let best = Infinity;
+      cards.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        const dist = Math.abs(r.left + r.width / 2 - stageCenter);
+        if (dist < best) { best = dist; idx = i; }
+      });
+      markDot(idx);
+    };
+
+    const measureEditorial = () => {
+      if (!editorial) return;
+      maxTranslate = Math.max(0, Math.round(root.scrollWidth - stage.clientWidth));
+      const tail = Math.round(window.innerHeight * 0.12);
+      section.style.height = `${Math.round(stage.clientHeight + maxTranslate + tail)}px`;
+      updateEditorial();
+    };
+
+    const requestEditorialUpdate = () => {
+      if (!editorial || editorialTicking) return;
+      editorialTicking = true;
       requestAnimationFrame(() => {
-        // Fuera de carrusel (desktop/tablet) no hay posición que marcar.
+        editorialTicking = false;
+        updateEditorial();
+      });
+    };
+
+    const scrollToCard = (card, duration) => {
+      if (!editorial || !card) return;
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const target = Math.min(Math.max(cardCenter - stage.clientWidth / 2, 0), maxTranslate);
+      const top = section.getBoundingClientRect().top + window.scrollY + target;
+      const lenis = window.__tbcLenis;
+      if (lenis) lenis.scrollTo(top, { duration: duration ?? 0.8 });
+      else window.scrollTo({ top, behavior: 'smooth' });
+    };
+
+    // --- Mobile/tablet: untouched snap carousel behavior ---
+    const syncMobile = () => {
+      if (editorial || mobileTicking) return;
+      mobileTicking = true;
+      requestAnimationFrame(() => {
+        mobileTicking = false;
+        if (editorial) return;
+        // Fuera de carrusel (tablet) no hay posición que marcar.
         if (root.scrollWidth <= root.clientWidth + 1) {
-          clear();
-          ticking = false;
+          clearDots();
           return;
         }
         const rect = root.getBoundingClientRect();
@@ -146,20 +224,66 @@ const viewSheet = t('caseStudies.viewSheet');
           const d = Math.abs(r.left + r.width / 2 - center);
           if (d < best) { best = d; idx = i; }
         });
-        setActive(idx);
-        ticking = false;
+        markDot(idx);
       });
     };
 
-    root.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync, { passive: true });
-    sync();
+    const applyMode = () => {
+      const shouldEditorial = desktopMq.matches && !reducedMq.matches;
+      if (shouldEditorial === editorial) {
+        if (editorial) measureEditorial();
+        else syncMobile();
+        return;
+      }
+      editorial = shouldEditorial;
+      if (editorial) {
+        section.classList.add('is-editorial');
+        measureEditorial();
+        if ('ResizeObserver' in window) {
+          resizeObserver = new ResizeObserver(() => measureEditorial());
+          resizeObserver.observe(stage);
+          resizeObserver.observe(root);
+        }
+      } else {
+        section.classList.remove('is-editorial');
+        section.style.height = '';
+        root.style.transform = '';
+        if (progressBar) progressBar.style.transform = '';
+        if (resizeObserver) { resizeObserver.disconnect(); resizeObserver = null; }
+        activeDot = -1;
+        syncMobile();
+      }
+    };
+
+    root.addEventListener('scroll', syncMobile, { passive: true });
+    window.addEventListener('scroll', requestEditorialUpdate, { passive: true });
+    window.addEventListener('resize', () => { if (editorial) measureEditorial(); }, { passive: true });
 
     dots.forEach((d) => {
       d.addEventListener('click', () => {
         const card = cards[Number(d.dataset.index)];
-        if (card) card.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+        if (!card) return;
+        if (editorial) scrollToCard(card);
+        else card.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
       });
     });
+
+    root.addEventListener('focusin', (e) => {
+      if (!editorial || !(e.target instanceof Element)) return;
+      const card = e.target.closest('.resultado-card');
+      if (card) scrollToCard(card, 0.45);
+    });
+
+    desktopMq.addEventListener('change', applyMode);
+    reducedMq.addEventListener('change', applyMode);
+    applyMode();
+    window.addEventListener('load', () => { if (editorial) measureEditorial(); }, { once: true });
+
+    const cleanup = () => {
+      if (resizeObserver) resizeObserver.disconnect();
+      desktopMq.removeEventListener('change', applyMode);
+      reducedMq.removeEventListener('change', applyMode);
+    };
+    document.addEventListener('astro:before-swap', cleanup);
   })();
 </script>

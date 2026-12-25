@@ -63,6 +63,7 @@
   --z-nav: 1000;
   --z-skip: 1200;     /* skip-link siempre arriba */
   --white: #fff;
+  --ink: #000; /* texto sobre superficies blancas (cards de casos de Luisito) */
   --espuma: var(--oklch-espuma);  /* plates de CTA (espuma marina) */
   --bg: var(--oklch-bg-light);
   --bg-card: var(--oklch-bg-card);

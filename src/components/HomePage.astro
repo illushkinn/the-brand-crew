@@ -10,6 +10,7 @@ import Founders from './Founders.astro';
 import TechMarquee from './TechMarquee.astro';
 import CTA from './CTA.astro';
 import Footer from './Footer.astro';
+import BrandSignoff from './BrandSignoff.astro';
 import ScrollToTop from './ScrollToTop.astro';
 import WhatsAppFloating from './WhatsAppFloating.astro';
 
@@ -31,6 +32,7 @@ const { lang = 'es', canonicalURL } = Astro.props;
   </div>
   <CTA lang={lang} />
   <div id="lets-start-anchor" style="scroll-margin-top: 40vh;"></div>
+  <BrandSignoff />
   <Footer lang={lang} />
   <ScrollToTop lang={lang} />
   <WhatsAppFloating lang={lang} />

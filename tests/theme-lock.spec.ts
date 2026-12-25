@@ -207,7 +207,10 @@ test.describe('Dormant dark palette (Option B readiness)', () => {
     ).toBe(true);
   });
 
-  test('CTA section button foam on coral', async ({ page }) => {
+  test('CTA section button foam on coral (mobile: web hides the section)', async ({ page }) => {
+    // Desktop web replaces .cta-final with the brand signoff strip, so the
+    // button contract is pinned where the section still renders.
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/#contacto');
     await page.locator('.cta-btn').first().waitFor();
     await setDark(page);

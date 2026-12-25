@@ -15,6 +15,8 @@ interface Props {
   breadcrumb?: Array<{ name: string; url: string }>;
   /** Emit the home FAQPage schema (only where those questions are visible). */
   homeFaq?: boolean;
+  /** Page-specific JSON-LD schemas, emitted in <head> next to the base schemas. */
+  schemas?: Array<Record<string, unknown>>;
 }
 
 const lang = Astro.props.lang ?? defaultLang;
@@ -25,6 +27,7 @@ const {
   noindex = false,
   breadcrumb,
   homeFaq = false,
+  schemas = [],
 } = Astro.props;
 
 const canonicalURL = String(Astro.props.canonicalURL || new URL(Astro.url.pathname, DOMAIN));
@@ -242,6 +245,7 @@ const breadcrumbSchema =
   {breadcrumbSchema && (
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
   )}
+  {schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)}></script>)}
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://va.vercel-scripts.com">
