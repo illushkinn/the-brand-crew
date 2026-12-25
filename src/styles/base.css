@@ -17,34 +17,6 @@ html {
 body {
   overflow-x: clip;
 }
-/* Grid de carta náutica: dos lineales ortogonales. 100px de paso, 1px de
-   línea. Fija al viewport (no al documento): al scrollear no se mueve ni
-   re-antialiasa, así no parpadea (el desplazamiento subpíxel de líneas de
-   1px era el que producía el shimmering, sobre todo en mobile). La viñeta
-   (body::after) funde los bordes hacia el perla. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  /* Capa propia del compositor: evita re-rasterizar al scrollear. */
-  will-change: transform;
-  background:
-    repeating-linear-gradient(180deg,
-      var(--grid-line) 0px,
-      var(--grid-line) 1px,
-      transparent 1px,
-      transparent 100px
-    ),
-    repeating-linear-gradient(90deg,
-      var(--grid-line) 0px,
-      var(--grid-line) 1px,
-      transparent 1px,
-      transparent 100px
-    );
-}
-
 /* Viñeta fija al viewport. 100lvh: no cambia de tamaño (ni "salta")
    cuando la barra del navegador móvil aparece o se esconde. */
 body::after {
@@ -68,7 +40,6 @@ body::after {
 }
 
 
-/* Grid token-driven (--grid-line): abisal en claro, espuma tenue en dark */
 html::-webkit-scrollbar {
   width: 8px;
 }
@@ -97,14 +68,13 @@ body {
   color: var(--body);
   font-weight: 400;  /* Increased from 300 for WCAG AAA compliance */
   font-size: clamp(1rem, 1.5vw, 1.125rem);  /* Editorial: 16-18px base (was default 16px) */
-  position: relative;  /* contiene el grid (body::before, absolute) */
-  min-height: 100vh;   /* páginas cortas: el grid igual cubre la pantalla */
+  position: relative;
+  min-height: 100vh;   /* páginas cortas: el fondo cubre la pantalla */
   min-height: 100dvh;  /* sin saltos cuando aparece/oculta la barra móvil */
   width: 100%;
   min-width: 0;
   touch-action: manipulation;
 }
-/* Content sits above the grid layer */
 .page-content {
   position: relative;
   z-index: 10;

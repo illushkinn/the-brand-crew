@@ -138,8 +138,6 @@
   --card-border: oklch(0.42 0.08 200 / 0.28);  /* abisal: borde perla-verde */
   --nav-scrolled-bg: rgba(244, 249, 250, 0.82);
   --nav-scrolled-border: oklch(0.42 0.08 200 / 0.22);
-  /* Grid teñido abisal — la carta náutica del body::before. */
-  --grid-line: oklch(0.42 0.08 200 / 0.08);
   --vignette-mid: rgba(239, 245, 245, 0.5);   /* funde a perla en los bordes */
   --vignette-strong: rgba(239, 245, 245, 0.85);
   --vignette-edge: #eff5f5;
@@ -197,7 +195,6 @@
     --card-border: oklch(0.72 0.1 20 / 0.45);
     --nav-scrolled-bg: oklch(0.13 0.012 280 / 0.72);
     --nav-scrolled-border: oklch(0.64 0.17 20 / 0.35);
-    --grid-line: rgba(255, 255, 255, 0.055);
     --vignette-mid: color-mix(in srgb, var(--bg) 50%, transparent);
     --vignette-strong: color-mix(in srgb, var(--bg) 85%, transparent);
     --vignette-edge: var(--bg);
