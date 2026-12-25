@@ -32,6 +32,11 @@
   // --- Scroll-to-top click ---
   const handleScrollToTopClick = function() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lenis = window.__tbcLenis;
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 

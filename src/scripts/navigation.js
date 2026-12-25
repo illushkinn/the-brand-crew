@@ -19,6 +19,7 @@
   let scrollY = 0;
   function lockScroll() {
     scrollY = window.scrollY;
+    if (window.__tbcLenis) window.__tbcLenis.stop();
     document.body.style.position = 'fixed';
     document.body.style.top = '-' + scrollY + 'px';
     document.body.style.width = '100%';
@@ -31,6 +32,10 @@
     document.body.style.width = '';
     document.body.classList.remove('menu-open');
     window.scrollTo(0, scrollY);
+    if (window.__tbcLenis) {
+      window.__tbcLenis.scrollTo(scrollY, { immediate: true, force: true });
+      window.__tbcLenis.start();
+    }
   }
 
   /**
@@ -111,7 +116,13 @@
       if (href && href.startsWith('#')) {
         e.preventDefault();
         setTimeout(function() {
-          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+          const target = document.querySelector(href);
+          if (!target) return;
+          if (window.__tbcLenis) {
+            window.__tbcLenis.scrollTo(target, { duration: 0.9 });
+          } else {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
         }, 650);
       }
     };
