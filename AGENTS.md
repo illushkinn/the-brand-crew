@@ -62,4 +62,4 @@ Sitio estático de Astro 5 para thebrandcrew.lat (diseño y desarrollo web para 
 
 - Conventional Commits: `type(scope): descripción` (por ejemplo `feat(casos): ...`, `style(cards): ...`). Sin atribución AI ni trailers `Co-Authored-By`.
 - Mantener diffs acotados: sin reformateos ni renombres fuera de la tarea.
-- No tocar `brand-guidelines.html`, los assets de `public/` ni `README.md` salvo que la tarea lo requiera.
+- No tocar los assets de `public/` ni `README.md` salvo que la tarea lo requiera.

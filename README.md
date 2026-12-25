@@ -67,14 +67,13 @@ src/
 │   ├── calendly.ts       # Firma y mapeo del webhook de Calendly
 │   └── odoo.ts           # Cliente JSON-RPC para crear leads en Odoo
 ├── pages/                # Rutas en español (ver abajo)
-├── scripts/              # JS vanilla en IIFE: faq, navigation, reveal, scroll
+├── scripts/              # JS vanilla en IIFE: faq, navigation, reveal, scroll, smooth-scroll
 └── styles/               # CSS Atomic Design (7 archivos)
 tests/                    # Specs E2E de Playwright
 templates/                # Plantillas de contrato y NDA + datos de ejemplo
 scripts/
 └── new-contract.mjs      # Generador de contratos sin dependencias (Node 20+)
 public/                   # favicon, fuentes, assets, robots.txt, sitemap.xml, llms.txt
-brand-guidelines.html     # Guía de marca
 ```
 
 ### Rutas
