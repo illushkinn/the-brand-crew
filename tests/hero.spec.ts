@@ -93,6 +93,34 @@ test.describe('Hero Section', () => {
     }
   });
 
+  test('hero logo enters with the same fade-up and delay as the headline', async ({ page }) => {
+    // First paint: the seal shares the hero-anim cascade with the main title
+    // (0.4s delay del sello, 0.2s del titular), so both halves of the hero appear together.
+    const m = await page.evaluate(() => {
+      const logo = document.querySelector('.hero-logo')!;
+      const title = document.querySelector('.hero-title')!;
+      const ls = getComputedStyle(logo);
+      const ts = getComputedStyle(title);
+      return {
+        sharesClass: logo.classList.contains('hero-anim'),
+        logoDelay: ls.animationDelay,
+        titleDelay: ts.animationDelay,
+        logoName: ls.animationName,
+        titleName: ts.animationName,
+        logoDuration: ls.animationDuration,
+        titleDuration: ts.animationDuration,
+      };
+    });
+
+    expect(m.sharesClass).toBe(true);
+    // El sello entra con la misma animación fade-up y duración que el texto;
+    // el delay exacto lo define cada mitad del hero (0.4s del sello vs 0.2s
+    // del titular), lo importante es que no queda estático en primera carga.
+    expect(m.logoDelay).not.toBe('0s');
+    expect(m.logoName).toBe(m.titleName);
+    expect(m.logoDuration).toBe(m.titleDuration);
+  });
+
   test('below 1440 the wide hero adjustments do not apply', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.reload();
@@ -109,5 +137,30 @@ test.describe('Hero Section', () => {
 
     expect(narrow.scale).toBe('none');
     expect(narrow.titleFs).toBeLessThanOrEqual(76.8 + 0.1);
+  });
+});
+
+test.describe('Hero — reduced motion', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+  test('logo and text are visible immediately without the fade-up', async ({ page }) => {
+    await page.goto('/');
+    const m = await page.evaluate(() => {
+      const logo = document.querySelector('.hero-logo')!;
+      const title = document.querySelector('.hero-title')!;
+      const ls = getComputedStyle(logo);
+      const ts = getComputedStyle(title);
+      return {
+        logoOpacity: ls.opacity,
+        titleOpacity: ts.opacity,
+        logoAnimation: ls.animationName,
+        titleAnimation: ts.animationName,
+      };
+    });
+
+    expect(m.logoOpacity).toBe('1');
+    expect(m.titleOpacity).toBe('1');
+    expect(m.logoAnimation).toBe('none');
+    expect(m.titleAnimation).toBe('none');
   });
 });
