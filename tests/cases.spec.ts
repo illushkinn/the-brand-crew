@@ -53,6 +53,14 @@ test.describe('Cases — desktop editorial walkthrough (web only)', () => {
     await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
   });
 
+  test('case cover frames have a slight internal inset', async ({ page }) => {
+    const covers = page.locator('.resultado-shot-link');
+    await expect(covers).toHaveCount(4);
+    for (const cover of await covers.all()) {
+      await expect(cover).toHaveCSS('padding', '12px');
+    }
+  });
+
   test('vertical scroll drives the horizontal track 1:1', async ({ page }) => {
     const geo = await page.evaluate(() => {
       const s = document.getElementById('casos')!;

@@ -787,8 +787,9 @@
    Se usa outline para no desplazar el layout; el radio coincide con el
    screenshot para que el marco fite a la imagen. */
 .resultado-shot-link {
-  outline: 3px solid var(--crimson);
-  outline-offset: -3px;
+  padding: 0.75rem;
+  outline: 1px solid var(--crimson);
+  outline-offset: -1px;
   border-radius: var(--radius-sm);
 }
 .resultado-shot-link:hover {
