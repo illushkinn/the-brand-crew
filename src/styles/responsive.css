@@ -190,7 +190,8 @@
     justify-content: flex-start;
   }
   .hero-actions .btn-lg {
-    padding: 1.25rem 3rem;
+    width: fit-content;
+    padding: 1.25rem 1.5rem;
     font-size: 1.4rem;
   }
   .hero-b2b-tags {
