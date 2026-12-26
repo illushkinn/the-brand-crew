@@ -783,17 +783,12 @@
   display: block;
   border-radius: var(--radius-sm);
 }
-/* Marco unificado para todas las portadas de caso (evita look wireframe).
-   Se usa outline para no desplazar el layout; el radio coincide con el
-   screenshot para que el marco fite a la imagen. */
+/* Separación interna de las portadas de caso sin marco visible. */
 .resultado-shot-link {
   padding: 0.75rem;
-  outline: 1px solid var(--crimson);
-  outline-offset: -1px;
   border-radius: var(--radius-sm);
 }
 .resultado-shot-link:hover {
-  outline-color: var(--crimson-hover);
   filter: brightness(1.05);
 }
 .resultado-detail-link:focus-visible,
