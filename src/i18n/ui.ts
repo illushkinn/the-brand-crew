@@ -114,7 +114,7 @@ export const dictionaries = {
       featureLockedHint: 'Se desbloquea en {plan}',
       proTitle: 'Kit 02',
       proPrice: '790.000',
-      proTagline: 'Para que te encuentren en Google y te elijan.',
+      proTagline: 'Identidad de marca completa, SEO avanzado y presencia digital.',
       metaTitle: 'Precios de web, marca y contenido | The Brand Crew',
       metaDescription: 'Precios claros desde $390.000: web, marca y contenido. Prototipo en 48 hs, 50% al aprobarlo y 50% a la entrega. Hosting del primer año y factura incluidos.',
       planCta: 'Elegir plan',
