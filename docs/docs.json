@@ -8,7 +8,7 @@
     "groups": [
       {
         "group": "Agencia",
-        "pages": ["index"]
+        "pages": ["index", "precios", "casos", "contacto", "stack"]
       }
     ]
   }
