@@ -35,7 +35,7 @@ export const dictionaries = {
       tag: 'Diseño · Desarrollo · Branding'
     },
     caseStudies: {
-      kicker: 'Casos',
+      kicker: '.Casos',
       seeCase: 'Ver caso',
       // Luisito
       luisitoTag: 'Rotisería · Mar del Plata',
