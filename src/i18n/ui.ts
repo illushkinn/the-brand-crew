@@ -36,8 +36,6 @@ export const dictionaries = {
     },
     caseStudies: {
       kicker: 'Casos',
-      title1: 'Nuestro',
-      title2: 'trabajo.',
       seeCase: 'Ver caso',
       // Luisito
       luisitoTag: 'Rotisería · Mar del Plata',
@@ -121,8 +119,6 @@ export const dictionaries = {
       planTapHint: 'Tocá para ver en detalle',
       planCtaMessage: 'Hola 👋, me interesa el plan {plan}.',
       planRefLabel: 'ref',
-      planSplitText: '2 pagos de ${amount}',
-      planSplitDetail: '50% al aprobar el prototipo · 50% a la entrega',
       planFootnote: 'Dominio + hosting 1° año + factura incluida · Solo 3 proyectos por mes',
       planGrowthText: '¿Buscás acompañamiento mensual?',
       planGrowthLink: 'Socio de crecimiento desde $490.000/mes',
@@ -179,7 +175,7 @@ export const dictionaries = {
       q2: '¿Por qué es importante aparecer en Google?',
       a2: 'Cuando buscan lo que vendés, Google muestra pocos resultados. Si no aparecés, para esa persona no existís. Es estar donde tu cliente ya está buscando.',
       q3: '¿Cuánto sale y cómo se paga?',
-      a3: 'Desde $390.000, en 2 pagos: 50% al aprobar el prototipo y 50% a la entrega. Incluye dominio y hosting del primer año, y factura.',
+      a3: 'Desde $390.000. Incluye dominio y hosting del primer año, y factura.',
       q4: '¿Cuánto tarda y qué necesito?',
       a4: 'Una web simple está online en 7 días. Sólo necesitamos que nos cuentes qué vendés y a quién; logo, fotos y textos los resolvemos nosotros.',
       q5: '¿Qué incluye el soporte?',

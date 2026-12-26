@@ -1,22 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatPrice, parsePrice, splitPrice } from './pricing';
-
-describe('splitPrice', () => {
-  it('splits every current plan price into two equal payments', () => {
-    expect(splitPrice('300')).toEqual({ total: 300, half: 150, halfLabel: '150' });
-    expect(splitPrice('700').halfLabel).toBe('350');
-    expect(splitPrice('1.500').halfLabel).toBe('750');
-  });
-
-  it('accepts the EN thousands separator', () => {
-    expect(splitPrice('1,500').total).toBe(1500);
-    expect(splitPrice('1,500').halfLabel).toBe('750');
-  });
-
-  it('rejects odd prices instead of rounding silently', () => {
-    expect(() => splitPrice('301')).toThrow(/split evenly/);
-  });
-});
+import { formatPrice, parsePrice } from './pricing';
 
 describe('parsePrice', () => {
   it('ignores currency noise', () => {

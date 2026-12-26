@@ -5,7 +5,6 @@ import { dictionaries } from '../i18n/ui';
 import Icon from './Icon.astro';
 import { getWhatsAppLink } from '../lib/whatsapp';
 import { getGrowthPartnerLink } from '../lib/routing';
-import { splitPrice } from '../lib/pricing';
 import { FEATURE_TIERS } from '../lib/plans';
 
 interface Props {
@@ -29,7 +28,6 @@ const plans = [
   {
     plans.map((plan, i) => {
       const message = p.planCtaMessage.replace('{plan}', plan.name);
-      const split = splitPrice(plan.price);
       return (
         <article class:list={['plan-card', { 'is-star': i === STAR_INDEX }]}>
           <div class="plan-card-top">
@@ -59,10 +57,6 @@ const plans = [
               })
             }
           </ul>
-          <p class="plan-payment">
-            <span class="plan-payment-amount">{p.planSplitText.replace('{amount}', split.halfLabel)}</span>
-            <span class="plan-payment-detail">{p.planSplitDetail}</span>
-          </p>
           <a
             href={getWhatsAppLink(lang, message)}
             class="plan-cta"

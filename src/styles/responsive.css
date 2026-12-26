@@ -729,15 +729,6 @@
     width: 40px;
     height: 40px;
   }
-  /* Acercar los links legales al botón scroll-to-top (borde derecho
-     de la pantalla) en pantallas de 14" y más. El footer ya tiene
-     position: relative, así que el nav se ancla a su esquina inferior
-     derecha sin salir del flujo en móviles/tablet. */
-  .footer-nav {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-  }
 }
 /* Móviles angostos (≤360px): el riel de redes a 1rem de gap llega hasta x=260
    y el botón scroll-to-top (columna flotante derecha) arranca en x=244, lo que

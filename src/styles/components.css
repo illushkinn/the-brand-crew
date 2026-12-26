@@ -706,17 +706,25 @@
   min-width: 0;
   padding: 1.5rem;
   margin-bottom: 0;
-  /* Interior blanco en todas las cards de casos. */
-  background: var(--white);
+  /* Interior plateado claro en todas las cards de casos (paleta marina AB). */
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--oklch-bg-light) 92%, var(--oklch-charcoal) 3%) 0%,
+    var(--oklch-bg-card) 100%
+  );
 }
 /* Con 4 casos, la segunda fila queda pareja (2x2). */
 .resultado-card:nth-child(3):nth-last-child(2),
 .resultado-card:nth-child(4):nth-last-child(1) {
   grid-column: span 3;
 }
-/* Caso Luisito: fondo blanco y texto negro. */
+/* Caso Luisito: fondo plateado y texto tinta abisal. */
 .resultado-card.case-luisito {
-  background: var(--white);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--oklch-bg-light) 92%, var(--oklch-charcoal) 3%) 0%,
+    var(--oklch-bg-card) 100%
+  );
   color: var(--ink);
 }
 .resultado-card.case-luisito .resultado-tag,
@@ -1530,14 +1538,23 @@
   align-items: flex-start;
   gap: 1.1rem;
 }
-/* URLs en columna vertical contra el margen derecho. */
-.footer-nav {
-  grid-area: nav;
-  justify-self: end;
+/* Enlaces legales (privacidad / términos) arriba del copyright, dentro de la columna de marca. */
+.footer-legal {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.65rem;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+.footer-legal .footer-link {
+  font-size: 0.75rem;
+  color: var(--body-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-legal .footer-link:hover {
+  color: var(--crimson);
+  text-decoration: underline;
 }
 .footer-link {
   color: var(--body-dim);
