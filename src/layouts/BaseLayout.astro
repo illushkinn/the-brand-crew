@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import KineticBackground from '../components/KineticBackground.astro';
+import GranularBackground from '../components/GranularBackground.astro';
 import { type Lang, localeMap, dictionaries, defaultLang, getTranslation } from '../i18n/ui';
 import { WHATSAPP_NUMBER, DOMAIN, CUIT, CONTACT_EMAIL, LEGAL_ADDRESS } from '../lib/constants';
 
@@ -274,6 +275,7 @@ const breadcrumbSchema =
 </head>
 <body>
   <KineticBackground />
+  <GranularBackground />
   <a href="#main-content" class="skip-link">{lang === 'es' ? 'Ir al contenido' : 'Skip to main content'}</a>
   <Navbar lang={lang} />
   <MobileMenu lang={lang} />

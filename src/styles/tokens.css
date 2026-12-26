@@ -14,6 +14,14 @@
     var(--oklch-bg-card) 100%
   );
 
+  /* Fondo granulado tipo arena/polvo (capa sobre el plateado).
+     Partículas muy tenues de la paleta marina AB: tinta abisal, verde
+     abisal y terracota, con baja opacidad para no romper el contraste
+     del tema claro. El movimiento es lento y orgánico. */
+  --bg-granular-color-1: color-mix(in oklch, var(--oklch-charcoal) 12%, transparent);
+  --bg-granular-color-2: color-mix(in oklch, var(--oklch-crimson) 10%, transparent);
+  --bg-granular-color-3: color-mix(in oklch, var(--oklch-verde) 11%, transparent);
+
   /* Neutrales marinos (frío, azul-verde) */
   --oklch-charcoal: oklch(0.22 0.02 240);  /* tinta abisal (15.7:1 sobre perla) */
   --oklch-charcoal-hover: oklch(0.16 0.025 240);
