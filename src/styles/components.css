@@ -880,6 +880,9 @@
   color: var(--headline);
   margin-bottom: 1.5rem;
   display: block;
+  /* El "main text Casos" va en minúscula salvo la C mayúscula:
+     .section-label tiene text-transform: uppercase, hay que neutralizarlo. */
+  text-transform: none;
 }
 
 /* Desktop web only: Lenis-driven editorial gallery. Mobile/tablet keeps the

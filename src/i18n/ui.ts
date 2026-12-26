@@ -20,10 +20,10 @@ export const hreflangMap: Record<Lang, string> = {
 export const dictionaries = {
   es: {
     nav: {
-      cases: 'Casos',
-      pricing: 'Precios',
-      faq: 'FAQ',
-      about: 'Nosotros',
+      cases: 'casos',
+      pricing: 'planes',
+      faq: 'preguntas',
+      about: 'nosotros',
       menu: 'Menú',
       close: 'Cerrar',
     },
@@ -89,7 +89,7 @@ export const dictionaries = {
       ecopandaBuild3: 'Catálogo pendiente (bloquea el V1 real)',
     },
     pricing: {
-      title1: 'Precios',
+      title1: 'Planes',
       backToHome: '← Volver al inicio',
       // Kit 1 — Diseño web
       starterTitle: 'Kit 01',
