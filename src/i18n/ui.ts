@@ -20,10 +20,10 @@ export const hreflangMap: Record<Lang, string> = {
 export const dictionaries = {
   es: {
     nav: {
-      cases: 'casos',
-      pricing: 'planes',
-      faq: 'preguntas',
-      about: 'nosotros',
+      cases: 'Casos',
+      pricing: 'Planes',
+      faq: 'Preguntas',
+      about: 'Nosotros',
       menu: 'Menú',
       close: 'Cerrar',
     },
@@ -32,7 +32,7 @@ export const dictionaries = {
       headline3: 'que garpan',
       sub: 'Para negocios que laburan.',
       cta: 'Agendar una llamada',
-      tag: 'Diseño · Desarrollo · Estrategia para marcas'
+      tag: 'Diseño · Desarrollo · Branding'
     },
     caseStudies: {
       kicker: 'Casos',
@@ -102,7 +102,7 @@ export const dictionaries = {
         'Identidad tipográfica',
         'Identidad verbal + SEO coherente',
         'Ficha de Google',
-        'Branding completo',
+        'Branding completo + estrategia',
         'Brand Book + guía de marca',
         'Soporte 12 meses',
         'Web multi-sección',
