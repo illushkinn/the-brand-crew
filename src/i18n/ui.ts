@@ -32,7 +32,7 @@ export const dictionaries = {
       headline3: 'que garpan',
       sub: 'Para negocios que laburan.',
       cta: 'Agendar una llamada',
-      tag: 'Diseño · Desarrollo · Estrategia de marca'
+      tag: 'Diseño · Desarrollo · Estrategia para marcas'
     },
     caseStudies: {
       kicker: 'Casos',
