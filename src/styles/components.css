@@ -1615,6 +1615,10 @@
   border-radius: 50%;
   background: var(--crimson);
 }
+/* Sin punto separador después del último ítem de cada copia del grupo. */
+.marquee-item:last-child::after {
+  content: none;
+}
 @keyframes tech-marquee {
   to {
     transform: translateX(-50%);

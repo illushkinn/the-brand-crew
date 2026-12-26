@@ -1,0 +1,14 @@
+---
+// KineticBackground.astro — fondo animado suave.
+// Mobile (≤900px): CSS-only wash animado (src/styles/kinetic.css).
+// Web (>900px): Canvas 2D ligero con metaballs (src/scripts/kinetic.js).
+// Respeta prefers-reduced-motion y no interfiere con clicks/scroll.
+---
+
+<div class="kinetic-bg" aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<style is:global>
+  @import '../styles/kinetic.css';
+</style>
