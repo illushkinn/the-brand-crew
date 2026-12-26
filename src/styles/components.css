@@ -783,20 +783,16 @@
   display: block;
   border-radius: var(--radius-sm);
 }
-/* Marco distintivo por portada de caso (evita look wireframe). */
-.resultado-shot-link.case-luisito {
-  border: 3px solid var(--terracota);
-}
-.resultado-shot-link.case-hoco {
-  border: 3px solid var(--crimson);
-}
-.resultado-shot-link.case-mt-proyecto {
-  border: 3px solid var(--verde);
-}
-.resultado-shot-link.case-ecopanda {
-  border: 3px solid var(--lavender);
+/* Marco unificado para todas las portadas de caso (evita look wireframe).
+   Se usa outline para no desplazar el layout; el radio coincide con el
+   screenshot para que el marco fite a la imagen. */
+.resultado-shot-link {
+  outline: 3px solid var(--crimson);
+  outline-offset: -3px;
+  border-radius: var(--radius-sm);
 }
 .resultado-shot-link:hover {
+  outline-color: var(--crimson-hover);
   filter: brightness(1.05);
 }
 .resultado-detail-link:focus-visible,
