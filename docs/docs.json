@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "The Brand Crew",
+  "colors": {
+    "primary": "#005a5e"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Agencia",
+        "pages": ["index"]
+      }
+    ]
+  }
+}
