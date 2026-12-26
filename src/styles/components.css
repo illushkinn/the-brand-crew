@@ -783,6 +783,22 @@
   display: block;
   border-radius: var(--radius-sm);
 }
+/* Marco distintivo por portada de caso (evita look wireframe). */
+.resultado-shot-link.case-luisito {
+  border: 3px solid var(--terracota);
+}
+.resultado-shot-link.case-hoco {
+  border: 3px solid var(--crimson);
+}
+.resultado-shot-link.case-mt-proyecto {
+  border: 3px solid var(--verde);
+}
+.resultado-shot-link.case-ecopanda {
+  border: 3px solid var(--lavender);
+}
+.resultado-shot-link:hover {
+  filter: brightness(1.05);
+}
 .resultado-detail-link:focus-visible,
 .resultado-shot-link:focus-visible,
 .resultado-sheet-link:focus-visible {

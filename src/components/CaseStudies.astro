@@ -52,7 +52,7 @@ const viewSheet = t('caseStudies.viewSheet');
               </div>
             </div>
             {c.screenshot && (
-              <a class="resultado-shot-link" href={detailHref} aria-label={`${viewSheet}: ${name}`}>
+              <a class:list={['resultado-shot-link', `case-${c.key}`]} href={detailHref} aria-label={`${viewSheet}: ${name}`}>
                 <span class="resultado-screenshot">
                   <img
                     src={c.screenshot}
