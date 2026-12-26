@@ -71,6 +71,7 @@ body {
      body claro ≥230). Contrastes: tinta abisal 15.7:1 AAA sobre el perla
      del wash máximo. */
   background:
+    var(--bg-plateado),
     radial-gradient(ellipse 90% 60% at 5% 10%, oklch(0.42 0.08 200 / 0.10) 0%, transparent 60%),
     radial-gradient(ellipse 70% 80% at 90% 85%, oklch(0.62 0.16 30 / 0.08) 0%, transparent 50%),
     var(--bg);

@@ -5,6 +5,15 @@
   --oklch-bg-light: oklch(0.965 0.006 210);  /* gris perla #eff5f5 — 'mar de la plata', no blanco puro */
   --oklch-bg-card: oklch(0.94 0.008 210);   /* perla más profunda para cards */
 
+  /* Fondo plateado claro degradado (Opción C: capa sobre el perla).
+     Inspiración kocoro.co: plateado muy claro con matices fríos de la
+     paleta marina AB. Sutil, sin romper el contraste del tema claro. */
+  --bg-plateado: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--oklch-bg-light) 92%, var(--oklch-charcoal) 3%) 0%,
+    var(--oklch-bg-card) 100%
+  );
+
   /* Neutrales marinos (frío, azul-verde) */
   --oklch-charcoal: oklch(0.22 0.02 240);  /* tinta abisal (15.7:1 sobre perla) */
   --oklch-charcoal-hover: oklch(0.16 0.025 240);
