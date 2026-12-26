@@ -29,3 +29,7 @@ AUDIT-REPORT.md
 
 # Sensitive business docs — never in repo
 business/
+
+# OpenCode global config (not part of the site repo)
+opencode.json
+opencode.jsonc

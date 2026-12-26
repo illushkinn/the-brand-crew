@@ -30,14 +30,14 @@ export const dictionaries = {
     hero: {
       headline2: 'Páginas web',
       headline3: 'que garpan',
-      sub: 'Para negocios que laburan.',
+      sub: 'Para negocios que laburan y necesitan una web que venda.',
       cta: 'Contacto',
-      tag: 'Diseño · Desarrollo · Branding'
+      tag: 'Diseño · Desarrollo · Estrategia de marca'
     },
     caseStudies: {
       kicker: 'Casos',
-      title1: 'Lo que',
-      title2: 'hacemos',
+      title1: 'Nuestro',
+      title2: 'trabajo.',
       seeCase: 'Ver caso',
       // Luisito
       luisitoTag: 'Rotisería · Mar del Plata',
