@@ -1066,7 +1066,6 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.25rem;
 }
 .resultado-avatar {
   width: 48px;
@@ -1148,7 +1147,6 @@
 .resultado-screenshot {
   display: block;
   aspect-ratio: 600 / 280;
-  margin-bottom: 1.25rem;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--bg-card);
