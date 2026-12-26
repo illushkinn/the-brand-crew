@@ -851,6 +851,14 @@
   }
 }
 
+/* Kicker más protagónico en la sección de casos (desktop y mobile). */
+.casos-kicker {
+  font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  margin-bottom: 0.75rem;
+}
+
 /* Desktop web only: Lenis-driven editorial gallery. Mobile/tablet keeps the
    existing bento grid and snap carousel above. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
