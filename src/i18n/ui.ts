@@ -30,8 +30,8 @@ export const dictionaries = {
     hero: {
       headline2: 'Páginas web',
       headline3: 'que garpan',
-      sub: 'Para negocios que laburan y necesitan una web que venda.',
-      cta: 'Contacto',
+      sub: 'Para negocios que laburan.',
+      cta: 'Agendar una llamada',
       tag: 'Diseño · Desarrollo · Estrategia de marca'
     },
     caseStudies: {

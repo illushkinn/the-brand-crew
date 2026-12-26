@@ -7,5 +7,4 @@ export const techStack: readonly string[] = [
   'Dirección de arte',
   'Claude',
   'GPT',
-  'Gemini',
 ];
