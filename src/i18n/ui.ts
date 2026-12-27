@@ -179,7 +179,7 @@ export const dictionaries = {
       q4: '¿Necesito tener logo, fotos y textos listos antes de empezar?',
       a4: 'No. Los resolvemos nosotros; si ya tenés marca, la integramos.',
       q5: '¿Cuánto tarda y qué necesito?',
-      a5: 'Una web simple está online en 7 días. Solo contanos qué vendés y a quién.',
+      a5: 'Tu website está online en 7 días. Solo contanos qué vendés y a quién.',
       q6: '¿Qué incluye el soporte?',
       a6: '12 meses de ajustes, consultas y mantenimiento. Lo nuevo va en el plan mensual.',
       q7: '¿Qué pasa después de entregar la web?',
