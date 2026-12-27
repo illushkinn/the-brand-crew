@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const WHATSAPP_BASE = 'https://wa.me/5492236682452';
-const ES_MESSAGE = 'Hola, vi su sitio y quiero saber más sobre sus servicios.';
+const ES_CONFETTI_MESSAGE = '🎉 Hola, vi su sitio y quiero saber más sobre sus servicios.';
 
 function textFromHref(href: string | null): string | null {
   if (!href) return null;
@@ -9,17 +9,17 @@ function textFromHref(href: string | null): string | null {
 }
 
 test.describe('WhatsApp floating button', () => {
-  test('ES: visible, default message and composited ring animation', async ({ page }) => {
+  test('ES: hidden in the hero, confetti message, appears at 75% scroll', async ({ page }) => {
     await page.goto('/');
     const button = page.locator('.whatsapp-floating');
 
-    await expect(button).toBeVisible();
-    await expect(button).toHaveCSS('opacity', '1');
+    // Hidden at the top (first viewport / hero).
+    await expect(button).toHaveClass(/is-hidden/);
 
     const href = await button.getAttribute('href');
     expect(href).not.toBeNull();
     expect(href!.startsWith(`${WHATSAPP_BASE}?text=`)).toBe(true);
-    expect(textFromHref(href)).toBe(ES_MESSAGE);
+    expect(textFromHref(href)).toBe(ES_CONFETTI_MESSAGE);
 
     // Performance guard: no box-shadow pulse. The float-in stays on the
     // button; the pulse is a composited transform/opacity ring on ::after.
@@ -41,6 +41,15 @@ test.describe('WhatsApp floating button', () => {
       return rect.right + rect.width * 0.25 <= window.innerWidth;
     });
     expect(fitsHorizontally).toBe(true);
+
+    // Appears once the scroll reaches the 3/4 point of the page.
+    await page.evaluate(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: Math.max(0, max * 0.75), behavior: 'instant' });
+    });
+    await expect(button).not.toHaveClass(/is-hidden/, { timeout: 3000 });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveCSS('opacity', '1');
   });
 
   test('ring stays hidden during the wa-ring delay', async ({ page }) => {
@@ -103,6 +112,13 @@ test.describe('WhatsApp floating button', () => {
         () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
       );
       expect(reducedMotion).toBe(true);
+
+      // The FAB is hidden in the hero; move past the 75% scroll point.
+      await page.evaluate(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({ top: Math.max(0, max * 0.75), behavior: 'instant' });
+      });
+      await expect(button).not.toHaveClass(/is-hidden/, { timeout: 3000 });
 
       await expect(button).toBeVisible();
       await expect(button).toHaveCSS('opacity', '1');

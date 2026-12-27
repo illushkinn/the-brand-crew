@@ -642,9 +642,6 @@
    caja `.hero-content` pasa a shrink-to-fit y la grilla con justify-self
    auto la centra en su pista. Anclar a la izquierda + llenar el track. */
 @media (max-width: 767.98px) {
-  .hero-split {
-    position: relative;  /* ancla el tag absoluto al split, no al viewport */
-  }
   .hero-split > .hero-content {
     justify-self: stretch;
     width: 100%;
@@ -652,21 +649,16 @@
     margin-inline: 0;
     text-align: left;
     translate: none;
-    padding-top: 4rem;  /* deja aire para el tag y el menú */
+    position: relative;  /* ancla el tag absoluto al hero-content */
+    padding-top: 3.5rem;  /* empuja el contenido debajo del tag, deja aire para el menú */
   }
-  /* Tag del hero pegado arriba a la altura del botón menú en mobile.
-     Vive fuera del flujo de .hero-content para no tapar el título. */
-  .hero-tag-wrap {
+  /* Tag del hero pegado arriba, a la altura del botón menú en mobile. */
+  .hero-split > .hero-content .tag-b2b {
     position: absolute;
     top: 1rem;
     left: 0.75rem;
+    margin: 0;
     z-index: 2;
-  }
-  .hero-tag-wrap .tag-b2b {
-    margin: 0;
-  }
-  .hero-tag-wrap .tag-b2b {
-    margin: 0;
   }
 }
 

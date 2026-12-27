@@ -13,7 +13,7 @@ const label = lang === 'es' ? 'Contactar por WhatsApp 🎉' : 'Contact via Whats
   href={waLinkConfetti}
   target="_blank"
   rel="noopener noreferrer"
-  class="whatsapp-floating"
+  class="whatsapp-floating is-hidden"
   aria-label={label}
   title={label}
 >
@@ -23,15 +23,18 @@ const label = lang === 'es' ? 'Contactar por WhatsApp 🎉' : 'Contact via Whats
 </a>
 
 <script>
-  // Aparece al 75% de scroll: el usuario ya vio el contenido y el botón
-  // se muestra como un último empujón con confeti.
+  // Aparece al llegar a las 3/4 partes del recorrido (75% de scroll):
+  // en la primera vista (hero) queda oculto.
   const fab = document.querySelector('.whatsapp-floating');
   if (fab) {
-    const observer = new IntersectionObserver(
-      ([entry]) => fab.classList.toggle('is-hidden', entry.isIntersecting),
-      { root: null, rootMargin: '0px', threshold: 0.75 }
-    );
-    observer.observe(document.documentElement);
+    const updateVisibility = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+      fab.classList.toggle('is-hidden', progress < 0.75);
+    };
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility);
+    updateVisibility();
   }
 </script>
 
@@ -97,7 +100,7 @@ const label = lang === 'es' ? 'Contactar por WhatsApp 🎉' : 'Contact via Whats
     transform: scale(0.95);
   }
 
-  /* Con el footer a la vista. Sin !important (bloquea el fundido); como
+  /* Oculta el FAB hasta el 75% del recorrido (3/4 partes). Sin !important (bloquea el fundido); como
      wa-float-in ya no anima opacity no hay conflicto. No se toca
      animation/transform: si se remueve wa-float-in rearranca al volver. */
   .whatsapp-floating.is-hidden {
