@@ -1,16 +1,16 @@
 ---
 // WhatsAppFloating.astro - Floating WhatsApp button
 import type { Lang } from '../i18n/ui';
-import { getWhatsAppLink } from '../lib/whatsapp';
+import { getWhatsAppLink, MESSAGES_CONFETTI } from '../lib/whatsapp';
 
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
-const waLink = getWhatsAppLink(lang);
-const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
+const waLinkConfetti = getWhatsAppLink(lang, MESSAGES_CONFETTI.es);
+const label = lang === 'es' ? 'Contactar por WhatsApp 🎉' : 'Contact via WhatsApp 🎉';
 ---
 
 <a
-  href={waLink}
+  href={waLinkConfetti}
   target="_blank"
   rel="noopener noreferrer"
   class="whatsapp-floating"
@@ -23,16 +23,15 @@ const label = lang === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp';
 </a>
 
 <script>
-  // Con el footer a la vista el FAB se aparta: ahí ya hay navegación propia y
-  // el botón tapaba el final de los links legales.
+  // Aparece al 75% de scroll: el usuario ya vio el contenido y el botón
+  // se muestra como un último empujón con confeti.
   const fab = document.querySelector('.whatsapp-floating');
-  const footer = document.querySelector('.footer');
-  if (fab && footer) {
+  if (fab) {
     const observer = new IntersectionObserver(
       ([entry]) => fab.classList.toggle('is-hidden', entry.isIntersecting),
-      { threshold: 0.99 } // ~entero; 1.0 no dispara porque intersectionRatio ~0.999
+      { root: null, rootMargin: '0px', threshold: 0.75 }
     );
-    observer.observe(footer);
+    observer.observe(document.documentElement);
   }
 </script>
 
