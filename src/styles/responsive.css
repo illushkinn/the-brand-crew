@@ -846,4 +846,25 @@
   }
 }
 
+/* Surface Pro 10 (13", ~1440–1920px CSS viewport): fitear los 4 bloques
+   de cada card de casos (título, descripción, imagen, botones) alineándolos
+   en 2 columnas con altura uniforme. Solo para este rango de viewport. */
+@media (min-width: 1440px) and (max-width: 1920px) {
+  .resultados-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .resultado-card {
+    grid-column: span 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .resultado-summary {
+    flex: 1;
+  }
+  .resultado-actions {
+    margin-top: auto;
+  }
+}
+
 

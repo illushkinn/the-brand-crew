@@ -12,7 +12,6 @@ interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const t = useTranslations(lang);
 const cases = getCaseStudies(lang);
-const viewSheet = t('caseStudies.viewSheet');
 ---
 
 <section class="section resultados reveal-stagger" id="casos" aria-label="Case Studies">
@@ -52,7 +51,7 @@ const viewSheet = t('caseStudies.viewSheet');
               </div>
             </div>
             {c.screenshot && (
-              <a class:list={['resultado-shot-link', `case-${c.key}`]} href={detailHref} aria-label={`${viewSheet}: ${name}`}>
+              <a class:list={['resultado-shot-link', `case-${c.key}`]} href={detailHref} aria-label={`Ver caso: ${name}`}>
                 <span class="resultado-screenshot">
                   <img
                     src={c.screenshot}
@@ -84,16 +83,10 @@ const viewSheet = t('caseStudies.viewSheet');
               }
             </div>
             <div class="resultado-actions">
-              <a class="resultado-detail-link resultado-sheet-link" href={detailHref}>
-                {viewSheet}
-                <Icon name="arrow-right" size={16} strokeWidth={2} />
+              <a class="resultado-link" href={detailHref}>
+                {seeCase}
+                <Icon name="arrow-external" size={16} strokeWidth={2} />
               </a>
-              {c.url && (
-                <a href={c.url} class="resultado-link" target="_blank" rel="noopener">
-                  {seeCase}<span class="sr-only">: {name}</span>
-                  <Icon name="arrow-external" size={16} strokeWidth={2} />
-                </a>
-              )}
             </div>
           </article>
         );
