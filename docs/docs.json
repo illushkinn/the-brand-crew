@@ -1,6 +1,7 @@
 {
   "$schema": "https://context7.com/schema/docs7.json",
   "name": "The Brand Crew",
+  "favicon": "/favicon.svg",
   "colors": {
     "primary": "#005a5e"
   },
