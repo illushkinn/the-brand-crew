@@ -191,7 +191,7 @@
   }
   .hero-actions .btn-lg {
     width: fit-content;
-    padding: 1.25rem 0.5rem;
+    padding: 1.25rem 0.25rem;
     font-size: 1.4rem;
   }
   .btn-outline {
@@ -376,7 +376,8 @@
   }
   /* Casos: la grilla bento de components.css ya pasa a 2 columnas <=900px. */
   .hero-actions .btn-lg {
-    padding: 0.75rem 1.8rem;
+    width: fit-content;
+    padding: 0.75rem 0.5rem;
     font-size: 1rem;
   }
 }
