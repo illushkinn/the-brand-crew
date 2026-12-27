@@ -649,16 +649,18 @@
     margin-inline: 0;
     text-align: left;
     translate: none;
-    position: relative;  /* ancla el tag absoluto al hero-content */
-    padding-top: 3.5rem;  /* empuja el contenido debajo del tag, deja aire para el menú */
   }
-  /* Tag del hero pegado arriba, a la altura del botón menú en mobile. */
-  .hero-split > .hero-content .tag-b2b {
+  /* Tag del hero pegado arriba, a la altura del botón menú en mobile.
+     Vive dentro de .hero (position: relative), no dentro de .hero-content,
+     para no tapar el título principal. */
+  .hero .hero-tag-wrap {
     position: absolute;
-    top: 1rem;
-    left: 0.75rem;
-    margin: 0;
+    top: calc(0.85rem + 30px + env(safe-area-inset-top, 0px));
+    left: clamp(1.25rem, 5vw, 4rem);
     z-index: 2;
+  }
+  .hero .hero-tag-wrap .tag-b2b {
+    margin: 0;
   }
 }
 
@@ -823,6 +825,8 @@
    fondo negro y texto blanco, igual que la cinta de desktop. */
 .footer-brand-signoff {
   display: none;
+  position: relative;  /* contexto de apilamiento propio, debajo de los FAB */
+  z-index: 1;
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.055em;

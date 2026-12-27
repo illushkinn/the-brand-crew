@@ -515,10 +515,9 @@
   margin-top: 64.6px;
 }
 .hero-actions .btn-premium {
-  padding: 0.9rem 1.25rem;
-  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
   color: var(--espuma);  /* Texto espuma sobre coral (7:1) */
-  font-weight: 400;  /* Fuente más delgada (era 500) */
+  /* Mismo padding y dimensiones que el CTA del footer (.btn-lg hereda 1.1rem 2.4rem).
+     Sin override de padding ni font-size: ambos CTAs comparten el mismo contrato. */
   /* Coral profundo (atardecer) SIN aro: el marco abisal de 3px medía
      1.12:1 contra el relleno (WCAG 1.4.11 pide 3:1) y embarraba el filo.
      El abisal vuelve como SOMBRA DURA desplazada, donde sí se mide bien:
@@ -788,9 +787,8 @@
   padding: 0.75rem;
   border-radius: var(--radius-sm);
 }
-.resultado-shot-link:hover {
-  filter: brightness(1.05);
-}
+/* Sin hover brillo en las portadas de caso: se quita el efecto de
+   claridad blanca al pasar el mouse. */
 .resultado-detail-link:focus-visible,
 .resultado-shot-link:focus-visible,
 .resultado-sheet-link:focus-visible {
