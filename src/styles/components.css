@@ -341,15 +341,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-menu);
-  /* Fondo blanco con degradado plateado que se revela al abrir el menú,
-     como un disco de luz que se expande desde el botón hamburguesa. */
-  background: radial-gradient(
-    circle at var(--origin-x) var(--origin-y),
-    var(--oklch-bg-light) 0%,
-    var(--oklch-bg-card) 40%,
-    var(--bg-plateado) 70%,
-    var(--bg) 100%
-  );
+  background: var(--bg);  /* Fondo de página (blanco en light, tinta en dark) */
   display: flex;
   flex-direction: column;
   align-items: center;
