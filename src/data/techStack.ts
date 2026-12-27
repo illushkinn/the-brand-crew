@@ -4,7 +4,6 @@
 export const techStack: readonly string[] = [
   'Diagnóstico',
   'Estrategia',
-  'Dirección de arte',
+  'Dirección creativa',
   'Claude',
-  'GPT',
 ];
