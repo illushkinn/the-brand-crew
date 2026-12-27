@@ -1,5 +1,5 @@
 ---
-// Founders.astro - Founding partners cards
+// Founders.astro - Personas del estudio (sin autoreferenciación directa).
 import type { Lang } from '../i18n/ui';
 import { useTranslations, dictionaries } from '../i18n/ui';
 import { teamMembers } from '../lib/team';
@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 const skills = dictionaries[lang].team;
 ---
 
-<section class="section founders reveal-stagger" id="crew" aria-label="Team">
+<section class="section founders reveal-stagger" id="crew" aria-label="Personas del estudio">
   <span class="section-label mono text-terracota">{t('team.since')}</span>
   <h2 class="section-title rv">{t('team.title1')} <span class="text-accent">{t('team.title2')}</span>.</h2>
   <div class="founders-grid">
@@ -19,11 +19,10 @@ const skills = dictionaries[lang].team;
       <article class="glass-card founder-card rv">
         <span class="founder-index mono" aria-hidden="true">{member.index}</span>
         <div class="founder-avatar img-avatar">
-          <img src={member.photo} alt={member.name} width="56" height="56" loading="lazy" />
+          <img src={member.photo} alt={t('team.alt')} width="56" height="56" loading="lazy" />
         </div>
         <div class="founder-info">
           <span class="mono founder-role">{t(`${member.i18nKeyPrefix}Role` as any)}</span>
-          <h3 class="founder-name">{member.name}</h3>
           <p class="founder-bio">{t(`${member.i18nKeyPrefix}Bio` as any)}</p>
           <ul class="founder-skills">
             {skills[`${member.id}Skills`].map((skill: string) => <li>{skill}</li>)}
@@ -32,7 +31,7 @@ const skills = dictionaries[lang].team;
             <ul class="founder-links">
               {member.links.map((link) => (
                 <li>
-                  <a class="founder-link" href={link.url} target="_blank" rel="noopener" aria-label={`${member.name} en ${link.label}`}>
+                  <a class="founder-link" href={link.url} target="_blank" rel="noopener" aria-label={link.label}>
                     <Icon name={link.icon} size={14} strokeWidth={2} />
                     {link.label}
                   </a>
