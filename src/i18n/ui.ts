@@ -31,7 +31,7 @@ export const dictionaries = {
       headline2: 'Páginas web',
       headline3: 'que garpan',
       sub: 'Para negocios que laburan.',
-      cta: 'Agendar una llamada',
+      cta: 'Contacto',
       tag: 'Diseño · Desarrollo · Branding'
     },
     caseStudies: {
@@ -203,7 +203,7 @@ export const dictionaries = {
     cta: {
       title1: 'The Brand Crew',
       title2: '',
-      schedule: 'Agendar una llamada',
+      schedule: 'Contacto',
     },
     footer: {
       privacy: 'Política de privacidad',
