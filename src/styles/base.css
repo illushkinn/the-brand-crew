@@ -25,6 +25,8 @@ html.lenis {
 }
 body {
   overflow-x: clip;
+  display: flex;
+  flex-direction: column;
 }
 /* Viñeta fija al viewport. 100lvh: no cambia de tamaño (ni "salta")
    cuando la barra del navegador móvil aparece o se esconde. */
@@ -88,6 +90,7 @@ body {
 .page-content {
   position: relative;
   z-index: 10;
+  flex: 1;  /* Crece para empujar el footer al fondo y evitar scroll vacío */
 }
 h1, h2, h3, h4 { text-wrap: balance; }
 p { text-wrap: pretty; }
