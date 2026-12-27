@@ -649,18 +649,16 @@
     margin-inline: 0;
     text-align: left;
     translate: none;
+    position: relative;  /* ancla el tag absoluto al hero-content */
+    padding-top: 3.5rem;  /* empuja el contenido debajo del tag, deja aire para el menú */
   }
-  /* Tag del hero pegado arriba, a la altura del botón menú en mobile.
-     Vive dentro de .hero (position: relative), no dentro de .hero-content,
-     para no tapar el título principal. */
-  .hero .hero-tag-wrap {
+  /* Tag del hero pegado arriba, a la altura del botón menú en mobile. */
+  .hero-split > .hero-content .tag-b2b {
     position: absolute;
-    top: calc(0.85rem + 30px + env(safe-area-inset-top, 0px));
-    left: clamp(1.25rem, 5vw, 4rem);
-    z-index: 2;
-  }
-  .hero .hero-tag-wrap .tag-b2b {
+    top: 1rem;
+    left: 0.75rem;
     margin: 0;
+    z-index: 2;
   }
 }
 
@@ -820,32 +818,4 @@
 /* Monitores de más de 15" (aproximado por ancho CSS: 16" MacBook 1728,
    24" FHD 1920…): el sello ya sigue al item "Precios" del navbar con la
    fórmula de 100vw - 1278px del bloque ≥1440. No hace falta otro override. */
-
-/* Texto brutalista "THE BRAND CREW" en footer mobile — solo visible ≤900px,
-   fondo negro y texto blanco, igual que la cinta de desktop. */
-.footer-brand-signoff {
-  display: none;
-  position: relative;  /* contexto de apilamiento propio, debajo de los FAB */
-  z-index: 1;
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  text-transform: uppercase;
-  font-size: clamp(2rem, 8vw, 3rem);
-  line-height: 0.82;
-  color: var(--bg);
-  text-shadow: 0.055em 0.055em 0 var(--terracota);
-  white-space: nowrap;
-  margin-top: 1.5rem;
-  padding: 1rem;
-  background: var(--charcoal);
-  border-radius: var(--radius-md);
-}
-
-@media (max-width: 900px) {
-  .footer-brand-signoff {
-    display: block;
-  }
-}
-
 

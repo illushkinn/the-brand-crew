@@ -4,6 +4,7 @@ import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/ui';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import CTA from './CTA.astro';
 import { getPrivacyLink, getTermsLink } from '../lib/routing';
 
 interface Props { lang?: Lang }
@@ -39,7 +40,7 @@ const socialLinks = [
           <a href={getTermsLink(lang)} class="footer-link">{t('footer.terms')}</a>
         </nav>
         <p class="footer-copyright">© {foundedYear}–{currentYear} The Brand Crew</p>
-        <p class="footer-brand-signoff" aria-hidden="true">THE BRAND CREW</p>
+        <CTA lang={lang} />
       </div>
     </div>
   </div>

@@ -326,15 +326,19 @@
 .hamburger-label {
   grid-area: 1 / 1;
   justify-self: end;
+  transition: opacity 0.15s ease;
 }
 .hamburger-label-close {
-  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 .hamburger[aria-expanded="true"] .hamburger-label-menu {
-  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 .hamburger[aria-expanded="true"] .hamburger-label-close {
-  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .mobile-menu {
@@ -514,36 +518,21 @@
      gap because adjacent sibling margins collapse → max(), not sum) */
   margin-top: 64.6px;
 }
-.hero-actions .btn-premium {
-  color: var(--espuma);  /* Texto espuma sobre coral (7:1) */
-  /* Mismo padding y dimensiones que el CTA del footer (.btn-lg hereda 1.1rem 2.4rem).
-     Sin override de padding ni font-size: ambos CTAs comparten el mismo contrato. */
-  /* Coral profundo (atardecer) SIN aro: el marco abisal de 3px medía
-     1.12:1 contra el relleno (WCAG 1.4.11 pide 3:1) y embarraba el filo.
-     El abisal vuelve como SOMBRA DURA desplazada, donde sí se mide bien:
-     7.28:1 contra la página. La familia marina queda en el CTA. */
-  border: none;
-  border-radius: 12px;  /* ligera redondez (era garpan: 10px) */
-  background: var(--terracota);
-  text-shadow: none;
-  box-shadow: 5px 5px 0 0 var(--vino) !important;
-  backdrop-filter: none;
-}
 /* Contrato de hover/active compartido — hero + CTA final: un solo bloque
    (DRY) para que ambos CTAs no puedan divergir. El scope .cta-final
    (0,3,1) le gana al flat-press genérico de responsive.css:575 (0,2,1)
    por especificidad, no por orden de import. */
 @media (hover: hover) and (pointer: fine) {
-.hero-actions .btn-premium:hover,
-.cta-final .cta-btn:hover {
+.cta-final .cta-btn:hover,
+.hero-actions .cta-btn:hover {
   color: var(--espuma);
   background: var(--terracota-hover) !important;
   /* La sombra crece: el botón se acerca, no solo cambia de color */
   box-shadow: 8px 8px 0 0 var(--vino) !important;
 }
 }
-.hero-actions .btn-premium:active,
-.cta-final .cta-btn:active {
+.cta-final .cta-btn:active,
+.hero-actions .cta-btn:active {
   color: var(--espuma);
   background: var(--terracota-hover) !important;
   /* Se hunde: la sombra se achica para que el botón lea como presionado */

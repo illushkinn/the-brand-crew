@@ -14,13 +14,12 @@
     var(--oklch-bg-card) 100%
   );
 
-  /* Fondo granulado tipo arena/polvo (capa sobre el plateado).
-     Partículas muy tenues de la paleta marina AB: tinta abisal, verde
-     abisal y terracota, con baja opacidad para no romper el contraste
-     del tema claro. El movimiento es lento y orgánico. */
-  --bg-granular-color-1: color-mix(in oklch, var(--oklch-charcoal) 12%, transparent);
-  --bg-granular-color-2: color-mix(in oklch, var(--oklch-crimson) 10%, transparent);
-  --bg-granular-color-3: color-mix(in oklch, var(--oklch-verde) 11%, transparent);
+  /* Fondo granulado tipo retucla Figma (capa sobre el plateado).
+     Partículas muy tenues, desaturadas y de tono frío para un look
+     premium y sutil sin romper el contraste del tema claro. */
+  --bg-granular-color-1: color-mix(in oklch, var(--oklch-charcoal) 6%, transparent);
+  --bg-granular-color-2: color-mix(in oklch, var(--oklch-slate) 5%, transparent);
+  --bg-granular-color-3: color-mix(in oklch, var(--oklch-crimson) 4%, transparent);
 
   /* Neutrales marinos (frío, azul-verde) */
   --oklch-charcoal: oklch(0.22 0.02 240);  /* tinta abisal (15.7:1 sobre perla) */
