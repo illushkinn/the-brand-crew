@@ -649,13 +649,15 @@
     margin-inline: 0;
     text-align: left;
     translate: none;
+    position: relative;  /* ancla el tag absoluto al hero-content */
   }
   /* Tag del hero pegado arriba, a la altura del botón menú en mobile. */
   .hero-split > .hero-content .tag-b2b {
     position: absolute;
     top: 1rem;
-    left: 0;
+    left: 0.75rem;
     margin: 0;
+    z-index: 2;
   }
 }
 
