@@ -819,3 +819,31 @@
    24" FHD 1920…): el sello ya sigue al item "Precios" del navbar con la
    fórmula de 100vw - 1278px del bloque ≥1440. No hace falta otro override. */
 
+/* Texto brutalista "THE BRAND CREW" en footer mobile — solo visible ≤900px,
+   fondo negro y texto blanco, igual que la cinta de desktop. */
+.footer-brand-signoff {
+  display: none;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 0.82;
+  color: var(--bg);
+  text-shadow: 0.055em 0.055em 0 var(--terracota);
+  white-space: nowrap;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--charcoal);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 900px) {
+  .footer-brand-signoff {
+    display: block;
+  }
+}
+
+
