@@ -650,6 +650,7 @@
     text-align: left;
     translate: none;
     position: relative;  /* ancla el tag absoluto al hero-content */
+    padding-top: 3.5rem;  /* empuja el contenido debajo del tag, deja aire para el menú */
   }
   /* Tag del hero pegado arriba, a la altura del botón menú en mobile. */
   .hero-split > .hero-content .tag-b2b {
