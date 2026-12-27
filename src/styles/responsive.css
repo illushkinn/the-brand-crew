@@ -191,8 +191,12 @@
   }
   .hero-actions .btn-lg {
     width: fit-content;
-    padding: 1.25rem 1rem;
+    padding: 1.25rem 0.75rem;
     font-size: 1.4rem;
+  }
+  .btn-outline {
+    width: fit-content;
+    padding: 0.85rem 1rem;
   }
   .hero-b2b-tags {
     margin-bottom: 0.6rem;
