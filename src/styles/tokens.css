@@ -1,5 +1,5 @@
 :root {
-  color-scheme: only light;  /* Opción A: tema claro fijo de marca — la preferencia del sistema NO lo cambia */
+  color-scheme: dark;  /* Tema oscuro fijo de marca — fondo negro, texto blanco, verde marino de protagonismo */
   /* MAR DEL PLATA theme — paleta marina AB: el mar frío de Playa Grande
      (perla, tinta abisal, verde abisal) + el atardecer (coral). */
   --oklch-bg-light: oklch(0.965 0.006 210);  /* gris perla #eff5f5 — 'mar de la plata', no blanco puro */
