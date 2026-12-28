@@ -649,18 +649,12 @@
     margin-inline: 0;
     text-align: left;
     translate: none;
-    position: relative;  /* ancla el tag absoluto al hero-content */
-    padding-top: 3.5rem;  /* deja aire para el tag absoluto, no tapa el título */
   }
-  /* Tag del hero pegado arriba, a la altura del botón menú en mobile.
-     Vive dentro de .hero-content pero en flujo absoluto para no tapar el
-     título principal. */
+  /* Tag del hero en flujo normal, justo encima del título (kicker editorial).
+     No usa position: absolute para no salirse del flujo y no tapar el main text. */
   .hero-content .tag-b2b {
-    position: absolute;
-    top: 1rem;
-    left: 0.75rem;
+    position: static;
     margin: 0;
-    z-index: 2;
   }
 }
 
