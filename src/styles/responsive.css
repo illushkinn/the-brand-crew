@@ -650,6 +650,7 @@
     text-align: left;
     translate: none;
     position: relative;  /* ancla el tag absoluto al hero-content */
+    padding-top: 3.5rem;  /* deja aire para el tag absoluto, no tapa el título */
   }
   /* Tag del hero pegado arriba, a la altura del botón menú en mobile.
      Vive dentro de .hero-content pero en flujo absoluto para no tapar el
