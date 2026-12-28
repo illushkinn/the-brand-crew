@@ -1686,10 +1686,10 @@
   z-index: var(--z-floating);
   width: 46px;
   height: 46px;
-  background: oklch(0.22 0 0 / 0.88);  /* Negro tenue */
+  background: var(--espuma);  /* Blanco */
   border: 2px solid oklch(1 0 0 / 0.14);
   border-radius: 50%;
-  color: var(--espuma);  /* Flecha clara sobre negro */
+  color: var(--oklch-charcoal);  /* Flecha negra sobre blanco */
   display: flex;
   align-items: center;
   justify-content: center;

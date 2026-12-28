@@ -552,7 +552,7 @@
      a la derecha) y el override mobile está justo después de este bloque. El
      botón sólo se ve con el footer en pantalla (scroll.js). */
   .scroll-to-top {
-    background: oklch(0.22 0 0 / 0.88);
+    background: var(--espuma);  /* Blanco en light theme */
     border-color: oklch(1 0 0 / 0.14);
     box-shadow:
       0 2px 12px oklch(0 0 0 / 0.15),
