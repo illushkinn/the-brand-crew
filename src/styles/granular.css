@@ -58,7 +58,7 @@
   background-size: 60px 60px;
   background-repeat: repeat;
   animation: granular-drift-2 90s linear infinite reverse;
-  opacity: 0.06;
+  opacity: 0.08;
 }
 
 @keyframes granular-drift-1 {
