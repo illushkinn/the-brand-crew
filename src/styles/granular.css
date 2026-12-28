@@ -1,9 +1,10 @@
 /* ========================================
-   GRANULAR BACKGROUND — fondo tipo arena/polvo
-   Capa de partículas muy tenues que se mueven lentamente sobre el fondo
-   plateado. Inspiración: material granular, polvo, óxido sutil.
+   GRANULAR BACKGROUND — fondo radial tipo Figma
+   Capa de puntos grandes en el centro (radial-gradient) que se
+   desvanecen hacia los bordes, más una capa de puntos finos tipo
+   retícula sutil superpuesta.
    Reglas: pointer-events none, prefers-reduced-motion → estático,
-   colores de la paleta marina AB con baja opacidad.
+   colores gris neutro con baja opacidad.
    ======================================== */
 
 .granular-bg {
@@ -18,64 +19,64 @@
   padding: 0;
 }
 
-/* Capa de arena fina — partículas de 1 px, movimiento lento */
+/* Capa 1: radial central con puntos grandes tipo Figma.
+   Puntos más visibles en el centro que se desvanecen hacia los bordes. */
 .granular-bg::before {
   content: '';
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(1px 1px at 5% 10%, var(--bg-granular-color-1), transparent 1px),
-    radial-gradient(1px 1px at 15% 40%, var(--bg-granular-color-2), transparent 1px),
-    radial-gradient(1px 1px at 25% 70%, var(--bg-granular-color-3), transparent 1px),
-    radial-gradient(1px 1px at 35% 20%, var(--bg-granular-color-1), transparent 1px),
-    radial-gradient(1px 1px at 45% 60%, var(--bg-granular-color-2), transparent 1px),
-    radial-gradient(1px 1px at 55% 15%, var(--bg-granular-color-3), transparent 1px),
-    radial-gradient(1px 1px at 65% 50%, var(--bg-granular-color-1), transparent 1px),
-    radial-gradient(1px 1px at 75% 80%, var(--bg-granular-color-2), transparent 1px),
-    radial-gradient(1px 1px at 85% 30%, var(--bg-granular-color-3), transparent 1px),
-    radial-gradient(1px 1px at 95% 65%, var(--bg-granular-color-1), transparent 1px);
-  background-size: 300px 300px;
+    /* Puntos grandes centrales */
+    radial-gradient(circle at 25% 25%, var(--bg-granular-point-1), transparent 2px),
+    radial-gradient(circle at 75% 75%, var(--bg-granular-point-2), transparent 2px),
+    radial-gradient(circle at 40% 60%, var(--bg-granular-point-1), transparent 2px),
+    radial-gradient(circle at 60% 40%, var(--bg-granular-point-2), transparent 2px),
+    radial-gradient(circle at 80% 20%, var(--bg-granular-point-1), transparent 2px),
+    radial-gradient(circle at 20% 80%, var(--bg-granular-point-2), transparent 2px);
+  background-size: 120px 120px;
   background-repeat: repeat;
   animation: granular-drift-1 80s linear infinite;
-  opacity: 0.14;
+  opacity: 0.10;
 }
 
-/* Capa de polvo fino — partículas de 1.5 px, movimiento distinto y sutil */
+/* Capa 2: puntos finos tipo retícula sutil superpuesta. */
 .granular-bg::after {
   content: '';
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(1.5px 1.5px at 10% 80%, var(--bg-granular-color-2), transparent 1.5px),
-    radial-gradient(1.5px 1.5px at 30% 10%, var(--bg-granular-color-3), transparent 1.5px),
-    radial-gradient(1.5px 1.5px at 40% 70%, var(--bg-granular-color-1), transparent 1.5px),
-    radial-gradient(1.5px 1.5px at 60% 20%, var(--bg-granular-color-2), transparent 1.5px),
-    radial-gradient(1.5px 1.5px at 70% 50%, var(--bg-granular-color-3), transparent 1.5px),
-    radial-gradient(1.5px 1.5px at 80% 90%, var(--bg-granular-color-1), transparent 1.5px),
-    radial-gradient(1.5px 1.5px at 90% 40%, var(--bg-granular-color-2), transparent 1.5px);
-  background-size: 420px 420px;
+    radial-gradient(1px 1px at 5% 10%, var(--bg-granular-fine-1), transparent 1px),
+    radial-gradient(1px 1px at 15% 40%, var(--bg-granular-fine-2), transparent 1px),
+    radial-gradient(1px 1px at 25% 70%, var(--bg-granular-fine-1), transparent 1px),
+    radial-gradient(1px 1px at 35% 20%, var(--bg-granular-fine-2), transparent 1px),
+    radial-gradient(1px 1px at 45% 60%, var(--bg-granular-fine-1), transparent 1px),
+    radial-gradient(1px 1px at 55% 15%, var(--bg-granular-fine-2), transparent 1px),
+    radial-gradient(1px 1px at 65% 50%, var(--bg-granular-fine-1), transparent 1px),
+    radial-gradient(1px 1px at 75% 80%, var(--bg-granular-fine-2), transparent 1px),
+    radial-gradient(1px 1px at 85% 30%, var(--bg-granular-fine-1), transparent 1px),
+    radial-gradient(1px 1px at 95% 65%, var(--bg-granular-fine-2), transparent 1px);
+  background-size: 60px 60px;
   background-repeat: repeat;
   animation: granular-drift-2 90s linear infinite reverse;
-  opacity: 0.09;
+  opacity: 0.06;
 }
 
 @keyframes granular-drift-1 {
   0% {
-    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
   }
   100% {
-    background-position: 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px,
-      300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px;
+    background-position: 120px 120px, 120px 120px, 120px 120px, 120px 120px, 120px 120px, 120px 120px;
   }
 }
 
 @keyframes granular-drift-2 {
   0% {
-    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
   }
   100% {
-    background-position: -420px -420px, -420px -420px, -420px -420px, -420px -420px,
-      -420px -420px, -420px -420px, -420px -420px;
+    background-position: -60px -60px, -60px -60px, -60px -60px, -60px -60px,
+      -60px -60px, -60px -60px, -60px -60px, -60px -60px, -60px -60px, -60px -60px;
   }
 }
 
@@ -84,6 +85,6 @@
   .granular-bg::before,
   .granular-bg::after {
     animation: none !important;
-    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
   }
 }
