@@ -251,6 +251,7 @@
   }
 
   .cta-final {
+    display: none; /* CTA final oculto en mobile: el WhatsApp flotante ya cubre la conversión */
     justify-content: flex-end;
     padding: 0 var(--space-lg);
     padding-top: 4vh;
