@@ -115,7 +115,7 @@ export const dictionaries = {
       proTagline: 'Identidad de marca completa, SEO avanzado y presencia digital.',
       metaTitle: 'Precios de web, marca y contenido | The Brand Crew',
       metaDescription: 'Precios claros desde $390.000: web, marca y contenido. Prototipo en 48 hs, 50% al aprobarlo y 50% a la entrega. Hosting del primer año y factura incluidos.',
-      planCta: 'Anotame',
+      planCta: 'Contactar',
       planTapHint: 'Tocá para ver en detalle',
       planCtaMessage: 'Hola 👋, me interesa el plan {plan}.',
       planRefLabel: 'ref',
